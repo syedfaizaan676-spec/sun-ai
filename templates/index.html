@@ -1,115 +1,156 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080b12">
 <title>Sun AI</title>
 
 <style>
 :root {
-    --bg: #090c14;
+    --bg: #080b12;
     --panel: #101622;
-    --border: #252e40;
-    --text: #f4f5f8;
-    --muted: #929db0;
-    --orange: #ffad42;
+    --panel2: #151d2b;
+    --border: #222c3d;
+    --text: #f3f5fa;
+    --muted: #8994a8;
+    --orange: #ff9d35;
+    --orange2: #ffbd65;
 }
 
 * {
     box-sizing: border-box;
-    margin: 0;
-    padding: 0;
 }
 
-html, body {
-    width: 100%;
-    height: 100%;
+body {
+    margin: 0;
     background: var(--bg);
     color: var(--text);
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    height: 100vh;
     overflow: hidden;
+}
+
+button, textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
 }
 
 .app {
     display: flex;
-    height: 100dvh;
-    width: 100%;
+    height: 100vh;
 }
 
 /* SIDEBAR */
 
 .sidebar {
     width: 260px;
-    background: #0d111b;
+    background: #0c111b;
     border-right: 1px solid var(--border);
-    padding: 25px 18px;
+    padding: 22px 16px;
     display: flex;
     flex-direction: column;
-    flex-shrink: 0;
+    transition: 0.3s;
 }
 
-.brand {
+.logo {
     display: flex;
     align-items: center;
     gap: 12px;
-    margin-bottom: 30px;
-}
-
-.brand-icon {
-    font-size: 34px;
-    animation: glow 3s infinite alternate;
-}
-
-.brand-name {
     font-size: 23px;
-    font-weight: bold;
+    font-weight: 750;
+    margin-bottom: 32px;
+}
+
+.sun-logo {
+    width: 42px;
+    height: 42px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #ffcf70, #ff7c24);
+    display: grid;
+    place-items: center;
+    font-size: 25px;
+    color: #17100a;
+    box-shadow: 0 0 25px #ff9d3533;
+}
+
+.logo span {
     color: var(--orange);
 }
 
-@keyframes glow {
-    from { filter: drop-shadow(0 0 5px #ff9d0030); }
-    to { filter: drop-shadow(0 0 17px #ff9d00); }
-}
-
 .new-chat {
-    background: #171e2c;
-    border: 1px solid var(--border);
-    color: white;
+    width: 100%;
+    background: linear-gradient(135deg, #ffb34f, #ff8a27);
+    color: #17100a;
+    border: none;
     padding: 14px;
-    border-radius: 12px;
-    font-size: 15px;
-    cursor: pointer;
+    border-radius: 13px;
+    font-weight: 700;
+    margin-bottom: 24px;
+    transition: 0.2s;
 }
 
 .new-chat:hover {
-    background: #222d40;
+    transform: translateY(-2px);
+    box-shadow: 0 7px 25px #ff9d3533;
 }
 
-.sidebar-label {
-    margin: 27px 8px 12px;
-    font-size: 12px;
-    color: var(--muted);
+.side-label {
+    color: #657188;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    padding: 12px 8px;
 }
 
-.history-item {
-    padding: 12px;
-    color: #c3cada;
+.side-item {
+    padding: 13px 12px;
     border-radius: 10px;
-    font-size: 14px;
+    color: #aab4c6;
+    cursor: pointer;
+    transition: 0.2s;
 }
 
-.history-item:hover {
-    background: #171e2c;
+.side-item:hover {
+    background: var(--panel2);
+    color: white;
 }
 
 .sidebar-bottom {
     margin-top: auto;
     border-top: 1px solid var(--border);
     padding-top: 18px;
-    font-size: 12px;
-    line-height: 1.8;
-    color: var(--muted);
+}
+
+.owner {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px;
+}
+
+.owner-avatar {
+    background: #ff9d3520;
+    border: 1px solid #ff9d3555;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+}
+
+.owner-name {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.owner-status {
+    font-size: 11px;
+    color: #7f8b9f;
+    margin-top: 4px;
 }
 
 /* MAIN */
@@ -119,73 +160,96 @@ html, body {
     min-width: 0;
     display: flex;
     flex-direction: column;
+    position: relative;
     background:
-        radial-gradient(ellipse at top, #151c2c, transparent 55%),
+        radial-gradient(ellipse at 50% -15%, #ff9d3510, transparent 50%),
         var(--bg);
 }
 
 .topbar {
-    height: 62px;
-    flex-shrink: 0;
-    border-bottom: 1px solid #1b2230;
+    height: 72px;
+    padding: 0 26px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 28px;
-    background: #090c14;
+    border-bottom: 1px solid #ffffff08;
 }
 
-.topbar-title {
-    font-weight: 600;
+.top-title {
     font-size: 15px;
+    font-weight: 650;
 }
 
 .status {
-    color: var(--muted);
     font-size: 12px;
+    color: #8d9ab0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
 }
 
-.green-dot {
-    color: #4ade80;
-    margin-right: 5px;
+.status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #4ed69a;
+    box-shadow: 0 0 10px #4ed69a88;
+}
+
+.mobile-menu {
+    display: none;
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 22px;
 }
 
 /* CHAT */
 
-.chat {
+.chat-area {
     flex: 1;
-    min-height: 0;
     overflow-y: auto;
+    padding: 30px 20px 20px;
     scroll-behavior: smooth;
-    overscroll-behavior: contain;
 }
 
-.chat-inner {
+.chat-content {
     max-width: 850px;
-    margin: 0 auto;
-    padding: 28px 26px 35px;
+    margin: auto;
 }
 
 .welcome {
-    min-height: 60vh;
+    min-height: 100%;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     text-align: center;
-    animation: appear .6s ease;
+    padding: 35px 10px;
+    animation: fadeUp 0.7s ease;
 }
 
 .welcome-sun {
-    font-size: 58px;
-    margin-bottom: 22px;
-    filter: drop-shadow(0 0 22px #ff9d0060);
+    width: 90px;
+    height: 90px;
+    border-radius: 28px;
+    display: grid;
+    place-items: center;
+    font-size: 52px;
+    background: linear-gradient(135deg, #ffcf70, #ff7c24);
+    color: #191006;
+    box-shadow: 0 0 65px #ff9d3525;
+    animation: floatSun 4s ease-in-out infinite;
 }
 
 .welcome h1 {
-    font-size: clamp(27px, 4vw, 38px);
-    margin-bottom: 15px;
-    background: linear-gradient(90deg, white, #ffbd63);
+    font-size: clamp(28px, 4vw, 43px);
+    margin: 27px 0 10px;
+    letter-spacing: -1.5px;
+}
+
+.welcome h1 span {
+    background: linear-gradient(90deg, #ffd080, #ff922f);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -193,8 +257,41 @@ html, body {
 
 .welcome p {
     color: var(--muted);
-    line-height: 1.8;
     font-size: 15px;
+    line-height: 1.7;
+    max-width: 440px;
+}
+
+.suggestions {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 30px;
+    width: 100%;
+    max-width: 550px;
+}
+
+.suggestion {
+    background: #111824;
+    border: 1px solid var(--border);
+    padding: 16px;
+    border-radius: 13px;
+    text-align: left;
+    color: #dce2ee;
+    transition: 0.2s;
+}
+
+.suggestion:hover {
+    border-color: #ff9d3566;
+    background: #171d28;
+    transform: translateY(-2px);
+}
+
+.suggestion small {
+    display: block;
+    color: #8390a5;
+    margin-top: 7px;
+    font-size: 12px;
 }
 
 /* MESSAGES */
@@ -203,512 +300,589 @@ html, body {
     display: flex;
     gap: 13px;
     margin: 28px 0;
-    line-height: 1.75;
-    font-size: 15px;
-    animation: appear .3s ease;
+    animation: fadeUp 0.3s ease;
 }
 
-.ai-message {
-    align-items: flex-start;
-}
-
-.ai-avatar {
-    font-size: 21px;
-    flex-shrink: 0;
-}
-
-.message-content {
-    min-width: 0;
-    overflow-wrap: anywhere;
-    flex: 1;
-}
-
-.ai-message .message-content {
-    color: #e3e8f1;
-}
-
-.user-message {
+.message.user {
     justify-content: flex-end;
 }
 
-.user-message .message-content {
-    flex: initial;
-    max-width: 82%;
-    background: #202b40;
-    padding: 11px 17px;
-    border-radius: 18px;
-    color: #f4f6fb;
+.avatar {
+    width: 35px;
+    height: 35px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    background: #ff9d351b;
+    border: 1px solid #ff9d3540;
+}
+
+.message-body {
+    max-width: 80%;
+    line-height: 1.7;
+    font-size: 15px;
+    overflow-wrap: anywhere;
+}
+
+.user .message-body {
+    background: #192333;
+    border: 1px solid #273449;
+    padding: 13px 17px;
+    border-radius: 18px 5px 18px 18px;
+}
+
+.ai .message-body {
+    padding: 5px 0;
+}
+
+.message-image {
+    display: block;
+    max-width: 300px;
+    max-height: 300px;
+    object-fit: contain;
+    margin-top: 12px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
 }
 
 .typing {
-    color: var(--muted);
-    animation: pulse 1.2s infinite;
+    color: #94a0b4;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
 }
 
-@keyframes pulse {
-    50% { opacity: .45; }
+.typing-dots span {
+    animation: blink 1.3s infinite;
+    opacity: 0.3;
 }
 
-@keyframes appear {
-    from { opacity: 0; transform: translateY(10px); }
-    to { opacity: 1; transform: translateY(0); }
+.typing-dots span:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.typing-dots span:nth-child(3) {
+    animation-delay: 0.4s;
 }
 
 /* INPUT */
 
-.input-area {
-    flex-shrink: 0;
-    padding: 14px 20px 12px;
-    padding-bottom: max(12px, env(safe-area-inset-bottom));
-    background: #090c14;
+.input-section {
+    padding: 10px 20px 24px;
 }
 
-.input-wrap {
+.input-content {
     max-width: 850px;
-    margin: 0 auto;
+    margin: auto;
+}
+
+.photo-preview {
+    display: none;
+    position: relative;
+    width: fit-content;
+    margin-bottom: 12px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 7px;
+    border-radius: 13px;
+}
+
+.photo-preview img {
+    width: 100px;
+    height: 90px;
+    object-fit: cover;
+    border-radius: 8px;
+    display: block;
+}
+
+.remove-photo {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    width: 25px;
+    height: 25px;
+    background: #e14c4c;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    font-weight: bold;
 }
 
 .input-box {
-    display: flex;
-    align-items: flex-end;
-    gap: 10px;
-    padding: 7px 8px 7px 17px;
     background: #111824;
-    border: 1px solid #30394b;
-    border-radius: 19px;
-    transition: .2s;
+    border: 1px solid #293448;
+    border-radius: 18px;
+    padding: 13px 15px 10px;
+    transition: 0.2s;
+    box-shadow: 0 8px 35px #00000020;
 }
 
 .input-box:focus-within {
-    border-color: #ffad4280;
-    box-shadow: 0 0 20px #ffad4210;
+    border-color: #ff9d3566;
+    box-shadow: 0 0 0 3px #ff9d350b;
 }
 
 textarea {
-    flex: 1;
-    min-width: 0;
-    max-height: 140px;
+    width: 100%;
     resize: none;
-    overflow-y: auto;
+    max-height: 150px;
+    min-height: 28px;
     background: transparent;
-    color: white;
     border: none;
     outline: none;
-    font-family: inherit;
-    font-size: 16px;
+    color: white;
+    font-size: 15px;
     line-height: 1.5;
-    padding: 10px 0;
 }
 
 textarea::placeholder {
-    color: #7d899d;
+    color: #68758b;
 }
 
-.send {
-    width: 43px;
-    height: 43px;
-    flex-shrink: 0;
-    background: linear-gradient(135deg, #ffbd63, #ff8500);
+.input-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.tool-btn {
+    background: #192333;
+    border: 1px solid #293548;
+    color: #aab5c8;
+    border-radius: 9px;
+    padding: 8px 11px;
+    font-size: 12px;
+    transition: 0.2s;
+}
+
+.tool-btn:hover {
+    color: white;
+    border-color: #ff9d3566;
+}
+
+.send-btn {
+    background: linear-gradient(135deg, #ffbd65, #ff8a27);
     border: none;
-    border-radius: 14px;
-    color: #111;
-    font-size: 23px;
+    width: 39px;
+    height: 39px;
+    border-radius: 12px;
+    color: #17100a;
+    font-size: 19px;
     font-weight: bold;
-    cursor: pointer;
 }
 
-.send:disabled {
-    opacity: .5;
-    cursor: wait;
+.send-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
 }
 
-.footer {
+.disclaimer {
     text-align: center;
-    color: #667186;
+    color: #5f6b7e;
     font-size: 11px;
-    margin-top: 9px;
+    margin-top: 12px;
 }
 
-/* MOBILE */
+#photoInput {
+    display: none;
+}
 
-@media(max-width: 700px) {
+#cameraPreview {
+    display: none;
+    width: 100%;
+    max-width: 400px;
+    border-radius: 15px;
+    margin-bottom: 12px;
+}
+
+#captureBtn {
+    display: none;
+    margin-bottom: 12px;
+}
+
+.generated-image {
+    max-width: 100%;
+    border-radius: 14px;
+    margin-top: 10px;
+    border: 1px solid var(--border);
+}
+
+.download-image {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 9px 13px;
+    border-radius: 9px;
+    background: #192333;
+    color: #ffc16b;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+@keyframes floatSun {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes blink {
+    50% { opacity: 1; }
+}
+
+@media (max-width: 750px) {
     .sidebar {
-        display: none;
+        position: fixed;
+        z-index: 20;
+        left: -270px;
+        top: 0;
+        bottom: 0;
+        box-shadow: 10px 0 40px #00000066;
+    }
+
+    .sidebar.open {
+        left: 0;
+    }
+
+    .mobile-menu {
+        display: block;
     }
 
     .topbar {
-        height: 52px;
         padding: 0 16px;
-    }
-
-    .chat-inner {
-        padding: 18px 17px 25px;
-    }
-
-    .welcome {
-        min-height: 60vh;
-    }
-
-    .welcome-sun {
-        font-size: 48px;
-        margin-bottom: 18px;
-    }
-
-    .welcome h1 {
-        font-size: 27px;
-    }
-
-    .welcome p {
-        font-size: 14px;
-    }
-
-    .message {
-        margin: 23px 0;
         gap: 10px;
-        font-size: 15px;
     }
 
-    .user-message .message-content {
+    .chat-area {
+        padding: 20px 13px;
+    }
+
+    .input-section {
+        padding: 8px 12px 15px;
+    }
+
+    .suggestions {
+        grid-template-columns: 1fr;
+    }
+
+    .message-body {
         max-width: 88%;
-        padding: 11px 15px;
     }
 
-    .input-area {
-        padding: 9px 12px 9px;
-        padding-bottom: max(9px, env(safe-area-inset-bottom));
-    }
-
-    .input-box {
-        border-radius: 17px;
-        padding: 6px 7px 6px 14px;
-    }
-
-    .send {
-        width: 41px;
-        height: 41px;
-        border-radius: 13px;
-    }
-
-    .footer {
-        font-size: 10px;
-        margin-top: 7px;
+    .tool-btn {
+        padding: 7px 9px;
     }
 }
-
-/* PHOTO TOOLS */
-.photo-tools {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-    margin-bottom: 12px;
-}
-.photo-tools button,
-#captureBtn {
-    background: #171e2c;
-    border: 1px solid #30394b;
-    color: #ffbd63;
-    padding: 11px 15px;
-    border-radius: 12px;
-    cursor: pointer;
-    font-size: 13px;
-    transition: .2s;
-}
-.photo-tools button:hover,
-#captureBtn:hover {
-    background: #252f42;
-    transform: translateY(-2px);
-}
-#captureBtn {
-    background: #ffad42;
-    color: #111;
-    border: none;
-    margin-top: 10px;
-}
-#cameraPreview,
-#selectedPhoto {
-    display: none;
-    width: 100%;
-    max-width: 420px;
-    max-height: 320px;
-    object-fit: contain;
-    border-radius: 14px;
-    margin: 10px 0;
-    border: 1px solid #30394b;
-}
-.photo-status {
-    color: var(--muted);
-    font-size: 12px;
-    margin: 5px 0 10px;
-}
-
 </style>
 </head>
 
 <body>
 <div class="app">
 
-<aside class="sidebar">
-    <div class="brand">
-        <span class="brand-icon">☀️</span>
-        <span class="brand-name">Sun AI</span>
-    </div>
-
-    <button class="new-chat" onclick="newChat()">＋ New Chat</button>
-
-    <div class="sidebar-label">YOUR ASSISTANT</div>
-    <div class="history-item">☀️ Sun AI Assistant</div>
-
-    <div class="sidebar-bottom">
-        Sun AI<br>
-        Created by Syed Faizaanuddin Ahmed
-    </div>
-</aside>
-
-<main class="main">
-
-<header class="topbar">
-    <div class="topbar-title">☀ Sun AI</div>
-    <div class="status"><span class="green-dot">●</span>AI Online</div>
-</header>
-
-<section class="chat" id="chat">
-    <div class="chat-inner">
-
-        <div class="welcome" id="welcome">
-            <div class="welcome-sun">☀️</div>
-            <h1>Welcome to Sun AI</h1>
-            <p>Your intelligent AI assistant.<br>
-            Ask anything. Discover everything.</p>
+    <aside class="sidebar" id="sidebar">
+        <div class="logo">
+            <div class="sun-logo">☀</div>
+            Sun <span>AI</span>
         </div>
 
-        <div id="messages"></div>
+        <button class="new-chat" onclick="newChat()">＋ New Chat</button>
 
-    </div>
-</section>
+        <div class="side-label">YOUR ASSISTANT</div>
+        <div class="side-item" onclick="newChat()">☀ &nbsp; Sun AI Chat</div>
+        <div class="side-item" onclick="document.getElementById('photoInput').click()">▧ &nbsp; Upload a Photo</div>
+        <div class="side-item" onclick="generateImage()">✦ &nbsp; Create an Image</div>
 
-<div class="input-area">
-    <div class="input-wrap">
-
-
-        <div class="photo-tools">
-            <button type="button" onclick="document.getElementById('photoInput').click()">🖼️ Upload Photo</button>
-            <button type="button" onclick="openCamera()">📷 Take Photo</button>
-            <button type="button" onclick="generateImage()">✨ Generate Image</button>
-            <input type="file" id="photoInput" accept="image/*" hidden onchange="handlePhotoUpload(event)">
+        <div class="sidebar-bottom">
+            <div class="owner">
+                <div class="owner-avatar">☀</div>
+                <div>
+                    <div class="owner-name">Sun AI</div>
+                    <div class="owner-status">Created by its owner</div>
+                </div>
+            </div>
         </div>
-        <video id="cameraPreview" autoplay playsinline></video>
-        <button type="button" id="captureBtn" onclick="capturePhoto()" style="display:none">📸 Capture Photo</button>
-        <canvas id="photoCanvas" hidden></canvas>
-        <img id="selectedPhoto" alt="Selected photo preview">
-        <div id="photoStatus" class="photo-status"></div>
+    </aside>
 
-        <div class="input-box">
-            <textarea id="input"
-                rows="1"
-                placeholder="Message Sun AI..."
-                aria-label="Message Sun AI"
-                oninput="resizeInput(this)"
-                onkeydown="handleKey(event)"></textarea>
+    <main class="main">
 
-            <button class="send" id="send"
-                onclick="sendMessage()"
-                aria-label="Send message">↑</button>
-        </div>
+        <header class="topbar">
+            <button class="mobile-menu" onclick="toggleSidebar()">☰</button>
+            <div class="top-title">Sun AI <span style="color:#ff9d35">✦</span></div>
+            <div class="status"><span class="status-dot"></span> AI Assistant</div>
+        </header>
 
-        <div class="footer">
-            Sun AI may make mistakes. Verify important information.
-        </div>
+        <section class="chat-area" id="chatArea">
+            <div class="chat-content" id="chatContent">
 
-    </div>
-</div>
+                <div class="welcome" id="welcome">
+                    <div class="welcome-sun">☀</div>
+                    <h1>Welcome to <span>Sun AI</span></h1>
+                    <p>Your intelligent AI assistant. Ask anything, explore ideas, create images, or upload a photo to get started.</p>
 
-</main>
+                    <div class="suggestions">
+                        <button class="suggestion" onclick="useSuggestion('Explain something in simple words')">
+                            ✦ Learn something
+                            <small>Explain a topic in easy language</small>
+                        </button>
+
+                        <button class="suggestion" onclick="useSuggestion('Help me write something professional')">
+                            ✎ Write something
+                            <small>Messages, essays, and more</small>
+                        </button>
+
+                        <button class="suggestion" onclick="useSuggestion('Give me a creative idea for a project')">
+                            ◇ Get creative
+                            <small>Explore new ideas</small>
+                        </button>
+
+                        <button class="suggestion" onclick="useSuggestion('Help me solve a difficult problem step by step')">
+                            ◎ Solve a problem
+                            <small>Understand it step by step</small>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="input-section">
+            <div class="input-content">
+
+                <video id="cameraPreview" autoplay playsinline></video>
+                <button class="tool-btn" id="captureBtn" onclick="capturePhoto()">📸 Capture Photo</button>
+                <canvas id="photoCanvas" style="display:none"></canvas>
+
+                <div class="photo-preview" id="photoPreview">
+                    <img id="selectedPhoto" alt="Selected photo">
+                    <button class="remove-photo" onclick="removePhoto()">×</button>
+                </div>
+
+                <div class="input-box">
+                    <textarea id="messageInput" rows="1" placeholder="Message Sun AI..." onkeydown="handleEnter(event)" oninput="resizeInput(this)"></textarea>
+
+                    <div class="input-actions">
+                        <div class="tools">
+                            <button class="tool-btn" onclick="document.getElementById('photoInput').click()">＋ Photo</button>
+                            <button class="tool-btn" onclick="openCamera()">📷 Camera</button>
+                            <button class="tool-btn" onclick="generateImage()">✦ Create Image</button>
+                        </div>
+
+                        <button class="send-btn" id="sendBtn" onclick="sendMessage()">↑</button>
+                    </div>
+                </div>
+
+                <input type="file" id="photoInput" accept="image/*" onchange="handlePhotoUpload(event)">
+
+                <div class="disclaimer">Sun AI can make mistakes. Check important information.</div>
+            </div>
+        </section>
+
+    </main>
 </div>
 
 <script>
-const input = document.getElementById("input");
-const messages = document.getElementById("messages");
-const chat = document.getElementById("chat");
-const welcome = document.getElementById("welcome");
-const sendButton = document.getElementById("send");
+let selectedPhotoData = null;
+let cameraStream = null;
+let isSending = false;
 
-function resizeInput(el) {
-    el.style.height = "auto";
-    el.style.height = Math.min(el.scrollHeight, 140) + "px";
+const chatContent = document.getElementById("chatContent");
+const chatArea = document.getElementById("chatArea");
+const messageInput = document.getElementById("messageInput");
+const sendBtn = document.getElementById("sendBtn");
+
+function toggleSidebar() {
+    document.getElementById("sidebar").classList.toggle("open");
 }
 
-function escapeHTML(text) {
-    return String(text).replace(/[&<>"']/g, char => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;"
-    }[char]));
+function hideWelcome() {
+    const welcome = document.getElementById("welcome");
+    if (welcome) welcome.remove();
 }
 
-function addUserMessage(text) {
-    const row = document.createElement("div");
-    row.className = "message user-message";
-
-    const content = document.createElement("div");
-    content.className = "message-content";
-    content.innerHTML = escapeHTML(text).replace(/\n/g, "<br>");
-
-    row.appendChild(content);
-    messages.appendChild(row);
+function useSuggestion(text) {
+    messageInput.value = text;
+    messageInput.focus();
+    resizeInput(messageInput);
 }
 
-function addAIMessage(text) {
-    const row = document.createElement("div");
-    row.className = "message ai-message";
-
-    const avatar = document.createElement("div");
-    avatar.className = "ai-avatar";
-    avatar.textContent = "☀️";
-
-    const content = document.createElement("div");
-    content.className = "message-content";
-    content.innerHTML = escapeHTML(text).replace(/\n/g, "<br>");
-
-    row.appendChild(avatar);
-    row.appendChild(content);
-    messages.appendChild(row);
-
-    return content;
+function resizeInput(element) {
+    element.style.height = "auto";
+    element.style.height = Math.min(element.scrollHeight, 150) + "px";
 }
 
-function scrollToBottom() {
-    requestAnimationFrame(() => {
-        chat.scrollTop = chat.scrollHeight;
-    });
-}
-
-async function sendMessage() {
-    const text = input.value.trim();
-
-    if (!text || sendButton.disabled) return;
-
-    welcome.style.display = "none";
-    addUserMessage(text);
-
-    input.value = "";
-    resizeInput(input);
-
-    sendButton.disabled = true;
-
-    const reply = addAIMessage("Thinking...");
-    reply.classList.add("typing");
-
-    scrollToBottom();
-
-    try {
-        const response = await fetch("/chat", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({message: text})
-        });
-
-        const data = await response.json();
-
-        if (!response.ok) {
-            throw new Error(data.error || "AI service error");
-        }
-
-        reply.classList.remove("typing");
-
-        reply.innerHTML = escapeHTML(
-            data.reply || data.response || data.message || "No response received."
-        ).replace(/\n/g, "<br>");
-
-    } catch (error) {
-        console.error(error);
-
-        reply.classList.remove("typing");
-        reply.textContent =
-            "I'm temporarily unable to connect to my AI service. Please try again later.";
-    }
-
-    sendButton.disabled = false;
-    input.focus();
-    scrollToBottom();
-}
-
-function handleKey(event) {
+function handleEnter(event) {
     if (event.key === "Enter" && !event.shiftKey) {
         event.preventDefault();
         sendMessage();
     }
 }
 
-function newChat() {
-    messages.innerHTML = "";
-    welcome.style.display = "flex";
-    input.value = "";
-    resizeInput(input);
-    input.focus();
+function scrollToBottom() {
+    chatArea.scrollTop = chatArea.scrollHeight;
 }
 
-let selectedPhotoData = "";
-let cameraStream = null;
+function addUserMessage(text, photo = null) {
+    hideWelcome();
+
+    const message = document.createElement("div");
+    message.className = "message user";
+
+    const body = document.createElement("div");
+    body.className = "message-body";
+
+    if (text) {
+        const textDiv = document.createElement("div");
+        textDiv.textContent = text;
+        body.appendChild(textDiv);
+    }
+
+    if (photo) {
+        const img = document.createElement("img");
+        img.src = photo;
+        img.className = "message-image";
+        img.alt = "Uploaded photo";
+        body.appendChild(img);
+    }
+
+    message.appendChild(body);
+    chatContent.appendChild(message);
+    scrollToBottom();
+}
+
+function addAIMessage(text) {
+    hideWelcome();
+
+    const message = document.createElement("div");
+    message.className = "message ai";
+
+    const avatar = document.createElement("div");
+    avatar.className = "avatar";
+    avatar.textContent = "☀";
+
+    const body = document.createElement("div");
+    body.className = "message-body";
+
+    body.textContent = text || "I couldn't generate a response.";
+
+    message.appendChild(avatar);
+    message.appendChild(body);
+    chatContent.appendChild(message);
+    scrollToBottom();
+
+    return body;
+}
+
+function showTyping() {
+    hideWelcome();
+
+    const message = document.createElement("div");
+    message.className = "message ai";
+    message.id = "typingMessage";
+
+    const avatar = document.createElement("div");
+    avatar.className = "avatar";
+    avatar.textContent = "☀";
+
+    const body = document.createElement("div");
+    body.className = "message-body typing";
+    body.innerHTML = 'Sun AI is thinking <span class="typing-dots"><span>●</span> <span>●</span> <span>●</span></span>';
+
+    message.appendChild(avatar);
+    message.appendChild(body);
+    chatContent.appendChild(message);
+    scrollToBottom();
+}
+
+function removeTyping() {
+    const typing = document.getElementById("typingMessage");
+    if (typing) typing.remove();
+}
 
 function handlePhotoUpload(event) {
-    const file = event.target.files && event.target.files[0];
+    const file = event.target.files[0];
     if (!file) return;
+
     if (!file.type.startsWith("image/")) {
-        alert("Please choose an image file.");
+        alert("Please select an image file.");
         return;
     }
+
+    if (file.size > 10 * 1024 * 1024) {
+        alert("Please select an image smaller than 10 MB.");
+        event.target.value = "";
+        return;
+    }
+
     const reader = new FileReader();
-    reader.onload = () => {
-        selectedPhotoData = reader.result;
-        const preview = document.getElementById("selectedPhoto");
-        preview.src = selectedPhotoData;
-        preview.style.display = "block";
-        document.getElementById("photoStatus").textContent =
-            "Photo selected. Add a message describing what you want Sun AI to do with it.";
-        stopCamera();
+
+    reader.onload = function(e) {
+        selectedPhotoData = e.target.result;
+        document.getElementById("selectedPhoto").src = selectedPhotoData;
+        document.getElementById("photoPreview").style.display = "block";
+        messageInput.focus();
     };
+
     reader.readAsDataURL(file);
+    event.target.value = "";
+}
+
+function removePhoto() {
+    selectedPhotoData = null;
+    document.getElementById("photoPreview").style.display = "none";
+    document.getElementById("selectedPhoto").src = "";
+    document.getElementById("photoInput").value = "";
 }
 
 async function openCamera() {
-    const video = document.getElementById("cameraPreview");
-    const capture = document.getElementById("captureBtn");
-    const status = document.getElementById("photoStatus");
     try {
         stopCamera();
+
         cameraStream = await navigator.mediaDevices.getUserMedia({
             video: { facingMode: "environment" },
             audio: false
         });
+
+        const video = document.getElementById("cameraPreview");
         video.srcObject = cameraStream;
         video.style.display = "block";
-        capture.style.display = "inline-block";
-        status.textContent = "Camera is open. Press Capture Photo when ready.";
-    } catch (err) {
-        status.textContent = "Camera access failed. Please allow camera permission or use Upload Photo.";
+        document.getElementById("captureBtn").style.display = "inline-block";
+
+    } catch (error) {
+        alert("Camera could not open. Please allow camera permission or use Upload Photo.");
     }
 }
 
 function capturePhoto() {
     const video = document.getElementById("cameraPreview");
     const canvas = document.getElementById("photoCanvas");
-    if (!video.videoWidth || !video.videoHeight) {
-        document.getElementById("photoStatus").textContent = "Camera is not ready yet. Please wait a moment.";
+
+    if (!video.videoWidth) {
+        alert("Camera is not ready yet.");
         return;
     }
+
     canvas.width = video.videoWidth;
     canvas.height = video.videoHeight;
-    canvas.getContext("2d").drawImage(video, 0, 0, canvas.width, canvas.height);
-    selectedPhotoData = canvas.toDataURL("image/jpeg", 0.88);
-    const preview = document.getElementById("selectedPhoto");
-    preview.src = selectedPhotoData;
-    preview.style.display = "block";
-    document.getElementById("photoStatus").textContent =
-        "Photo captured. Add a message describing what you want Sun AI to do with it.";
+
+    const ctx = canvas.getContext("2d");
+    ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+    selectedPhotoData = canvas.toDataURL("image/jpeg", 0.85);
+
+    document.getElementById("selectedPhoto").src = selectedPhotoData;
+    document.getElementById("photoPreview").style.display = "block";
+
     stopCamera();
 }
 
@@ -717,69 +891,198 @@ function stopCamera() {
         cameraStream.getTracks().forEach(track => track.stop());
         cameraStream = null;
     }
+
     const video = document.getElementById("cameraPreview");
     video.srcObject = null;
     video.style.display = "none";
     document.getElementById("captureBtn").style.display = "none";
 }
 
+async function sendMessage() {
+    if (isSending) return;
+
+    const text = messageInput.value.trim();
+    const photo = selectedPhotoData;
+
+    if (!text && !photo) return;
+
+    isSending = true;
+    sendBtn.disabled = true;
+
+    addUserMessage(text, photo);
+
+    messageInput.value = "";
+    resizeInput(messageInput);
+
+    removePhoto();
+    stopCamera();
+
+    showTyping();
+
+    try {
+        const payload = photo
+            ? {
+                messages: [{
+                    role: "user",
+                    content: [
+                        {
+                            type: "text",
+                            text: text || "Please describe this image."
+                        },
+                        {
+                            type: "image_url",
+                            image_url: {
+                                url: photo
+                            }
+                        }
+                    ]
+                }]
+            }
+            : {
+                message: text
+            };
+
+        const response = await fetch("/chat", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(payload)
+        });
+
+        const data = await response.json();
+
+        removeTyping();
+
+        if (!response.ok) {
+            const errorMessage = data.reply || data.error || data.details || "Server error: " + response.status;
+            addAIMessage(typeof errorMessage === "string" ? errorMessage : JSON.stringify(errorMessage));
+            return;
+        }
+
+        const reply = data.reply || data.response || data.message || "I couldn't generate a response.";
+        addAIMessage(typeof reply === "string" ? reply : JSON.stringify(reply));
+
+    } catch (error) {
+        removeTyping();
+        addAIMessage("Connection error. Please try again. " + error.message);
+    } finally {
+        isSending = false;
+        sendBtn.disabled = false;
+        messageInput.focus();
+    }
+}
+
 async function generateImage() {
-    const prompt = input.value.trim();
+    const prompt = messageInput.value.trim();
+
     if (!prompt) {
-        input.focus();
-        document.getElementById("photoStatus").textContent =
-            "Type an image description in the message box first. Example: A cute parrot standing on one leg.";
+        messageInput.value = "A beautiful sunset over the ocean, cinematic lighting";
+        messageInput.focus();
+        alert("Type your image description in the message box, then press Create Image again.");
         return;
     }
-    welcome.style.display = "none";
-    addUserMessage("Generate image: " + prompt);
-    input.value = "";
-    resizeInput(input);
-    sendButton.disabled = true;
-    const reply = addAIMessage("Creating your image... ☀️");
-    reply.classList.add("typing");
-    scrollToBottom();
+
+    if (isSending) return;
+
+    isSending = true;
+    sendBtn.disabled = true;
+
+    addUserMessage("Create an image: " + prompt);
+    messageInput.value = "";
+    resizeInput(messageInput);
+    showTyping();
 
     try {
         const response = await fetch("/generate-image", {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            headers: {
+                "Content-Type": "application/json"
+            },
             body: JSON.stringify({ prompt: prompt })
         });
+
         const data = await response.json();
-        if (!response.ok) throw new Error(data.error || "Image generation failed");
+        removeTyping();
 
-        reply.classList.remove("typing");
-        reply.textContent = data.reply || "Here is your generated image!";
-        if (data.image) {
-            const img = document.createElement("img");
-            img.src = data.image;
-            img.alt = "Generated by Sun AI";
-            img.style.cssText = "display:block;max-width:100%;width:auto;max-height:600px;border-radius:14px;margin-top:12px;border:1px solid #30394b;";
-            reply.appendChild(img);
-
-            const download = document.createElement("a");
-            download.href = data.image;
-            download.download = "sun-ai-generated-image.jpg";
-            download.textContent = "⬇️ Download image";
-            download.style.cssText = "display:inline-block;margin-top:10px;color:#ffbd63;";
-            reply.appendChild(download);
-        } else {
-            reply.textContent += " (No image data was returned by the server.)";
+        if (!response.ok) {
+            addAIMessage(data.error || data.details || "Image generation failed.");
+            return;
         }
-    } catch (error) {
-        reply.classList.remove("typing");
-        reply.textContent = "Image generation error: " + error.message;
-    } finally {
-        sendButton.disabled = false;
-        input.focus();
+
+        const imageUrl = data.image_url || data.url || data.image;
+
+        if (!imageUrl) {
+            addAIMessage("The server did not return an image. Please check your image generation backend.");
+            return;
+        }
+
+        const body = addAIMessage("Here is your generated image!");
+
+        const img = document.createElement("img");
+        img.className = "generated-image";
+        img.src = imageUrl;
+        img.alt = prompt;
+        img.loading = "lazy";
+
+        body.appendChild(img);
+
+        const link = document.createElement("a");
+        link.className = "download-image";
+        link.href = imageUrl;
+        link.target = "_blank";
+        link.rel = "noopener";
+        link.download = "sun-ai-image.png";
+        link.textContent = "⬇ Open / Download Image";
+
+        body.appendChild(link);
         scrollToBottom();
+
+    } catch (error) {
+        removeTyping();
+        addAIMessage("Image generation connection error: " + error.message);
+    } finally {
+        isSending = false;
+        sendBtn.disabled = false;
+        messageInput.focus();
     }
 }
 
+function newChat() {
+    stopCamera();
+    removePhoto();
 
+    chatContent.innerHTML = `
+        <div class="welcome" id="welcome">
+            <div class="welcome-sun">☀</div>
+            <h1>Welcome to <span>Sun AI</span></h1>
+            <p>Your intelligent AI assistant. Ask anything, explore ideas, create images, or upload a photo to get started.</p>
+
+            <div class="suggestions">
+                <button class="suggestion" onclick="useSuggestion('Explain something in simple words')">
+                    ✦ Learn something
+                    <small>Explain a topic in easy language</small>
+                </button>
+                <button class="suggestion" onclick="useSuggestion('Help me write something professional')">
+                    ✎ Write something
+                    <small>Messages, essays, and more</small>
+                </button>
+                <button class="suggestion" onclick="useSuggestion('Give me a creative idea for a project')">
+                    ◇ Get creative
+                    <small>Explore new ideas</small>
+                </button>
+                <button class="suggestion" onclick="useSuggestion('Help me solve a difficult problem step by step')">
+                    ◎ Solve a problem
+                    <small>Understand it step by step</small>
+                </button>
+            </div>
+        </div>
+    `;
+
+    messageInput.value = "";
+    resizeInput(messageInput);
+    document.getElementById("sidebar").classList.remove("open");
+}
 </script>
-
 </body>
 </html>
-```

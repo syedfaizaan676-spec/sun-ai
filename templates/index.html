@@ -3,35 +3,54 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sun AI | Your Intelligent Assistant</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#080b12">
+<title>Sun AI</title>
 
 <style>
+:root {
+    --bg: #080b12;
+    --sidebar: #0d111b;
+    --text: #f4f4f5;
+    --muted: #8b97aa;
+    --line: #202635;
+    --orange: #ffab35;
+    --user: #202b40;
+}
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-body {
-    background: #080b12;
-    color: #f4f4f5;
-    font-family: Inter, Arial, sans-serif;
-    height: 100vh;
+html, body {
+    width: 100%;
+    height: 100%;
     overflow: hidden;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    height: 100dvh;
 }
 
 .app {
     display: flex;
-    height: 100vh;
+    height: 100%;
+    width: 100%;
 }
 
 /* SIDEBAR */
+
 .sidebar {
     width: 260px;
-    background: #0d111b;
-    border-right: 1px solid #202635;
-    padding: 22px 16px;
+    flex-shrink: 0;
+    background: var(--sidebar);
+    border-right: 1px solid var(--line);
+    padding: 24px 16px;
     display: flex;
     flex-direction: column;
 }
@@ -43,53 +62,46 @@ body {
     margin-bottom: 30px;
 }
 
-.sun {
-    width: 40px;
-    height: 40px;
-    background: radial-gradient(circle, #fff4a3, #ff9d00, #ff4d00);
-    border-radius: 50%;
-    box-shadow: 0 0 25px #ff9d0060;
-    animation: glow 3s infinite alternate;
+.logo-sun {
+    font-size: 30px;
+    filter: drop-shadow(0 0 12px #ff9d0080);
+    animation: sunGlow 3s infinite alternate;
 }
 
-@keyframes glow {
-    from { box-shadow: 0 0 15px #ff9d0060; }
-    to { box-shadow: 0 0 35px #ff9d00; }
+@keyframes sunGlow {
+    from { filter: drop-shadow(0 0 5px #ff9d0040); }
+    to { filter: drop-shadow(0 0 18px #ff9d00); }
 }
 
 .logo h2 {
     font-size: 22px;
-    background: linear-gradient(90deg,#ffb347,#ff6a00);
-    -webkit-background-clip: text;
-    color: transparent;
+    color: var(--orange);
 }
 
 .new-chat {
-    background: #171e2c;
-    border: 1px solid #293346;
-    color: white;
     padding: 14px;
     border-radius: 12px;
+    border: 1px solid #293346;
+    background: #171e2c;
+    color: white;
     cursor: pointer;
     font-size: 15px;
-    transition: .3s;
 }
 
 .new-chat:hover {
     background: #222d40;
-    transform: translateY(-2px);
 }
 
-.sidebar-label {
-    color: #737f95;
+.sidebar-title {
+    color: var(--muted);
     font-size: 12px;
-    margin: 25px 8px 12px;
+    margin: 26px 8px 12px;
 }
 
 .history {
-    color: #9ca8bb;
-    font-size: 14px;
     padding: 12px;
+    color: #b5bfd0;
+    font-size: 14px;
     border-radius: 9px;
 }
 
@@ -99,178 +111,322 @@ body {
 
 .sidebar-bottom {
     margin-top: auto;
-    border-top: 1px solid #202635;
-    padding-top: 18px;
-    color: #9ca8bb;
-    font-size: 13px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.7;
 }
 
-/* MAIN */
+/* MAIN CHAT */
+
 .main {
-    flex: 1;
     display: flex;
     flex-direction: column;
-    position: relative;
+    flex: 1;
+    min-width: 0;
+    height: 100%;
     background:
-        radial-gradient(ellipse at 50% 0%, #182033 0%, transparent 60%),
-        #080b12;
+        radial-gradient(ellipse at top, #151c2c 0%, transparent 55%),
+        var(--bg);
 }
 
 .topbar {
-    height: 70px;
-    border-bottom: 1px solid #1b2230;
+    height: 65px;
+    flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 30px;
+    padding: 0 28px;
+    border-bottom: 1px solid #171e2b;
+    background: #080b12d9;
+}
+
+.topbar-title {
+    font-size: 15px;
+    font-weight: 600;
 }
 
 .status {
-    font-size: 13px;
-    color: #8b97aa;
+    font-size: 12px;
+    color: var(--muted);
 }
 
-.status span {
+.status-dot {
     color: #4ade80;
+    margin-right: 5px;
 }
+
+/* MESSAGE AREA */
 
 .chat {
     flex: 1;
+    min-height: 0;
     overflow-y: auto;
-    padding: 30px 20px;
+    overscroll-behavior: contain;
+    scroll-behavior: smooth;
+}
+
+.chat-inner {
+    max-width: 850px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 30px 28px 45px;
 }
 
 .welcome {
+    min-height: 55vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
     text-align: center;
-    margin: 12vh auto 40px;
-    max-width: 600px;
-    animation: appear .8s ease;
+    animation: fadeIn .7s ease;
 }
 
-.welcome-icon {
-    font-size: 55px;
-    margin-bottom: 25px;
-    filter: drop-shadow(0 0 20px #ff9d0070);
+.welcome-sun {
+    font-size: 60px;
+    margin-bottom: 24px;
+    filter: drop-shadow(0 0 22px #ff9d0060);
 }
 
 .welcome h1 {
-    font-size: 38px;
-    margin-bottom: 14px;
-    background: linear-gradient(90deg,#fff,#ffb347);
+    font-size: clamp(27px, 4vw, 38px);
+    margin-bottom: 15px;
+    background: linear-gradient(90deg, #fff, #ffbd63);
     -webkit-background-clip: text;
+    background-clip: text;
     color: transparent;
 }
 
 .welcome p {
-    color: #8d99ad;
-    font-size: 16px;
-    line-height: 1.7;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.8;
 }
 
-.messages {
-    max-width: 800px;
-    margin: auto;
-}
+/* MESSAGES */
 
 .message {
-    padding: 18px 22px;
-    margin: 18px 0;
-    border-radius: 18px;
-    line-height: 1.7;
-    white-space: pre-wrap;
-    animation: appear .35s ease;
+    display: flex;
+    gap: 14px;
+    margin: 28px 0;
+    animation: fadeIn .3s ease;
+    line-height: 1.75;
+    font-size: 15px;
 }
 
-.user {
-    background: #1a2436;
-    margin-left: auto;
-    max-width: 85%;
-    border: 1px solid #29364c;
+.message-content {
+    min-width: 0;
+    flex: 1;
+    overflow-wrap: anywhere;
 }
 
-.bot {
-    background: #101621;
-    border: 1px solid #202a3b;
-    max-width: 90%;
+.user-message {
+    justify-content: flex-end;
 }
 
-.bot-name {
-    color: #ffb347;
-    font-size: 13px;
-    margin-bottom: 8px;
+.user-message .message-content {
+    flex: initial;
+    max-width: 80%;
+    background: var(--user);
+    padding: 12px 18px;
+    border-radius: 20px;
+    color: #f4f6fb;
 }
 
-@keyframes appear {
-    from { opacity: 0; transform: translateY(15px); }
+.ai-message {
+    align-items: flex-start;
+}
+
+.ai-avatar {
+    flex-shrink: 0;
+    font-size: 21px;
+    padding-top: 1px;
+}
+
+.ai-message .message-content {
+    color: #e3e8f1;
+    padding-top: 2px;
+}
+
+.typing {
+    color: var(--muted);
+    animation: pulse 1.2s infinite;
+}
+
+@keyframes pulse {
+    50% { opacity: .4; }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
     to { opacity: 1; transform: translateY(0); }
 }
 
-/* INPUT */
+/* INPUT AREA */
+
 .input-area {
-    padding: 20px;
-    background: linear-gradient(transparent,#080b12 30%);
+    flex-shrink: 0;
+    padding: 15px 20px 12px;
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+    background: linear-gradient(to bottom, transparent, #080b12 20%);
+}
+
+.input-wrap {
+    max-width: 850px;
+    margin: 0 auto;
 }
 
 .input-box {
-    max-width: 800px;
-    margin: auto;
     display: flex;
-    align-items: center;
+    align-items: flex-end;
+    gap: 10px;
+    padding: 8px 9px 8px 17px;
+    border: 1px solid #30394b;
+    border-radius: 20px;
     background: #111824;
-    border: 1px solid #293447;
-    border-radius: 18px;
-    padding: 8px;
-    transition: .3s;
+    box-shadow: 0 5px 25px #0003;
+    transition: border .2s, box-shadow .2s;
 }
 
 .input-box:focus-within {
-    border-color: #ff9d0080;
-    box-shadow: 0 0 20px #ff9d0010;
+    border-color: #ffab3580;
+    box-shadow: 0 0 20px #ffab3510;
 }
 
 textarea {
     flex: 1;
+    min-width: 0;
+    max-height: 160px;
+    resize: none;
+    overflow-y: auto;
     background: transparent;
     color: white;
     border: none;
     outline: none;
-    resize: none;
-    padding: 14px;
+    font: inherit;
     font-size: 15px;
-    font-family: inherit;
-    max-height: 150px;
+    line-height: 1.5;
+    padding: 10px 0;
+}
+
+textarea::placeholder {
+    color: #7d899d;
 }
 
 .send {
-    width: 45px;
-    height: 45px;
-    background: linear-gradient(135deg,#ffb347,#ff6a00);
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
     border: none;
-    border-radius: 12px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #ffbd63, #ff8500);
     color: #111;
-    font-size: 20px;
+    font-size: 22px;
+    font-weight: bold;
     cursor: pointer;
-    transition: .3s;
+    transition: transform .2s;
 }
 
 .send:hover {
-    transform: scale(1.07);
-    box-shadow: 0 0 20px #ff9d0040;
+    transform: scale(1.05);
+}
+
+.send:disabled {
+    opacity: .5;
+    cursor: wait;
 }
 
 .footer {
     text-align: center;
+    color: #667186;
     font-size: 11px;
-    color: #566176;
-    padding-top: 12px;
+    margin-top: 10px;
 }
 
-@media(max-width:700px) {
-    .sidebar { display: none; }
-    .topbar { padding: 0 18px; }
-    .welcome h1 { font-size: 29px; }
-    .welcome { margin-top: 10vh; }
-    .input-area { padding: 12px; }
+/* MOBILE */
+
+@media(max-width: 700px) {
+    .sidebar {
+        display: none;
+    }
+
+    .topbar {
+        height: 54px;
+        padding: 0 17px;
+    }
+
+    .topbar-title {
+        font-size: 14px;
+    }
+
+    .status {
+        font-size: 11px;
+    }
+
+    .chat-inner {
+        padding: 20px 18px 30px;
+    }
+
+    .welcome {
+        min-height: 60vh;
+    }
+
+    .welcome-sun {
+        font-size: 48px;
+        margin-bottom: 20px;
+    }
+
+    .welcome h1 {
+        font-size: 27px;
+    }
+
+    .welcome p {
+        font-size: 14px;
+    }
+
+    .message {
+        font-size: 15px;
+        margin: 24px 0;
+        gap: 10px;
+    }
+
+    .user-message .message-content {
+        max-width: 88%;
+        padding: 11px 15px;
+    }
+
+    .ai-avatar {
+        font-size: 19px;
+    }
+
+    .input-area {
+        padding: 10px 12px 10px;
+        padding-bottom: max(10px, env(safe-area-inset-bottom));
+        background: #080b12;
+    }
+
+    .input-box {
+        border-radius: 17px;
+        padding: 6px 7px 6px 14px;
+    }
+
+    textarea {
+        font-size: 16px;
+        padding: 10px 0;
+    }
+
+    .send {
+        width: 41px;
+        height: 41px;
+        border-radius: 13px;
+    }
+
+    .footer {
+        font-size: 10px;
+        margin-top: 7px;
+    }
 }
 </style>
 </head>
@@ -281,18 +437,17 @@ textarea {
 
 <aside class="sidebar">
     <div class="logo">
-        <div class="sun"></div>
+        <span class="logo-sun">☀️</span>
         <h2>Sun AI</h2>
     </div>
 
     <button class="new-chat" onclick="newChat()">＋ New Chat</button>
 
-    <div class="sidebar-label">YOUR ASSISTANT</div>
+    <div class="sidebar-title">YOUR ASSISTANT</div>
     <div class="history">☀️ Sun AI Assistant</div>
-    <div class="history">✨ Intelligent Chat</div>
 
     <div class="sidebar-bottom">
-        ☀️ Sun AI<br><br>
+        Sun AI<br>
         Created by Syed Faizaanuddin Ahmed
     </div>
 </aside>
@@ -300,32 +455,45 @@ textarea {
 <main class="main">
 
     <header class="topbar">
-        <div><b>Sun AI</b></div>
-        <div class="status"><span>●</span> AI Assistant Online</div>
+        <div class="topbar-title">☀ Sun AI</div>
+        <div class="status"><span class="status-dot">●</span>AI Online</div>
     </header>
 
     <section class="chat" id="chat">
-        <div class="welcome" id="welcome">
-            <div class="welcome-icon">☀️</div>
-            <h1>Welcome to Sun AI</h1>
-            <p>Your intelligent AI assistant.<br>
-            Ask anything. Discover everything.</p>
-        </div>
+        <div class="chat-inner">
 
-        <div class="messages" id="messages"></div>
+            <div class="welcome" id="welcome">
+                <div class="welcome-sun">☀️</div>
+                <h1>Welcome to Sun AI</h1>
+                <p>Your intelligent AI assistant.<br>
+                Ask anything. Discover everything.</p>
+            </div>
+
+            <div id="messages"></div>
+
+        </div>
     </section>
 
     <div class="input-area">
-        <div class="input-box">
-            <textarea id="input" rows="1"
-            placeholder="Message Sun AI..."
-            onkeydown="handleKey(event)"></textarea>
+        <div class="input-wrap">
 
-            <button class="send" onclick="sendMessage()">↑</button>
-        </div>
+            <div class="input-box">
+                <textarea id="input"
+                    rows="1"
+                    placeholder="Message Sun AI..."
+                    aria-label="Message Sun AI"
+                    oninput="resizeInput(this)"
+                    onkeydown="handleKey(event)"></textarea>
 
-        <div class="footer">
-            Sun AI can make mistakes. Always verify important information.
+                <button class="send" id="send"
+                    onclick="sendMessage()"
+                    aria-label="Send message">↑</button>
+            </div>
+
+            <div class="footer">
+                Sun AI may make mistakes. Verify important information.
+            </div>
+
         </div>
     </div>
 
@@ -333,55 +501,15 @@ textarea {
 </div>
 
 <script>
-async function sendMessage() {
-    const input = document.getElementById("input");
-    const messages = document.getElementById("messages");
-    const welcome = document.getElementById("welcome");
+const input = document.getElementById("input");
+const messages = document.getElementById("messages");
+const chat = document.getElementById("chat");
+const welcome = document.getElementById("welcome");
+const sendButton = document.getElementById("send");
 
-    const text = input.value.trim();
-    if (!text) return;
-
-    welcome.style.display = "none";
-
-    messages.innerHTML += `
-        <div class="message user">${escapeHTML(text)}</div>
-    `;
-
-    input.value = "";
-
-    const loading = document.createElement("div");
-    loading.className = "message bot";
-    loading.innerHTML = '<div class="bot-name">☀️ Sun AI</div>Thinking...';
-    messages.appendChild(loading);
-
-    document.getElementById("chat").scrollTop =
-        document.getElementById("chat").scrollHeight;
-
-    try {
-        const response = await fetch("/chat", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({message: text})
-        });
-
-        const data = await response.json();
-
-        loading.innerHTML = `
-            <div class="bot-name">☀️ Sun AI</div>
-            ${escapeHTML(data.reply || data.response || data.message || data.error || "No response received.")}
-        `;
-
-    } catch (error) {
-        loading.innerHTML = `
-            <div class="bot-name">☀️ Sun AI</div>
-            I'm temporarily unable to connect to my AI service. Please try again later.
-        `;
-    }
-
-    document.getElementById("chat").scrollTop =
-        document.getElementById("chat").scrollHeight;
+function resizeInput(el) {
+    el.style.height = "auto";
+    el.style.height = Math.min(el.scrollHeight, 160) + "px";
 }
 
 function escapeHTML(text) {
@@ -394,6 +522,90 @@ function escapeHTML(text) {
     }[char]));
 }
 
+function addUserMessage(text) {
+    const row = document.createElement("div");
+    row.className = "message user-message";
+
+    const content = document.createElement("div");
+    content.className = "message-content";
+    content.innerHTML = escapeHTML(text).replace(/\n/g, "<br>");
+
+    row.appendChild(content);
+    messages.appendChild(row);
+}
+
+function addAIMessage(text) {
+    const row = document.createElement("div");
+    row.className = "message ai-message";
+
+    const avatar = document.createElement("div");
+    avatar.className = "ai-avatar";
+    avatar.textContent = "☀️";
+
+    const content = document.createElement("div");
+    content.className = "message-content";
+    content.innerHTML = escapeHTML(text).replace(/\n/g, "<br>");
+
+    row.appendChild(avatar);
+    row.appendChild(content);
+    messages.appendChild(row);
+
+    return content;
+}
+
+function scrollToBottom() {
+    requestAnimationFrame(() => {
+        chat.scrollTop = chat.scrollHeight;
+    });
+}
+
+async function sendMessage() {
+    const text = input.value.trim();
+    if (!text || sendButton.disabled) return;
+
+    welcome.style.display = "none";
+    addUserMessage(text);
+
+    input.value = "";
+    resizeInput(input);
+    sendButton.disabled = true;
+
+    const reply = addAIMessage("Thinking...");
+    reply.classList.add("typing");
+
+    scrollToBottom();
+
+    try {
+        const response = await fetch("/chat", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ message: text })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || "AI service error");
+        }
+
+        reply.classList.remove("typing");
+        reply.innerHTML = escapeHTML(
+            data.reply || data.response || data.message || "No response received."
+        ).replace(/\n/g, "<br>");
+
+    } catch (error) {
+        reply.classList.remove("typing");
+        reply.textContent = "I'm temporarily unable to connect to my AI service. Please try again later.";
+        console.error(error);
+    }
+
+    sendButton.disabled = false;
+    input.focus();
+    scrollToBottom();
+}
+
 function handleKey(event) {
     if (event.key === "Enter" && !event.shiftKey) {
         event.preventDefault();
@@ -402,8 +614,11 @@ function handleKey(event) {
 }
 
 function newChat() {
-    document.getElementById("messages").innerHTML = "";
-    document.getElementById("welcome").style.display = "block";
+    messages.innerHTML = "";
+    welcome.style.display = "flex";
+    input.value = "";
+    resizeInput(input);
+    input.focus();
 }
 
 </script>

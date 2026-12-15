@@ -13,7 +13,7 @@ API_KEY = (
     or os.environ.get("HUGGINGFACEHUB_API_TOKEN")
 )
 
-MODEL = "Qwen/Qwen2.5-7B-Instruct:novita"
+MODEL = "deepseek-ai/DeepSeek-V4.1-Flash:fastest"
 
 # SUN AI PERSONALITY
 SYSTEM_PROMPT = """

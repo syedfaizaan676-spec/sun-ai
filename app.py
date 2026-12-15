@@ -275,3 +275,52 @@ if __name__ == "__main__":
         host="0.0.0.0",
         port=port
     )
+# ==============================
+# SUN AI IMAGE GENERATION
+# ==============================
+
+import requests
+from urllib.parse import quote
+
+@app.route("/generate-image", methods=["POST"])
+def generate_image():
+    try:
+        data = request.get_json(silent=True) or {}
+        prompt = data.get("prompt", "").strip()
+
+        if not prompt:
+            return jsonify({"error": "Please describe the image."}), 400
+
+        image_url = (
+            "https://gen.pollinations.ai/image/"
+            + quote(prompt)
+            + "?model=black-forest-labs/flux.1-schnell"
+        )
+
+        headers = {
+            "Authorization": f"Bearer {os.getenv('POLLINATIONS_API_KEY')}"
+        }
+
+        response = requests.get(
+            image_url,
+            headers=headers,
+            timeout=120
+        )
+
+        if response.status_code != 200:
+            return jsonify({
+                "error": "Image generation failed. Please try again.",
+                "details": response.text[:300]
+            }), response.status_code
+
+        import base64
+
+        image_base64 = base64.b64encode(response.content).decode("utf-8")
+
+        return jsonify({
+            "image": f"data:image/jpeg;base64,{image_base64}",
+            "reply": "Here is your generated image! ☀️"
+        })
+
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500

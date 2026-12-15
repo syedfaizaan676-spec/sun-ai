@@ -814,4 +814,70 @@ async function sendMessage() {
         chats.push(currentChat);
     }
 
-    document.get
+    document.getElementById("welcome")?.remove();
+
+    currentChat.messages.push({
+        role: "user",
+        text: text
+    });
+
+    addMessage(text, "user");
+
+    input.value = "";
+    input.style.height = "25px";
+
+    busy = true;
+    sendBtn.disabled = true;
+
+    const loading = addMessage("Sun is thinking", "assistant");
+    loading.innerHTML = 'Sun is thinking <span class="typing"><span>.</span><span>.</span><span>.</span></span>';
+
+    try {
+        const response = await fetch("/chat", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                message: text
+            })
+        });
+
+        const data = await response.json();
+
+        loading.textContent = data.reply || data.response || data.error || "I couldn't get a response.";
+
+        currentChat.messages.push({
+            role: "assistant",
+            text: loading.textContent
+        });
+
+        saveChats();
+
+    } catch (error) {
+        loading.textContent = "Connection error. Please try again.";
+    }
+
+    busy = false;
+    sendBtn.disabled = false;
+    input.focus();
+}
+
+input.addEventListener("keydown", function(e) {
+    if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        sendMessage();
+    }
+});
+
+input.addEventListener("input", function() {
+    this.style.height = "25px";
+    this.style.height = Math.min(this.scrollHeight,150) + "px";
+});
+
+renderHistory();
+</script>
+
+</body>
+</html>
+```

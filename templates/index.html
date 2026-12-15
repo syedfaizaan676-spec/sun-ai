@@ -394,6 +394,53 @@ textarea::placeholder {
         margin-top: 7px;
     }
 }
+
+/* PHOTO TOOLS */
+.photo-tools {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+}
+.photo-tools button,
+#captureBtn {
+    background: #171e2c;
+    border: 1px solid #30394b;
+    color: #ffbd63;
+    padding: 11px 15px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: .2s;
+}
+.photo-tools button:hover,
+#captureBtn:hover {
+    background: #252f42;
+    transform: translateY(-2px);
+}
+#captureBtn {
+    background: #ffad42;
+    color: #111;
+    border: none;
+    margin-top: 10px;
+}
+#cameraPreview,
+#selectedPhoto {
+    display: none;
+    width: 100%;
+    max-width: 420px;
+    max-height: 320px;
+    object-fit: contain;
+    border-radius: 14px;
+    margin: 10px 0;
+    border: 1px solid #30394b;
+}
+.photo-status {
+    color: var(--muted);
+    font-size: 12px;
+    margin: 5px 0 10px;
+}
+
 </style>
 </head>
 
@@ -441,6 +488,19 @@ textarea::placeholder {
 
 <div class="input-area">
     <div class="input-wrap">
+
+
+        <div class="photo-tools">
+            <button type="button" onclick="document.getElementById('photoInput').click()">🖼️ Upload Photo</button>
+            <button type="button" onclick="openCamera()">📷 Take Photo</button>
+            <button type="button" onclick="generateImage()">✨ Generate Image</button>
+            <input type="file" id="photoInput" accept="image/*" hidden onchange="handlePhotoUpload(event)">
+        </div>
+        <video id="cameraPreview" autoplay playsinline></video>
+        <button type="button" id="captureBtn" onclick="capturePhoto()" style="display:none">📸 Capture Photo</button>
+        <canvas id="photoCanvas" hidden></canvas>
+        <img id="selectedPhoto" alt="Selected photo preview">
+        <div id="photoStatus" class="photo-status"></div>
 
         <div class="input-box">
             <textarea id="input"
@@ -590,6 +650,134 @@ function newChat() {
     resizeInput(input);
     input.focus();
 }
+
+let selectedPhotoData = "";
+let cameraStream = null;
+
+function handlePhotoUpload(event) {
+    const file = event.target.files && event.target.files[0];
+    if (!file) return;
+    if (!file.type.startsWith("image/")) {
+        alert("Please choose an image file.");
+        return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+        selectedPhotoData = reader.result;
+        const preview = document.getElementById("selectedPhoto");
+        preview.src = selectedPhotoData;
+        preview.style.display = "block";
+        document.getElementById("photoStatus").textContent =
+            "Photo selected. Add a message describing what you want Sun AI to do with it.";
+        stopCamera();
+    };
+    reader.readAsDataURL(file);
+}
+
+async function openCamera() {
+    const video = document.getElementById("cameraPreview");
+    const capture = document.getElementById("captureBtn");
+    const status = document.getElementById("photoStatus");
+    try {
+        stopCamera();
+        cameraStream = await navigator.mediaDevices.getUserMedia({
+            video: { facingMode: "environment" },
+            audio: false
+        });
+        video.srcObject = cameraStream;
+        video.style.display = "block";
+        capture.style.display = "inline-block";
+        status.textContent = "Camera is open. Press Capture Photo when ready.";
+    } catch (err) {
+        status.textContent = "Camera access failed. Please allow camera permission or use Upload Photo.";
+    }
+}
+
+function capturePhoto() {
+    const video = document.getElementById("cameraPreview");
+    const canvas = document.getElementById("photoCanvas");
+    if (!video.videoWidth || !video.videoHeight) {
+        document.getElementById("photoStatus").textContent = "Camera is not ready yet. Please wait a moment.";
+        return;
+    }
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+    canvas.getContext("2d").drawImage(video, 0, 0, canvas.width, canvas.height);
+    selectedPhotoData = canvas.toDataURL("image/jpeg", 0.88);
+    const preview = document.getElementById("selectedPhoto");
+    preview.src = selectedPhotoData;
+    preview.style.display = "block";
+    document.getElementById("photoStatus").textContent =
+        "Photo captured. Add a message describing what you want Sun AI to do with it.";
+    stopCamera();
+}
+
+function stopCamera() {
+    if (cameraStream) {
+        cameraStream.getTracks().forEach(track => track.stop());
+        cameraStream = null;
+    }
+    const video = document.getElementById("cameraPreview");
+    video.srcObject = null;
+    video.style.display = "none";
+    document.getElementById("captureBtn").style.display = "none";
+}
+
+async function generateImage() {
+    const prompt = input.value.trim();
+    if (!prompt) {
+        input.focus();
+        document.getElementById("photoStatus").textContent =
+            "Type an image description in the message box first. Example: A cute parrot standing on one leg.";
+        return;
+    }
+    welcome.style.display = "none";
+    addUserMessage("Generate image: " + prompt);
+    input.value = "";
+    resizeInput(input);
+    sendButton.disabled = true;
+    const reply = addAIMessage("Creating your image... ☀️");
+    reply.classList.add("typing");
+    scrollToBottom();
+
+    try {
+        const response = await fetch("/generate-image", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ prompt: prompt })
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || "Image generation failed");
+
+        reply.classList.remove("typing");
+        reply.textContent = data.reply || "Here is your generated image!";
+        if (data.image) {
+            const img = document.createElement("img");
+            img.src = data.image;
+            img.alt = "Generated by Sun AI";
+            img.style.cssText = "display:block;max-width:100%;width:auto;max-height:600px;border-radius:14px;margin-top:12px;border:1px solid #30394b;";
+            reply.appendChild(img);
+
+            const download = document.createElement("a");
+            download.href = data.image;
+            download.download = "sun-ai-generated-image.jpg";
+            download.textContent = "⬇️ Download image";
+            download.style.cssText = "display:inline-block;margin-top:10px;color:#ffbd63;";
+            reply.appendChild(download);
+        } else {
+            reply.textContent += " (No image data was returned by the server.)";
+        }
+    } catch (error) {
+        reply.classList.remove("typing");
+        reply.textContent = "Image generation error: " + error.message;
+    } finally {
+        sendButton.disabled = false;
+        input.focus();
+        scrollToBottom();
+    }
+}
+
+
 </script>
 
 </body>

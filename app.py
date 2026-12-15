@@ -13,7 +13,7 @@ API_KEY = (
     or os.environ.get("HUGGINGFACEHUB_API_TOKEN")
 )
 
-MODEL = "Qwen/Qwen2.5-7B-Instruct"
+MODEL = "Qwen/Qwen2.5-7B-Instruct:novita"
 
 # SUN AI PERSONALITY
 SYSTEM_PROMPT = """

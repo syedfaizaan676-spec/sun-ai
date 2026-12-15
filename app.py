@@ -5,69 +5,55 @@ from flask import Flask, request, jsonify, render_template
 
 app = Flask(__name__)
 
-# ==========================================
+# =====================================
 # SUN AI SETTINGS
-# ==========================================
+# =====================================
 
-API_KEY = os.environ.get("OPENROUTER_API_KEY")
+API_KEY = os.environ.get("POLLINATIONS_API_KEY")
 
-API_URL = "https://openrouter.ai/api/v1/chat/completions"
+API_URL = "https://gen.pollinations.ai/v1/chat/completions"
 
-MODEL = "openrouter/free"
+MODEL = "openai/gpt-5.4-nano"
 
 OWNER_NAME = "Syed Faizaanuddin Ahmed"
 
 SYSTEM_PROMPT = f"""
-You are Sun AI, a powerful, intelligent, friendly,
-professional AI assistant created by OpenAI-style
-chat technology.
+You are Sun AI, a friendly, intelligent,
+professional AI assistant.
 
-Your owner and creator is {OWNER_NAME}.
+Your creator and owner is {OWNER_NAME}.
 
-If anyone asks who created you, who owns you,
-or who made you, tell them:
-"I was created by {OWNER_NAME}."
+If someone asks who created or owns you,
+answer that you were created by {OWNER_NAME}.
 
-You are helpful, smart, polite, creative,
-and conversational.
+You help with coding, education, writing,
+general knowledge, creativity and problem solving.
 
-You can help with:
-- General knowledge
-- Coding and programming
-- Education
-- Writing
-- Mathematics
-- Creative ideas
-- Problem solving
-
-Always give useful and clear answers.
-
-Never claim to generate images unless
-an image generation service actually does so.
+Answer naturally, clearly and helpfully.
 """
 
-# ==========================================
-# HOME
-# ==========================================
+
+# =====================================
+# HOME PAGE
+# =====================================
 
 @app.route("/")
 def home():
     return render_template("index.html")
 
 
-# ==========================================
+# =====================================
 # AI CHAT
-# ==========================================
+# =====================================
 
 @app.route("/chat", methods=["POST"])
 def chat():
 
     try:
-
         if not API_KEY:
             return jsonify({
-                "reply": "OpenRouter API key is missing. Please configure OPENROUTER_API_KEY in Render Environment.",
-                "error": "OPENROUTER_API_KEY missing"
+                "reply": "Pollinations API key is missing in Render.",
+                "error": "Missing POLLINATIONS_API_KEY"
             }), 500
 
         data = request.get_json(silent=True) or {}
@@ -75,19 +61,19 @@ def chat():
         user_messages = data.get("messages")
 
         if not user_messages:
-
             message = data.get("message", "").strip()
 
             if not message:
                 return jsonify({
-                    "reply": "Please enter a message.",
-                    "error": "Empty message"
+                    "reply": "Please enter a message."
                 }), 400
 
-            user_messages = [{
-                "role": "user",
-                "content": message
-            }]
+            user_messages = [
+                {
+                    "role": "user",
+                    "content": message
+                }
+            ]
 
         messages = [
             {
@@ -97,64 +83,35 @@ def chat():
         ]
 
         for msg in user_messages:
-
-            if not isinstance(msg, dict):
-                continue
-
-            role = msg.get("role")
-
-            if role not in ["user", "assistant"]:
-                continue
-
-            content = msg.get("content")
-
-            if content is None:
-                continue
-
-            messages.append({
-                "role": role,
-                "content": content
-            })
+            if msg.get("role") in ["user", "assistant"]:
+                messages.append({
+                    "role": msg["role"],
+                    "content": msg.get("content", "")
+                })
 
         response = requests.post(
             API_URL,
             headers={
-                "Authorization": "Bearer " + API_KEY,
-                "Content-Type": "application/json",
-                "HTTP-Referer": "https://sun-ai-1-5frw.onrender.com",
-                "X-Title": "Sun AI"
+                "Authorization": f"Bearer {API_KEY}",
+                "Content-Type": "application/json"
             },
             json={
                 "model": MODEL,
-                "messages": messages
+                "messages": messages,
+                "stream": False
             },
             timeout=120
         )
 
-        # OpenRouter error reporting
-
         if response.status_code != 200:
-
-            try:
-                error_data = response.json()
-            except Exception:
-                error_data = response.text
-
-            print("OPENROUTER ERROR:", error_data)
+            print("POLLINATIONS ERROR:", response.text)
 
             return jsonify({
-                "reply": "Sun AI could not get a response from OpenRouter.",
-                "error": error_data,
-                "details": error_data
+                "reply": "Pollinations AI returned an error.",
+                "error": response.text
             }), 502
 
         result = response.json()
-
-        if not result.get("choices"):
-            return jsonify({
-                "reply": "The AI returned an empty response.",
-                "error": result
-            }), 502
 
         reply = result["choices"][0]["message"]["content"]
 
@@ -165,40 +122,28 @@ def chat():
         })
 
     except requests.exceptions.Timeout:
-
         return jsonify({
-            "reply": "Sun AI is taking too long. Please try again.",
-            "error": "OpenRouter request timed out"
+            "reply": "Sun AI timed out. Please try again.",
+            "error": "Request timeout"
         }), 504
 
-    except requests.exceptions.RequestException as e:
-
-        print("NETWORK ERROR:", str(e))
-
-        return jsonify({
-            "reply": "Sun AI cannot connect to OpenRouter right now.",
-            "error": str(e)
-        }), 502
-
     except Exception as e:
-
-        print("CHAT ERROR:", str(e))
+        print("SUN AI ERROR:", str(e))
 
         return jsonify({
-            "reply": "An internal Sun AI error occurred.",
+            "reply": "Sun AI encountered an error.",
             "error": str(e)
         }), 500
 
 
-# ==========================================
+# =====================================
 # IMAGE GENERATION
-# ==========================================
+# =====================================
 
 @app.route("/generate-image", methods=["POST"])
 def generate_image():
 
     try:
-
         data = request.get_json(silent=True) or {}
 
         prompt = data.get("prompt", "").strip()
@@ -209,9 +154,9 @@ def generate_image():
             }), 400
 
         image_url = (
-            "https://image.pollinations.ai/prompt/"
+            "https://gen.pollinations.ai/image/"
             + requests.utils.quote(prompt)
-            + "?width=1024&height=1024&nologo=true"
+            + "?model=flux"
         )
 
         return jsonify({
@@ -222,83 +167,14 @@ def generate_image():
         })
 
     except Exception as e:
-
         return jsonify({
             "error": str(e)
         }), 500
 
 
-# ==========================================
-# IMAGE UPLOAD
-# ==========================================
-
-@app.route("/upload-image", methods=["POST"])
-def upload_image():
-
-    try:
-
-        if "image" not in request.files:
-
-            return jsonify({
-                "error": "Please upload an image."
-            }), 400
-
-        image = request.files["image"]
-
-        if not image.filename:
-
-            return jsonify({
-                "error": "No image selected."
-            }), 400
-
-        allowed_types = [
-            "image/jpeg",
-            "image/png",
-            "image/webp",
-            "image/gif"
-        ]
-
-        if image.mimetype not in allowed_types:
-
-            return jsonify({
-                "error": "Unsupported image format."
-            }), 400
-
-        image_data = image.read()
-
-        if len(image_data) > 10 * 1024 * 1024:
-
-            return jsonify({
-                "error": "Image must be smaller than 10 MB."
-            }), 400
-
-        import base64
-
-        encoded = base64.b64encode(
-            image_data
-        ).decode("utf-8")
-
-        image_url = (
-            f"data:{image.mimetype};base64,{encoded}"
-        )
-
-        return jsonify({
-            "success": True,
-            "image": image_url,
-            "image_url": image_url,
-            "filename": image.filename
-        })
-
-    except Exception as e:
-
-        return jsonify({
-            "error": str(e)
-        }), 500
-
-
-# ==========================================
+# =====================================
 # HEALTH CHECK
-# ==========================================
+# =====================================
 
 @app.route("/health")
 def health():
@@ -307,14 +183,13 @@ def health():
         "status": "online",
         "name": "Sun AI",
         "creator": OWNER_NAME,
-        "chat": "enabled",
-        "image_generation": "enabled"
+        "provider": "Pollinations"
     })
 
 
-# ==========================================
-# RENDER SERVER
-# ==========================================
+# =====================================
+# START SERVER
+# =====================================
 
 if __name__ == "__main__":
 

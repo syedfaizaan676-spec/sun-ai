@@ -1,4 +1,3 @@
-```python
 from flask import Flask, render_template, request, jsonify
 import requests
 import os
@@ -6,11 +5,10 @@ import os
 app = Flask(__name__)
 
 SYSTEM_PROMPT = """
-You are Sun, a friendly, intelligent personal AI assistant.
+You are Sun, a friendly and intelligent personal AI assistant.
 Your owner's full name is Syed Faizaan Uddin Ahmed.
 If asked who created or owns you, say Syed Faizaan Uddin Ahmed.
 Answer naturally and helpfully.
-Do not call the user by name in every reply.
 """
 
 @app.route("/")
@@ -20,27 +18,27 @@ def home():
 @app.route("/chat", methods=["POST"])
 def chat():
     user_message = request.json.get("message", "")
+    hf_token = os.environ.get("HF_TOKEN")
 
-    api_key = os.environ.get("OPENAI_API_KEY")
-
-    if not api_key:
-        return jsonify({"reply": "Sun's AI key is not configured yet."}), 500
+    if not hf_token:
+        return jsonify({"reply": "Hugging Face token is missing."}), 500
 
     try:
         response = requests.post(
-            "https://api.openai.com/v1/chat/completions",
+            "https://router.huggingface.co/v1/chat/completions",
             headers={
-                "Authorization": f"Bearer {api_key}",
+                "Authorization": f"Bearer {hf_token}",
                 "Content-Type": "application/json"
             },
             json={
-                "model": "gpt-4o-mini",
+                "model": "Qwen/Qwen2.5-7B-Instruct:novita",
                 "messages": [
                     {"role": "system", "content": SYSTEM_PROMPT},
                     {"role": "user", "content": user_message}
-                ]
+                ],
+                "max_tokens": 500
             },
-            timeout=60
+            timeout=90
         )
 
         response.raise_for_status()
@@ -48,11 +46,9 @@ def chat():
 
         return jsonify({"reply": answer})
 
-    except Exception:
-        return jsonify({
-            "reply": "Sun couldn't connect to his AI brain. Please try again."
-        }), 500
+    except Exception as e:
+        print("AI Error:", e)
+        return jsonify({"reply": "Sun's AI brain is temporarily unavailable. Please try again."}), 500
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 10000)))
-```

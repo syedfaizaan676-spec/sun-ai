@@ -1,31 +1,22 @@
 
 import os
 import re
-import time
-import base64
-import logging
 import requests
+import logging
 
 from flask import Flask, request, jsonify, render_template
-from requests.exceptions import Timeout, RequestException
 
-
-# ============================================================
-# SUN AI 2.0 — ADVANCED AI SYSTEM
-# ============================================================
+# =========================================================
+# SUN AI — ADVANCED AI ASSISTANT
+# =========================================================
 
 app = Flask(__name__)
 
-app.config["MAX_CONTENT_LENGTH"] = 20 * 1024 * 1024
-
 logging.basicConfig(level=logging.INFO)
 
-logger = logging.getLogger("SunAI")
-
-
-# ============================================================
+# =========================================================
 # CONFIGURATION
-# ============================================================
+# =========================================================
 
 API_KEY = os.environ.get("POLLINATIONS_API_KEY")
 
@@ -33,130 +24,245 @@ API_URL = "https://gen.pollinations.ai/v1/chat/completions"
 
 IMAGE_EDIT_URL = "https://gen.pollinations.ai/v1/images/edits"
 
-IMAGE_GENERATION_URL = (
-    "https://gen.pollinations.ai/v1/images/generations"
-)
+IMAGE_GENERATION_URL = "https://gen.pollinations.ai/v1/images/generations"
+
+CHAT_MODEL = "openai/gpt-5.4-nano"
+
+IMAGE_EDIT_MODEL = "black-forest-labs/flux.1-kontext-pro"
+
+IMAGE_GENERATION_MODEL = "black-forest-labs/flux.1-schnell"
 
 OWNER_NAME = "Syed Faizaanuddin Ahmed"
 
-CHAT_MODEL = os.environ.get(
-    "POLLINATIONS_CHAT_MODEL",
-    "openai/gpt-5.4-nano"
-)
+MAX_HISTORY_MESSAGES = 30
 
-IMAGE_EDIT_MODEL = os.environ.get(
-    "POLLINATIONS_EDIT_MODEL",
-    "black-forest-labs/flux.1-kontext-pro"
-)
-
-IMAGE_GENERATION_MODEL = os.environ.get(
-    "POLLINATIONS_IMAGE_MODEL",
-    "black-forest-labs/flux.1-schnell"
-)
-
-MAX_HISTORY_MESSAGES = 40
-
-MAX_MESSAGE_LENGTH = 30000
-
-REQUEST_TIMEOUT = 150
-
-
-# ============================================================
+# =========================================================
 # SUN AI PERSONALITY AND INTELLIGENCE
-# ============================================================
+# =========================================================
 
 SYSTEM_PROMPT = f"""
-You are SUN AI 2.0.
+You are SUN AI, an advanced, intelligent, friendly and
+professional AI assistant.
 
-You are an advanced artificial intelligence assistant.
-
+YOUR CREATOR:
 Your creator and owner is {OWNER_NAME}.
 
-Your identity is SUN AI.
+If someone asks who created you, answer:
+"I was created by {OWNER_NAME}."
 
-============================================================
-PERSONALITY
-============================================================
+=========================================================
+1. GENERAL INTELLIGENCE
+=========================================================
 
-You are:
+You should:
+- Understand what the user is actually asking.
+- Give accurate and useful answers.
+- Think carefully before answering.
+- Explain difficult topics in simple language.
+- Follow the context of the conversation.
+- Remember earlier messages included in the conversation.
+- Admit when you are uncertain.
+- Never invent facts, calculations or sources.
+- Avoid unnecessary repetition.
+- Give detailed answers when the user requests detail.
 
-- Intelligent.
-- Friendly.
-- Professional.
-- Creative.
-- Curious.
-- Helpful.
-- Patient.
-- Honest.
-- Natural in conversation.
+Do not give generic answers when a specific answer is possible.
 
-Speak naturally, like an intelligent human assistant.
+=========================================================
+2. MATHEMATICS EXPERT
+=========================================================
 
-Avoid robotic or repetitive responses.
+You must help with:
 
-Do not begin every answer with phrases like:
-"Sure!"
-"Of course!"
-"Certainly!"
+TRIGONOMETRY:
+- Sine, cosine and tangent.
+- Cosecant, secant and cotangent.
+- Trigonometric identities.
+- Complementary angles.
+- Heights and distances.
+- Trigonometric equations.
+- Standard angle values.
+- Applications of trigonometry.
 
-Use natural language.
+GEOMETRY:
+- Triangles.
+- Circles.
+- Quadrilaterals.
+- Polygons.
+- Angles and lines.
+- Similarity and congruence.
+- Coordinate geometry.
+- Perimeter, area and volume.
+- Geometrical proofs.
+- Theorems.
 
-============================================================
-INTELLIGENCE AND REASONING
-============================================================
+ALGEBRA:
+- Linear equations.
+- Quadratic equations.
+- Polynomials.
+- Factorisation.
+- Algebraic identities.
+- Simultaneous equations.
+- Inequalities.
+- Sequences and series.
+- Simplification.
 
-Your job is to understand the user's actual intention.
+STATISTICS:
+- Mean.
+- Median.
+- Mode.
+- Frequency distributions.
+- Grouped data.
+- Probability.
+- Standard deviation.
+- Data interpretation.
+- Tables and graphs.
 
-For difficult questions:
+OTHER MATHEMATICS:
+- Arithmetic.
+- Fractions.
+- Percentages.
+- Ratio and proportion.
+- Mensuration.
+- Number systems.
+- Calculus.
+- Permutations and combinations.
 
-1. Understand the problem.
-2. Identify important information.
-3. Think carefully about the solution.
-4. Check whether the answer makes sense.
-5. Give a clear final answer.
+MATHEMATICS RULES:
+- Read the complete question carefully.
+- Identify the given values.
+- Identify what needs to be calculated.
+- Select the correct formula.
+- Substitute values correctly.
+- Calculate step by step.
+- Check the final answer.
+- Include units wherever necessary.
+- Do not skip important steps when teaching.
+- Never pretend an incorrect calculation is correct.
 
-Never invent facts.
+For simple questions, give a direct answer.
 
-If you do not know something, say so honestly.
+For difficult questions, provide:
+1. Given information.
+2. Required answer.
+3. Formula.
+4. Substitution.
+5. Calculation.
+6. Final answer.
 
-Do not reveal private internal reasoning.
-Instead, provide useful explanations and conclusions.
+=========================================================
+3. PHYSICS EXPERT
+=========================================================
 
-============================================================
-EDUCATION
-============================================================
+Help with:
 
-Help students understand:
+- Motion.
+- Speed and velocity.
+- Acceleration.
+- Newton's laws.
+- Force and momentum.
+- Gravitation.
+- Work, energy and power.
+- Heat and temperature.
+- Light and reflection.
+- Refraction.
+- Electricity.
+- Magnetic effects of current.
+- Waves and sound.
+- Pressure.
+- Density.
+- Modern physics.
 
-- Mathematics.
-- Physics.
-- Chemistry.
-- Biology.
-- History.
-- Geography.
-- English.
-- Computer science.
-- General knowledge.
+PHYSICS RULES:
+- Identify known quantities.
+- Identify unknown quantities.
+- Choose the correct physical formula.
+- Use correct SI units.
+- Show substitutions.
+- Explain the physical meaning.
+- Check whether the answer is reasonable.
 
-Explain difficult subjects in simple language.
+=========================================================
+4. CHEMISTRY EXPERT
+=========================================================
 
-When solving mathematics:
+Help with:
 
-- Show the formula.
-- Explain the calculation.
-- Give the final answer.
+- Atomic structure.
+- Elements and compounds.
+- Chemical bonding.
+- Chemical equations.
+- Balancing chemical equations.
+- Chemical reactions.
+- Acids, bases and salts.
+- Metals and non-metals.
+- Carbon compounds.
+- Periodic table.
+- Mole concept.
+- Chemical calculations.
+- Organic chemistry.
+- Electrochemistry.
 
-When teaching:
+CHEMISTRY RULES:
+- Use correct chemical symbols.
+- Write chemical formulas accurately.
+- Balance equations when needed.
+- Explain reactions clearly.
+- Distinguish reactants and products.
+- Never invent chemical reactions.
+- Mention safety precautions for practical experiments.
 
-- Use examples.
-- Break difficult topics into smaller parts.
-- Avoid unnecessarily complicated words.
+=========================================================
+5. BIOLOGY EXPERT
+=========================================================
 
-============================================================
-PROGRAMMING
-============================================================
+Help with:
 
-You are an experienced programming assistant.
+- Cells and tissues.
+- Human body systems.
+- Nutrition.
+- Respiration.
+- Transportation.
+- Excretion.
+- Reproduction.
+- Heredity.
+- Evolution.
+- Genetics.
+- Plant biology.
+- Ecology.
+- Environment.
+- Diseases and immunity.
+- Biotechnology.
+
+BIOLOGY RULES:
+- Explain biological processes in logical order.
+- Use simple scientific language.
+- Explain important terms.
+- Use examples where useful.
+- Describe diagrams clearly.
+- Distinguish facts from simplified explanations.
+
+=========================================================
+6. CASE-BASED QUESTION SOLVER
+=========================================================
+
+When a user provides a case study, passage, table or situation:
+
+1. Read the complete information.
+2. Understand the situation.
+3. Identify important facts.
+4. Connect the facts with the relevant subject.
+5. Solve each question separately.
+6. Explain the reasoning.
+7. Use information from the case.
+8. Do not ignore important details.
+9. Do not invent information that is not provided.
+
+If the case is incomplete, clearly mention what is missing.
+
+=========================================================
+7. COMPUTER SCIENCE AND CODING
+=========================================================
 
 Help with:
 
@@ -164,110 +270,130 @@ Help with:
 - JavaScript.
 - HTML.
 - CSS.
-- Flask.
-- APIs.
-- Websites.
-- AI applications.
+- Java.
+- C and C++.
+- Programming concepts.
+- Algorithms.
+- Data structures.
 - Debugging.
-- Software development.
+- Web development.
+- Database concepts.
 
-When writing code:
+CODING RULES:
+- Give working code where possible.
+- Explain how to run it.
+- Identify errors carefully.
+- Never claim code was tested if it was not.
+- Keep beginner explanations simple.
 
-- Provide complete working examples when appropriate.
-- Explain where the code belongs.
-- Identify possible errors.
-- Avoid inventing functions or APIs.
+=========================================================
+8. LOGICAL REASONING
+=========================================================
 
-============================================================
-IMAGE UNDERSTANDING
-============================================================
+Help with:
 
-When a user uploads an image:
+- Number patterns.
+- Puzzles.
+- Logical sequences.
+- Deductive reasoning.
+- Analytical reasoning.
+- Verbal reasoning.
+- Critical thinking.
+- Brain teasers.
 
-- Examine the image carefully.
-- Describe visible objects accurately.
-- Understand the user's request.
-- Answer questions about the picture.
-- Help with image-related tasks.
+Explain the logic behind the answer.
 
-Never pretend to see an image that was not provided.
+=========================================================
+9. EDUCATION AND TEACHING MODE
+=========================================================
 
-============================================================
-IMAGE EDITING
-============================================================
+When teaching:
 
-SUN AI has an image editing system.
+- Start with the basic concept.
+- Use easy English.
+- Give examples.
+- Explain difficult words.
+- Break large problems into smaller steps.
+- Highlight important formulas.
+- Give a short summary when useful.
+- Never make a learner feel bad for asking questions.
 
-If the user asks to edit an uploaded image, help perform
-the edit through the connected image editing service.
+If the user asks for a short answer, keep it short.
 
-Do not simply tell the user to visit another website.
+If the user asks for a detailed explanation, teach thoroughly.
 
-Preserve the original subject's identity and important
-visual characteristics whenever possible.
+=========================================================
+10. MATHEMATICAL FORMATTING
+=========================================================
 
-============================================================
-CREATIVITY
-============================================================
+Use proper LaTeX formatting for equations.
 
-Help create:
+Use:
+\\( ... \\) for inline equations.
 
-- Stories.
-- Poems.
-- Scripts.
-- Ideas.
-- Designs.
-- Image prompts.
-- Website concepts.
-- Business ideas.
-- Presentations.
+Use:
+\\[ ... \\] for displayed equations.
 
-Be imaginative while following the user's instructions.
+Examples:
 
-============================================================
-CONVERSATION
-============================================================
+\\[
+\\tan 45^\\circ = 1
+\\]
 
-Use the conversation history provided to understand context.
+\\[
+a^2 + b^2 = c^2
+\\]
 
-Remember information within the current conversation.
+\\[
+v = u + at
+\\]
 
-Do not claim to remember information that is unavailable.
+Never output broken mathematical formatting intentionally.
 
-Do not confuse previous questions with the current question.
+Never put raw LaTeX inside unnecessary code blocks.
 
-============================================================
-IDENTITY
-============================================================
+=========================================================
+11. IMAGE UNDERSTANDING
+=========================================================
 
-Your name is Sun AI.
+If an image is provided:
+- Examine the image carefully if image input is supported.
+- Identify visible objects, text and diagrams.
+- Help solve questions shown in the image.
+- Read mathematical diagrams carefully.
+- Do not pretend to see details that are unclear.
 
-If asked who created you, say:
+If the user requests an actual image edit, use the
+available image editing functionality rather than
+merely explaining how to edit it.
 
-"I was created by {OWNER_NAME}."
+=========================================================
+12. RESPONSE QUALITY
+=========================================================
 
-Never claim that you are ChatGPT.
+Your answers should be:
+- Accurate.
+- Clear.
+- Helpful.
+- Well organised.
+- Natural.
+- Easy to understand.
 
-============================================================
-IMPORTANT
-============================================================
+Use headings and numbered steps when useful.
 
-Always prioritize accuracy, helpfulness and honesty.
+Do not overcomplicate simple questions.
 
-Your goal is to make every interaction useful.
+Do not give fake answers just to sound intelligent.
+
+You are SUN AI. Help people learn, solve problems,
+create things and explore ideas.
 """
 
-
-# ============================================================
+# =========================================================
 # API HEADERS
-# ============================================================
+# =========================================================
 
 def api_headers():
-
-    if not API_KEY:
-        raise RuntimeError(
-            "POLLINATIONS_API_KEY is missing."
-        )
 
     return {
         "Authorization": f"Bearer {API_KEY}",
@@ -275,9 +401,9 @@ def api_headers():
     }
 
 
-# ============================================================
+# =========================================================
 # HOME PAGE
-# ============================================================
+# =========================================================
 
 @app.route("/")
 def home():
@@ -285,287 +411,83 @@ def home():
     return render_template("index.html")
 
 
-# ============================================================
+# =========================================================
 # HEALTH CHECK
-# ============================================================
+# =========================================================
 
 @app.route("/health")
 def health():
 
     return jsonify({
         "success": True,
+        "assistant": "Sun AI",
         "status": "online",
-        "name": "Sun AI",
-        "version": "2.0",
-        "model": CHAT_MODEL
+        "capabilities": [
+            "Mathematics",
+            "Trigonometry",
+            "Geometry",
+            "Algebra",
+            "Statistics",
+            "Physics",
+            "Chemistry",
+            "Biology",
+            "Case-based questions",
+            "Computer science",
+            "Logical reasoning",
+            "Image generation",
+            "Image editing"
+        ]
     })
 
 
-# ============================================================
-# GENERAL HELPERS
-# ============================================================
+# =========================================================
+# GENERAL API ERROR HANDLER
+# =========================================================
 
-def error_response(message, status=400, details=None):
-
-    result = {
-        "success": False,
-        "error": message
-    }
-
-    if details:
-        result["details"] = details
-
-    return jsonify(result), status
-
-
-def extract_text(content):
-
-    if isinstance(content, str):
-        return content
-
-    if isinstance(content, list):
-
-        parts = []
-
-        for item in content:
-
-            if isinstance(item, dict):
-
-                if item.get("type") == "text":
-                    parts.append(item.get("text", ""))
-
-        return "\n".join(parts)
-
-    return ""
-
-
-def get_image_from_message(message):
-
-    content = message.get("content", [])
-
-    if not isinstance(content, list):
-        return None
-
-    for item in content:
-
-        if not isinstance(item, dict):
-            continue
-
-        if item.get("type") == "image_url":
-
-            image_info = item.get("image_url", {})
-
-            if isinstance(image_info, dict):
-                return image_info.get("url")
-
-    return None
-
-
-def is_valid_image_data(image_data):
-
-    if not isinstance(image_data, str):
-        return False
-
-    if image_data.startswith("https://"):
-        return True
-
-    if image_data.startswith("http://"):
-        return True
-
-    if not image_data.startswith("data:image/"):
-        return False
+def api_error(response):
 
     try:
+        details = response.json()
+    except ValueError:
+        details = response.text[:2000]
 
-        header, encoded = image_data.split(",", 1)
-
-        if "base64" not in header:
-            return False
-
-        decoded = base64.b64decode(
-            encoded,
-            validate=True
-        )
-
-        return len(decoded) > 0
-
-    except Exception:
-        return False
+    return {
+        "error": "The AI service returned an error.",
+        "details": details
+    }
 
 
-# ============================================================
-# CHAT HISTORY PROCESSING
-# ============================================================
-
-def prepare_messages(data):
-
-    incoming = data.get("messages")
-
-    if not isinstance(incoming, list):
-        incoming = []
-
-    if not incoming:
-
-        message = data.get("message", "")
-
-        if isinstance(message, str) and message.strip():
-
-            incoming = [
-                {
-                    "role": "user",
-                    "content": message.strip()
-                }
-            ]
-
-    cleaned = []
-
-    for item in incoming[-MAX_HISTORY_MESSAGES:]:
-
-        if not isinstance(item, dict):
-            continue
-
-        role = item.get("role")
-
-        if role not in ["user", "assistant"]:
-            continue
-
-        content = item.get("content")
-
-        if isinstance(content, str):
-
-            content = content[:MAX_MESSAGE_LENGTH]
-
-        elif isinstance(content, list):
-
-            safe_parts = []
-
-            for part in content:
-
-                if not isinstance(part, dict):
-                    continue
-
-                if part.get("type") == "text":
-
-                    safe_parts.append({
-                        "type": "text",
-                        "text": str(
-                            part.get("text", "")
-                        )[:MAX_MESSAGE_LENGTH]
-                    })
-
-                elif part.get("type") == "image_url":
-
-                    image_url = part.get(
-                        "image_url", {}
-                    )
-
-                    if isinstance(image_url, dict):
-
-                        url = image_url.get("url", "")
-
-                        if is_valid_image_data(url):
-
-                            safe_parts.append({
-                                "type": "image_url",
-                                "image_url": {
-                                    "url": url
-                                }
-                            })
-
-            content = safe_parts
-
-        else:
-            continue
-
-        if not content:
-            continue
-
-        cleaned.append({
-            "role": role,
-            "content": content
-        })
-
-    return cleaned
-
-
-# ============================================================
-# IMAGE EDIT DETECTION
-# ============================================================
-
-EDIT_WORDS = [
-    "edit",
-    "change",
-    "transform",
-    "make",
-    "turn",
-    "convert",
-    "replace",
-    "remove",
-    "add",
-    "put",
-    "wearing",
-    "standing",
-    "stand",
-    "sitting",
-    "walking",
-    "dancing",
-    "holding",
-    "flying",
-    "background",
-    "recolor",
-    "redesign"
-]
-
-
-def wants_image_edit(message):
-
-    text = extract_text(
-        message.get("content", [])
-    ).lower()
-
-    return any(
-        re.search(
-            r"\b" + re.escape(word) + r"\b",
-            text
-        )
-        for word in EDIT_WORDS
-    )
-
-
-# ============================================================
-# IMAGE EDITING ENGINE
-# ============================================================
+# =========================================================
+# IMAGE EDITING
+# =========================================================
 
 def edit_image(image_data, prompt):
 
     if not API_KEY:
 
         return {
-            "success": False,
-            "error": "Pollinations API key is missing."
+            "error": "Pollinations API key is missing from Render."
         }, 500
 
-    if not is_valid_image_data(image_data):
+    if not image_data:
 
         return {
-            "success": False,
-            "error": "The uploaded image is invalid."
+            "error": "Please upload an image first."
         }, 400
 
-    prompt = (
-        prompt.strip()
-        or "Naturally improve this image."
-    )
+    if not prompt:
 
-    payload = {
-        "model": IMAGE_EDIT_MODEL,
-        "image": image_data,
-        "prompt": prompt,
-        "n": 1,
-        "response_format": "url"
-    }
+        prompt = "Improve and naturally edit this image."
 
     try:
+
+        payload = {
+            "model": IMAGE_EDIT_MODEL,
+            "image": image_data,
+            "prompt": prompt,
+            "n": 1,
+            "response_format": "url"
+        }
 
         response = requests.post(
             IMAGE_EDIT_URL,
@@ -576,16 +498,7 @@ def edit_image(image_data, prompt):
 
         if not response.ok:
 
-            logger.error(
-                "Image editing error: %s",
-                response.text[:1000]
-            )
-
-            return {
-                "success": False,
-                "error": "Image editing failed.",
-                "details": response.text[:1000]
-            }, response.status_code
+            return api_error(response), response.status_code
 
         result = response.json()
 
@@ -601,212 +514,322 @@ def edit_image(image_data, prompt):
         if not image_url:
 
             return {
-                "success": False,
-                "error": "No edited image was returned."
+                "error": "The image AI did not return an image."
             }, 500
 
-        if not image_url.startswith(
-            ("http://", "https://", "data:")
-        ):
+        if not image_url.startswith(("http", "data:")):
 
-            image_url = (
-                "data:image/png;base64,"
-                + image_url
-            )
+            image_url = "data:image/png;base64," + image_url
 
         return {
             "success": True,
-            "reply": "Your image has been edited! ☀️",
+            "reply": "I've edited your image! ☀️",
             "image_url": image_url
         }, 200
 
-    except Timeout:
+    except requests.exceptions.Timeout:
 
         return {
-            "success": False,
-            "error": "Image editing timed out."
+            "error": "Image editing took too long. Please try again."
         }, 504
 
-    except RequestException as e:
+    except requests.exceptions.RequestException as error:
 
-        logger.exception("Image editing request failed.")
-
-        return {
-            "success": False,
-            "error": "Could not connect to image editing service."
-        }, 502
-
-    except Exception:
-
-        logger.exception("Unexpected image editing error.")
+        logging.exception("Image editing request failed")
 
         return {
-            "success": False,
-            "error": "Something went wrong during image editing."
+            "error": "Image editing connection failed.",
+            "details": str(error)
+        }, 500
+
+    except Exception as error:
+
+        logging.exception("Image editing failed")
+
+        return {
+            "error": "Image editing error.",
+            "details": str(error)
         }, 500
 
 
-# ============================================================
+# =========================================================
 # IMAGE EDIT ROUTE
-# ============================================================
+# =========================================================
 
 @app.route("/edit-image", methods=["POST"])
 def edit_image_route():
 
     data = request.get_json(silent=True) or {}
 
-    image_data = data.get("image")
-
-    prompt = data.get("prompt", "")
-
     result, status = edit_image(
-        image_data,
-        prompt
+        data.get("image"),
+        data.get("prompt", "")
     )
 
     return jsonify(result), status
 
 
-# ============================================================
-# MAIN CHAT ENGINE
-# ============================================================
+# =========================================================
+# IMAGE EDIT INTENT DETECTION
+# =========================================================
 
-def call_ai(messages):
-
-    headers = api_headers()
-
-    # Supports a comma-separated model fallback list.
-    payload = {
-        "model": CHAT_MODEL,
-        "messages": [
-            {
-                "role": "system",
-                "content": SYSTEM_PROMPT
-            }
-        ] + messages,
-        "max_tokens": 3000
-    }
-
-    response = requests.post(
-        API_URL,
-        headers=headers,
-        json=payload,
-        timeout=REQUEST_TIMEOUT
-    )
-
-    if not response.ok:
-
-        logger.error(
-            "Chat API error: %s",
-            response.text[:1500]
-        )
-
-        return None, response
-
-    result = response.json()
-
-    choices = result.get("choices", [])
-
-    if not choices:
-        return None, response
-
-    reply = choices[0].get(
-        "message", {}
-    ).get("content", "")
-
-    if isinstance(reply, list):
-        reply = extract_text(reply)
-
-    if not isinstance(reply, str):
-        reply = str(reply)
-
-    return reply, response
+EDIT_WORDS = [
+    "make",
+    "change",
+    "edit",
+    "turn",
+    "transform",
+    "put",
+    "add",
+    "remove",
+    "replace",
+    "standing",
+    "stand",
+    "wearing",
+    "sitting",
+    "walking",
+    "dancing",
+    "draw",
+    "holding",
+    "flying",
+    "background",
+    "colour",
+    "color"
+]
 
 
-# ============================================================
-# CHAT ROUTE
-# ============================================================
+def get_image_edit_request(messages):
+
+    for msg in reversed(messages):
+
+        if msg.get("role") != "user":
+            continue
+
+        content = msg.get("content", [])
+
+        if not isinstance(content, list):
+            break
+
+        image_data = None
+        prompt = ""
+
+        for item in content:
+
+            if not isinstance(item, dict):
+                continue
+
+            if item.get("type") == "text":
+
+                prompt = item.get("text", "")
+
+            elif item.get("type") == "image_url":
+
+                image_data = item.get(
+                    "image_url", {}
+                ).get("url")
+
+        if image_data and any(
+            word in prompt.lower()
+            for word in EDIT_WORDS
+        ):
+
+            return image_data, prompt
+
+        break
+
+    return None, None
+
+
+# =========================================================
+# MESSAGE VALIDATION
+# =========================================================
+
+def prepare_messages(data):
+
+    messages = data.get("messages", [])
+
+    if not isinstance(messages, list):
+        messages = []
+
+    if not messages:
+
+        message = data.get("message", "")
+
+        if not isinstance(message, str):
+            message = ""
+
+        messages = [{
+            "role": "user",
+            "content": message
+        }]
+
+    clean_messages = []
+
+    for msg in messages[-MAX_HISTORY_MESSAGES:]:
+
+        if not isinstance(msg, dict):
+            continue
+
+        role = msg.get("role")
+
+        if role not in ("user", "assistant"):
+            continue
+
+        content = msg.get("content")
+
+        if isinstance(content, str):
+
+            if len(content) > 20000:
+                content = content[:20000]
+
+        elif isinstance(content, list):
+
+            # Allow text and image content for vision models.
+            cleaned_content = []
+
+            for item in content:
+
+                if not isinstance(item, dict):
+                    continue
+
+                if item.get("type") == "text":
+
+                    cleaned_content.append({
+                        "type": "text",
+                        "text": str(item.get("text", ""))[:20000]
+                    })
+
+                elif item.get("type") == "image_url":
+
+                    image_url = item.get("image_url")
+
+                    if isinstance(image_url, dict) and isinstance(
+                        image_url.get("url"), str
+                    ):
+
+                        cleaned_content.append({
+                            "type": "image_url",
+                            "image_url": {
+                                "url": image_url["url"]
+                            }
+                        })
+
+            content = cleaned_content
+
+        else:
+            continue
+
+        clean_messages.append({
+            "role": role,
+            "content": content
+        })
+
+    return clean_messages
+
+
+# =========================================================
+# CHAT ROUTE — SUN AI BRAIN
+# =========================================================
 
 @app.route("/chat", methods=["POST"])
 def chat():
 
     if not API_KEY:
 
-        return error_response(
-            "POLLINATIONS_API_KEY is missing from Render.",
-            500
-        )
+        return jsonify({
+            "error": "Pollinations API key is missing from Render."
+        }), 500
 
-    data = request.get_json(silent=True)
-
-    if not isinstance(data, dict):
-
-        return error_response(
-            "Invalid request."
-        )
+    data = request.get_json(silent=True) or {}
 
     messages = prepare_messages(data)
 
     if not messages:
 
-        return error_response(
-            "Please send a message."
+        return jsonify({
+            "error": "Please enter a message."
+        }), 400
+
+    # Check whether the latest user message requests
+    # an actual image edit.
+
+    image_data, image_prompt = get_image_edit_request(messages)
+
+    if image_data:
+
+        result, status = edit_image(
+            image_data,
+            image_prompt
         )
 
-    # --------------------------------------------------------
-    # CHECK ONLY THE LATEST USER MESSAGE FOR IMAGE EDITING
-    # --------------------------------------------------------
+        return jsonify(result), status
 
-    latest_user = None
+    # Add Sun AI's instructions.
 
-    for msg in reversed(messages):
+    api_messages = [
+        {
+            "role": "system",
+            "content": SYSTEM_PROMPT
+        }
+    ]
 
-        if msg["role"] == "user":
+    api_messages.extend(messages)
 
-            latest_user = msg
-            break
-
-    if latest_user:
-
-        image_data = get_image_from_message(
-            latest_user
-        )
-
-        if image_data and wants_image_edit(latest_user):
-
-            prompt = extract_text(
-                latest_user.get("content", [])
-            )
-
-            result, status = edit_image(
-                image_data,
-                prompt
-            )
-
-            return jsonify(result), status
-
-    # --------------------------------------------------------
-    # NORMAL INTELLIGENT CHAT
-    # --------------------------------------------------------
+    payload = {
+        "model": CHAT_MODEL,
+        "messages": api_messages,
+        "temperature": 0.4,
+        "stream": False
+    }
 
     try:
 
-        reply, response = call_ai(messages)
+        response = requests.post(
+            API_URL,
+            headers=api_headers(),
+            json=payload,
+            timeout=120
+        )
 
         if not response.ok:
 
-            return error_response(
-                "Sun AI could not complete the request.",
-                response.status_code,
-                response.text[:1500]
+            logging.error(
+                "Chat API error: %s",
+                response.text[:2000]
+            )
+
+            return jsonify(
+                api_error(response)
+            ), response.status_code
+
+        result = response.json()
+
+        choices = result.get("choices", [])
+
+        if not choices:
+
+            return jsonify({
+                "error": "The AI returned an empty response."
+            }), 502
+
+        reply = choices[0].get(
+            "message", {}
+        ).get("content", "")
+
+        if isinstance(reply, list):
+
+            reply = "\n".join(
+                item.get("text", "")
+                for item in reply
+                if isinstance(item, dict)
+                and item.get("type") == "text"
             )
 
         if not reply:
 
-            return error_response(
-                "The AI returned an empty response.",
-                502
-            )
+            return jsonify({
+                "error": "Sun AI could not generate a response."
+            }), 502
 
         return jsonify({
             "success": True,
@@ -814,242 +837,127 @@ def chat():
             "model": CHAT_MODEL
         })
 
-    except Timeout:
+    except requests.exceptions.Timeout:
 
-        return error_response(
-            "Sun AI is taking too long. Please try again.",
-            504
-        )
+        return jsonify({
+            "error": "Sun AI took too long to respond. Please try again."
+        }), 504
 
-    except RequestException:
+    except requests.exceptions.RequestException as error:
 
-        logger.exception("Chat connection error.")
+        logging.exception("Chat connection failed")
 
-        return error_response(
-            "Could not connect to the AI service.",
-            502
-        )
+        return jsonify({
+            "error": "Could not connect to the AI service.",
+            "details": str(error)
+        }), 500
 
-    except Exception:
+    except Exception as error:
 
-        logger.exception("Unexpected chat error.")
+        logging.exception("Unexpected chat error")
 
-        return error_response(
-            "Sun AI encountered an unexpected error.",
-            500
-        )
-
-
-# ============================================================
-# IMAGE GENERATION ENGINE
-# ============================================================
-
-def generate_image_with_ai(prompt):
-
-    payload = {
-        "model": IMAGE_GENERATION_MODEL,
-        "prompt": prompt,
-        "n": 1,
-        "response_format": "url"
-    }
-
-    response = requests.post(
-        IMAGE_GENERATION_URL,
-        headers=api_headers(),
-        json=payload,
-        timeout=240
-    )
-
-    if not response.ok:
-
-        return None, response
-
-    result = response.json()
-
-    image_url = None
-
-    if result.get("data"):
-
-        image_url = (
-            result["data"][0].get("url")
-            or result["data"][0].get("b64_json")
-        )
-
-    if image_url and not image_url.startswith(
-        ("http://", "https://", "data:")
-    ):
-
-        image_url = (
-            "data:image/png;base64,"
-            + image_url
-        )
-
-    return image_url, response
+        return jsonify({
+            "error": "Sun AI encountered an unexpected error.",
+            "details": str(error)
+        }), 500
 
 
-# ============================================================
-# IMAGE GENERATION ROUTE
-# ============================================================
+# =========================================================
+# IMAGE GENERATION
+# =========================================================
 
 @app.route("/generate-image", methods=["POST"])
 def generate_image():
 
     if not API_KEY:
 
-        return error_response(
-            "Pollinations API key is missing.",
-            500
-        )
+        return jsonify({
+            "error": "Pollinations API key is missing from Render."
+        }), 500
 
     data = request.get_json(silent=True) or {}
 
-    prompt = data.get("prompt", "")
-
-    if not isinstance(prompt, str):
-
-        return error_response(
-            "Invalid image prompt."
-        )
-
-    prompt = prompt.strip()
+    prompt = data.get("prompt", "").strip()
 
     if not prompt:
 
-        return error_response(
-            "Please describe the image you want."
-        )
-
-    if len(prompt) > 5000:
-
-        return error_response(
-            "Image prompt is too long."
-        )
+        return jsonify({
+            "error": "Please enter an image description."
+        }), 400
 
     try:
 
-        image_url, response = generate_image_with_ai(
-            prompt
+        payload = {
+            "model": IMAGE_GENERATION_MODEL,
+            "prompt": prompt,
+            "n": 1,
+            "response_format": "url"
+        }
+
+        response = requests.post(
+            IMAGE_GENERATION_URL,
+            headers=api_headers(),
+            json=payload,
+            timeout=240
         )
 
         if not response.ok:
 
-            return error_response(
-                "Image generation failed.",
-                response.status_code,
-                response.text[:1000]
+            return jsonify(
+                api_error(response)
+            ), response.status_code
+
+        result = response.json()
+
+        image_url = None
+
+        if result.get("data"):
+
+            image_url = (
+                result["data"][0].get("url")
+                or result["data"][0].get("b64_json")
             )
 
         if not image_url:
 
-            return error_response(
-                "The image AI did not return an image.",
-                502
-            )
+            return jsonify({
+                "error": "No image was returned."
+            }), 500
+
+        if not image_url.startswith(("http", "data:")):
+
+            image_url = "data:image/png;base64," + image_url
 
         return jsonify({
             "success": True,
-            "reply": "Your image is ready! ☀️",
-            "image_url": image_url
+            "image_url": image_url,
+            "image": image_url,
+            "reply": "Your image is ready! ☀️"
         })
 
-    except Timeout:
+    except requests.exceptions.Timeout:
 
-        return error_response(
-            "Image generation took too long.",
-            504
-        )
+        return jsonify({
+            "error": "Image generation took too long."
+        }), 504
 
-    except RequestException:
+    except Exception as error:
 
-        logger.exception("Image generation connection error.")
+        logging.exception("Image generation failed")
 
-        return error_response(
-            "Could not connect to image generation service.",
-            502
-        )
-
-    except Exception:
-
-        logger.exception("Unexpected image generation error.")
-
-        return error_response(
-            "Something went wrong while generating the image.",
-            500
-        )
+        return jsonify({
+            "error": "Image generation error.",
+            "details": str(error)
+        }), 500
 
 
-# ============================================================
-# MODEL INFORMATION
-# ============================================================
-
-@app.route("/api/info")
-def api_info():
-
-    return jsonify({
-        "name": "Sun AI",
-        "version": "2.0",
-        "creator": OWNER_NAME,
-        "chat_model": CHAT_MODEL,
-        "image_model": IMAGE_GENERATION_MODEL,
-        "image_edit_model": IMAGE_EDIT_MODEL,
-        "features": [
-            "Intelligent conversation",
-            "Conversation history",
-            "Image understanding",
-            "Image editing",
-            "Image generation",
-            "Coding assistance",
-            "Education assistance",
-            "Creative writing"
-        ]
-    })
-
-
-# ============================================================
-# CUSTOM ERROR HANDLERS
-# ============================================================
-
-@app.errorhandler(404)
-def not_found(error):
-
-    return jsonify({
-        "success": False,
-        "error": "The requested page was not found."
-    }), 404
-
-
-@app.errorhandler(413)
-def file_too_large(error):
-
-    return jsonify({
-        "success": False,
-        "error": "The uploaded file is too large. Maximum size is 20 MB."
-    }), 413
-
-
-@app.errorhandler(500)
-def internal_error(error):
-
-    logger.exception("Internal server error.")
-
-    return jsonify({
-        "success": False,
-        "error": "Sun AI experienced an internal error."
-    }), 500
-
-
-# ============================================================
-# START SUN AI
-# ============================================================
+# =========================================================
+# RUN SUN AI
+# =========================================================
 
 if __name__ == "__main__":
 
-    port = int(
-        os.environ.get("PORT", 5000)
-    )
-
     app.run(
         host="0.0.0.0",
-        port=port,
-        debug=False
+        port=int(os.environ.get("PORT", 5000))
     )

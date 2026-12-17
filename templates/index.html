@@ -979,6 +979,335 @@ function learn() {
     input.value = "Teach me step by step about ";
     input.focus();
 }
+<script>
+let selectedImage = null;
+let chatHistory = [];
+
+const input = document.getElementById("input");
+const messages = document.getElementById("messages");
+const sendButton = document.getElementById("sendButton");
+
+function resizeInput(el) {
+    el.style.height = "auto";
+    el.style.height = Math.min(el.scrollHeight,180) + "px";
+}
+
+function handleKey(event) {
+    if (event.key === "Enter" && !event.shiftKey) {
+        event.preventDefault();
+        sendMessage();
+    }
+}
+
+function addMessage(text,type="ai",image=null) {
+    const row = document.createElement("div");
+    row.className = "message " +
+        (type === "user" ? "user-message" : "ai-message");
+
+    if (type === "ai") {
+        const avatar = document.createElement("div");
+        avatar.className = "ai-avatar";
+        avatar.textContent = "☀";
+        row.appendChild(avatar);
+    }
+
+    const content = document.createElement("div");
+    content.className = "message-content";
+
+    if (image && type === "user") {
+        const img = document.createElement("img");
+        img.src = image;
+        img.style.maxWidth = "220px";
+        img.style.maxHeight = "220px";
+        img.style.display = "block";
+        img.style.borderRadius = "12px";
+        img.style.marginBottom = "10px";
+        content.appendChild(img);
+    }
+
+    if (text) {
+        if (type === "ai") {
+            renderAnswer(content,text);
+        } else {
+            const messageText = document.createElement("div");
+            messageText.textContent = text;
+            content.appendChild(messageText);
+        }
+    }
+
+    row.appendChild(content);
+    messages.appendChild(row);
+
+    if (window.MathJax?.typesetPromise) {
+        MathJax.typesetPromise([content]).catch(console.log);
+    }
+
+    row.scrollIntoView({behavior:"smooth",block:"end"});
+    return row;
+}
+
+function renderAnswer(element,text) {
+    if (window.marked) {
+        element.innerHTML = marked.parse(String(text || ""));
+    } else {
+        element.textContent = text;
+    }
+}
+
+function showTyping() {
+    const row = document.createElement("div");
+    row.className = "message ai-message";
+    row.id = "typing";
+
+    const avatar = document.createElement("div");
+    avatar.className = "ai-avatar";
+    avatar.textContent = "☀";
+
+    const bubble = document.createElement("div");
+    bubble.className = "message-content typing";
+    bubble.textContent = "Sun AI is thinking...";
+
+    row.append(avatar,bubble);
+    messages.appendChild(row);
+    row.scrollIntoView({behavior:"smooth",block:"end"});
+}
+
+/* SEND TEXT AND IMAGE TO SUN AI */
+
+async function sendMessage() {
+    const text = input.value.trim();
+
+    if (!text && !selectedImage) return;
+
+    const imageToSend = selectedImage;
+
+    const userContent = [];
+
+    if (text) {
+        userContent.push({
+            type:"text",
+            text:text
+        });
+    }
+
+    if (imageToSend) {
+        userContent.push({
+            type:"image_url",
+            image_url:{
+                url:imageToSend
+            }
+        });
+    }
+
+    if (!text && imageToSend) {
+        userContent.unshift({
+            type:"text",
+            text:"Please carefully read this image. Identify the question and solve it step by step. Explain the answer in simple language."
+        });
+    }
+
+    addMessage(text || "Please read and solve this question.", "user", imageToSend);
+
+    chatHistory.push({
+        role:"user",
+        content:userContent
+    });
+
+    input.value = "";
+    resizeInput(input);
+
+    sendButton.disabled = true;
+    showTyping();
+
+    try {
+        const response = await fetch("/chat", {
+            method:"POST",
+            headers:{
+                "Content-Type":"application/json"
+            },
+            body:JSON.stringify({
+                messages:chatHistory
+            })
+        });
+
+        const data = await response.json();
+
+        document.getElementById("typing")?.remove();
+
+        if (!response.ok) {
+            throw new Error(
+                data.error || data.details?.message ||
+                "The server returned an error."
+            );
+        }
+
+        const answer =
+            data.reply ||
+            data.response ||
+            data.message ||
+            data.answer ||
+            "I couldn't generate a response.";
+
+        chatHistory.push({
+            role:"assistant",
+            content:answer
+        });
+
+        chatHistory = chatHistory.slice(-30);
+
+        addMessage(answer,"ai");
+
+    } catch(error) {
+        document.getElementById("typing")?.remove();
+
+        // Remove the failed message from history.
+        chatHistory.pop();
+
+        addMessage(
+            "Sorry! I couldn't connect to Sun AI. Please try again.\n\nError: " +
+            error.message,
+            "ai"
+        );
+
+    } finally {
+        selectedImage = null;
+
+        document.getElementById("photoPreview").style.display = "none";
+        document.getElementById("photoStatus").textContent = "";
+        document.getElementById("photoInput").value = "";
+
+        sendButton.disabled = false;
+        input.focus();
+    }
+}
+
+/* IMAGE UPLOAD */
+
+document.getElementById("photoInput").addEventListener("change",function(event) {
+    const file = event.target.files[0];
+
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+        alert("Please select an image.");
+        return;
+    }
+
+    if (file.size > 10 * 1024 * 1024) {
+        alert("Please select an image smaller than 10 MB.");
+        this.value = "";
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function(e) {
+        const originalImage = new Image();
+
+        originalImage.onload = function() {
+            const canvas = document.createElement("canvas");
+
+            const maxSize = 1600;
+            let width = originalImage.width;
+            let height = originalImage.height;
+
+            if (width > maxSize || height > maxSize) {
+                const scale = Math.min(
+                    maxSize / width,
+                    maxSize / height
+                );
+
+                width = Math.round(width * scale);
+                height = Math.round(height * scale);
+            }
+
+            canvas.width = width;
+            canvas.height = height;
+
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(originalImage,0,0,width,height);
+
+            selectedImage = canvas.toDataURL("image/jpeg",0.85);
+
+            const preview = document.getElementById("photoPreview");
+            preview.src = selectedImage;
+            preview.style.display = "block";
+
+            document.getElementById("photoStatus").textContent =
+                "📸 Image ready to send!";
+        };
+
+        originalImage.src = e.target.result;
+    };
+
+    reader.readAsDataURL(file);
+});
+
+/* OTHER FEATURES */
+
+function newChat() {
+    messages.innerHTML = "";
+    input.value = "";
+    selectedImage = null;
+    chatHistory = [];
+
+    document.getElementById("photoPreview").style.display = "none";
+    document.getElementById("photoStatus").textContent = "";
+    document.getElementById("photoInput").value = "";
+
+    window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function showFeatures() {
+    addMessage(
+        "## Sun AI Features\n\n- Mathematics and Trigonometry\n- Physics and Chemistry\n- Biology and Statistics\n- Algebra and Geometry\n- Coding and Logical Reasoning\n- Image generation and editing",
+        "ai"
+    );
+}
+
+function showExplore() {
+    addMessage(
+        "What would you like to explore today? 🌌\n\nAsk me about science, space, technology, mathematics or anything you're curious about!",
+        "ai"
+    );
+}
+
+function showAbout() {
+    addMessage(
+        "## About Sun AI ☀\n\nSun AI is your intelligent AI assistant.\n\n**Created by Syed Faizaanuddin Ahmed.**",
+        "ai"
+    );
+}
+
+function generateImage() {
+    input.value = "Generate an image of ";
+    input.focus();
+}
+
+function editImage() {
+    if (!selectedImage) {
+        alert("Please upload an image first.");
+        return;
+    }
+
+    input.value = "Edit this image: ";
+    input.focus();
+}
+
+function searchWeb() {
+    input.value = "Search the web for ";
+    input.focus();
+}
+
+function writeCode() {
+    input.value = "Help me write code for ";
+    input.focus();
+}
+
+function learn() {
+    input.value = "Teach me step by step about ";
+    input.focus();
+}
 </script>
 
 </body>

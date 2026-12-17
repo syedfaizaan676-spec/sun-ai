@@ -3,679 +3,509 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#08040a">
 <title>Sun AI — Your Intelligent AI Assistant</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-
-<!-- Markdown -->
-<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-
-<!-- Beautiful mathematical equations -->
-<script>
-window.MathJax = {
-    tex: {
-        inlineMath: [['\\(', '\\)'], ['$', '$']],
-        displayMath: [['\\[', '\\]'], ['$$', '$$']],
-        processEscapes: true
-    },
-    options: {
-        skipHtmlTags: ['script','noscript','style','textarea','pre','code']
-    }
-};
-</script>
-<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-
 <style>
-* { box-sizing:border-box; margin:0; padding:0; }
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
 :root {
-    --gold:#ffbd24;
-    --orange:#ff7000;
+    --gold: #ffb52e;
+    --orange: #ff7418;
+    --glass: rgba(35, 17, 13, 0.72);
+    --border: rgba(255, 177, 47, 0.65);
 }
 
 body {
-    min-height:100vh;
-    overflow-x:hidden;
-    font-family:Inter,sans-serif;
-    color:white;
-    background:#08040a;
+    min-height: 100vh;
+    overflow-x: hidden;
+    color: white;
+    font-family: Arial, sans-serif;
+    background:
+        radial-gradient(ellipse at 50% 45%, #531b0d 0%, transparent 42%),
+        radial-gradient(ellipse at 0% 75%, #101d72 0%, transparent 55%),
+        radial-gradient(ellipse at 100% 10%, #240b32 0%, transparent 55%),
+        #080713;
 }
 
-/* GALAXY */
+/* STARS */
+
+#stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: .2; transform: scale(.7); }
+    to { opacity: 1; transform: scale(1.5); }
+}
+
+/* NAVIGATION */
+
+nav {
+    width: 100%;
+    height: 65px;
+    padding: 0 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    z-index: 10;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+    color: var(--gold);
+}
+
+.logo span {
+    font-size: 25px;
+    margin-right: 7px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 28px;
+}
+
+.nav-links a {
+    color: #e9d8c5;
+    text-decoration: none;
+    font-size: 14px;
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: var(--gold);
+}
+
+.owner {
+    font-size: 11px;
+    border: 1px solid #75451f;
+    border-radius: 30px;
+    padding: 9px 15px;
+    color: #ffd18a;
+    background: rgba(20, 10, 8, .7);
+}
+
+/* SPACE */
 
 .space {
-    position:fixed;
-    inset:0;
-    overflow:hidden;
-    z-index:-10;
-    background:
-        radial-gradient(ellipse at 50% 40%,#311006 0%,transparent 38%),
-        radial-gradient(ellipse at 10% 60%,#101d54 0%,transparent 40%),
-        radial-gradient(ellipse at 90% 30%,#29102c 0%,transparent 40%),
-        #08040a;
-}
-
-.stars {
-    position:absolute;
-    inset:-50%;
-    background-image:
-        radial-gradient(2px 2px at 10% 20%,white 98%,transparent),
-        radial-gradient(1px 1px at 30% 40%,#ffdca0 98%,transparent),
-        radial-gradient(2px 2px at 60% 70%,white 98%,transparent),
-        radial-gradient(1px 1px at 80% 30%,white 98%,transparent),
-        radial-gradient(2px 2px at 45% 90%,#ffb84d 98%,transparent),
-        radial-gradient(1px 1px at 90% 80%,white 98%,transparent);
-    background-size:240px 240px;
-    animation:starsMove 120s linear infinite;
-}
-
-.stars.second {
-    opacity:.65;
-    background-size:370px 370px;
-    animation-duration:180s;
-    animation-direction:reverse;
-}
-
-@keyframes starsMove {
-    to { transform:translateY(450px); }
-}
-
-.nebula {
-    position:absolute;
-    width:700px;
-    height:500px;
-    border-radius:50%;
-    filter:blur(100px);
-    opacity:.2;
-    background:#5220b8;
-    left:-300px;
-    top:25%;
-}
-
-.nebula.orange {
-    background:#ff5900;
-    width:600px;
-    height:400px;
-    left:40%;
-    top:55%;
-    opacity:.16;
-}
-
-/* SUN */
-
-.sun-container {
-    position:absolute;
-    width:440px;
-    height:440px;
-    left:50%;
-    top:40px;
-    transform:translateX(-50%);
-    animation:sunFloat 7s ease-in-out infinite;
-    z-index:-2;
-}
-
-.sun-glow {
-    position:absolute;
-    inset:-100px;
-    border-radius:50%;
-    background:radial-gradient(circle,rgba(255,165,0,.55),rgba(255,80,0,.2) 40%,transparent 72%);
-    filter:blur(25px);
-    animation:glowPulse 3s ease-in-out infinite alternate;
+    position: fixed;
+    inset: 65px 0 0;
+    pointer-events: none;
+    z-index: -1;
+    overflow: hidden;
 }
 
 .sun {
-    position:absolute;
-    inset:40px;
-    border-radius:50%;
-    overflow:hidden;
-    background:radial-gradient(circle at 33% 25%,#fffbd0 0%,#ffe16c 10%,#ffae16 30%,#ff5b00 62%,#a91d00 100%);
-    box-shadow:0 0 35px #ffb000,0 0 80px #ff6a00,0 0 160px rgba(255,70,0,.8),0 0 260px rgba(255,80,0,.3);
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    left: 50%;
+    top: 35%;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(circle, #fff9a5 0%, #ffce31 25%, #ff8312 62%, #e84b08 100%);
+    box-shadow:
+        0 0 35px #ff9b19,
+        0 0 90px #ff6700,
+        0 0 160px rgba(255, 103, 0, .45);
+    animation: sunGlow 4s infinite alternate;
+}
+
+@keyframes sunGlow {
+    from { box-shadow: 0 0 35px #ff9b19, 0 0 90px #ff6700; }
+    to { box-shadow: 0 0 55px #ffbd35, 0 0 130px #ff6700; }
 }
 
 .sun::before {
-    content:"";
-    position:absolute;
-    inset:-40%;
-    background:repeating-conic-gradient(from 0deg,transparent 0deg 7deg,rgba(255,226,110,.7) 8deg,transparent 10deg 18deg);
-    animation:sunRotate 45s linear infinite;
+    content: "";
+    position: absolute;
+    inset: -30px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 175, 40, .25);
+    animation: rotate 30s linear infinite;
 }
 
-.sun::after {
-    content:"";
-    position:absolute;
-    inset:0;
-    background:radial-gradient(circle at 30% 20%,#fff9 0%,transparent 25%),radial-gradient(circle at 70% 75%,#8c1900aa,transparent 40%);
+@keyframes rotate {
+    to { transform: rotate(360deg); }
 }
-
-@keyframes sunRotate { to { transform:rotate(360deg); } }
-@keyframes sunFloat {
-    0%,100% { transform:translate(-50%,0); }
-    50% { transform:translate(-50%,-15px); }
-}
-@keyframes glowPulse {
-    from { opacity:.65; transform:scale(.95); }
-    to { opacity:1; transform:scale(1.1); }
-}
-
-/* ORBITS */
-
-.orbit {
-    position:absolute;
-    width:950px;
-    height:210px;
-    border:2px solid rgba(255,160,20,.65);
-    border-radius:50%;
-    left:50%;
-    top:155px;
-    transform:translateX(-50%) rotate(-9deg);
-    box-shadow:0 0 18px #ff8c0044;
-    animation:orbitGlow 5s ease-in-out infinite alternate;
-}
-
-.orbit.two {
-    width:1100px;
-    height:260px;
-    top:130px;
-    border-color:rgba(255,193,60,.35);
-    transform:translateX(-50%) rotate(-12deg);
-}
-
-.orbit.three {
-    width:800px;
-    height:170px;
-    top:175px;
-    border-color:rgba(255,90,0,.5);
-    transform:translateX(-50%) rotate(-5deg);
-}
-
-@keyframes orbitGlow {
-    from { opacity:.5; }
-    to { opacity:1; }
-}
-
-/* PLANETS */
 
 .planet {
-    position:absolute;
-    border-radius:50%;
-    z-index:-1;
-    animation:planetFloat 10s ease-in-out infinite;
+    position: absolute;
+    border-radius: 50%;
+    box-shadow: inset -12px -12px 20px rgba(0,0,0,.5);
 }
 
 .planet.one {
-    width:65px;height:65px;
-    left:11%;top:25%;
-    background:radial-gradient(circle at 30% 30%,#d87837,#421b15 65%,#08040a);
-    box-shadow:inset -15px -10px 20px #000;
+    width: 48px;
+    height: 48px;
+    top: 25%;
+    left: 11%;
+    background: linear-gradient(135deg, #e9a06a, #572019);
 }
 
 .planet.two {
-    width:85px;height:85px;
-    right:13%;top:19%;
-    background:radial-gradient(circle at 30% 25%,#e7ad68,#77452a 55%,#09040a);
-    box-shadow:inset -20px -15px 25px #000;
-    animation-delay:-3s;
+    width: 35px;
+    height: 35px;
+    top: 45%;
+    left: 24%;
+    background: linear-gradient(135deg, #ffd38b, #a65d2c);
 }
 
 .planet.three {
-    width:60px;height:60px;
-    right:28%;top:30%;
-    background:radial-gradient(circle at 30% 25%,#5e9aff,#142653 65%,#03030c);
-    animation-delay:-5s;
+    width: 38px;
+    height: 38px;
+    top: 28%;
+    right: 19%;
+    background: linear-gradient(135deg, #73b8ff, #173c8c);
 }
 
 .planet.four {
-    width:42px;height:42px;
-    left:23%;top:45%;
-    background:radial-gradient(circle at 30% 25%,#ffcb6a,#87411d 65%,#08040a);
-    animation-delay:-2s;
+    width: 85px;
+    height: 85px;
+    top: 50%;
+    right: 9%;
+    background: linear-gradient(135deg, #f2c89b, #805238);
 }
 
-.planet.five {
-    width:75px;height:75px;
-    right:8%;top:54%;
-    background:radial-gradient(circle at 30% 25%,#d5a77a,#54362d 65%,#05030a);
-    animation-delay:-6s;
+.planet.saturn {
+    width: 65px;
+    height: 65px;
+    top: 15%;
+    right: 14%;
+    background: linear-gradient(135deg, #f4c98d, #69472a);
 }
 
-.planet.ringed::before {
-    content:"";
-    position:absolute;
-    width:140%;height:40%;
-    left:-20%;top:32%;
-    border:3px solid rgba(255,180,80,.8);
-    border-radius:50%;
-    transform:rotate(-25deg);
+.planet.saturn::after {
+    content: "";
+    position: absolute;
+    width: 105px;
+    height: 30px;
+    border: 3px solid #d99c46;
+    border-radius: 50%;
+    top: 17px;
+    left: -20px;
+    transform: rotate(-25deg);
 }
 
-@keyframes planetFloat {
-    0%,100% { translate:0 0; }
-    50% { translate:0 -20px; }
+.orbit {
+    position: absolute;
+    width: 750px;
+    height: 280px;
+    border: 1px solid rgba(255, 179, 50, .3);
+    border-radius: 50%;
+    top: 22%;
+    left: 50%;
+    transform: translateX(-50%) rotate(-12deg);
 }
 
-/* EARTH */
-
-.earth {
-    position:absolute;
-    width:330px;height:330px;
-    left:-120px;bottom:-190px;
-    border-radius:50%;
-    background:
-        radial-gradient(circle at 60% 35%,transparent 0 10%,#183f32 11% 15%,transparent 16%),
-        radial-gradient(circle at 40% 60%,#315c42 0 15%,transparent 16%),
-        radial-gradient(circle at 30% 30%,#537fa7,#102c53 65%,#02040c);
-    box-shadow:inset -45px -25px 60px #000,0 0 45px #3374ff44;
+.orbit.two {
+    width: 950px;
+    height: 380px;
+    top: 20%;
+    border-color: rgba(255, 179, 50, .18);
 }
 
-.landscape {
-    position:fixed;
-    bottom:0;left:0;
-    width:100%;height:100px;
-    z-index:-1;
-    background:linear-gradient(0deg,#08040a,#32150a88,transparent);
-    clip-path:polygon(0 100%,0 60%,5% 48%,10% 70%,16% 30%,22% 65%,29% 40%,36% 75%,45% 35%,52% 70%,62% 30%,69% 70%,77% 35%,85% 70%,92% 40%,100% 65%,100% 100%);
-}
-
-/* HEADER */
-
-header {
-    min-height:76px;
-    padding:12px 4%;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    position:relative;
-    z-index:20;
-    border-bottom:1px solid rgba(255,255,255,.06);
-    background:rgba(8,4,10,.28);
-    backdrop-filter:blur(8px);
-    gap:15px;
-}
-
-.brand {
-    display:flex;
-    align-items:center;
-    gap:12px;
-    font-size:24px;
-    font-weight:800;
-    white-space:nowrap;
-}
-
-.brand-icon {
-    font-size:35px;
-    color:var(--gold);
-    filter:drop-shadow(0 0 12px orange);
-    animation:sunRotate 20s linear infinite;
-}
-
-.brand span { color:var(--gold); }
-
-nav {
-    display:flex;
-    align-items:center;
-    gap:8px;
-}
-
-nav button {
-    border:0;
-    padding:12px 18px;
-    border-radius:25px;
-    color:white;
-    background:transparent;
-    font-family:inherit;
-    cursor:pointer;
-    transition:.3s;
-    font-size:14px;
-}
-
-nav button:hover,nav button.active {
-    background:rgba(255,140,0,.14);
-    box-shadow:0 0 25px #ff890022;
-}
-
-.creator-badge {
-    border:1px solid rgba(255,180,40,.4);
-    background:rgba(20,10,10,.7);
-    padding:11px 18px;
-    border-radius:30px;
-    font-size:12px;
-    white-space:nowrap;
+.ground {
+    position: absolute;
+    bottom: -90px;
+    width: 100%;
+    height: 170px;
+    background: linear-gradient(180deg, transparent, #100b22 65%);
 }
 
 /* MAIN */
 
 main {
-    position:relative;
-    min-height:calc(100vh - 76px);
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    padding:55px 20px 35px;
+    width: 100%;
+    min-height: calc(100vh - 65px);
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    padding: 28px 18px 25px;
 }
 
-.hero {
-    position:relative;
-    z-index:2;
-    width:100%;
-    max-width:1000px;
-    text-align:center;
+.heading {
+    text-align: center;
+    margin-top: 5px;
+    margin-bottom: 30px;
 }
 
-.hero h1 {
-    font-size:clamp(55px,6vw,78px);
-    font-weight:900;
-    letter-spacing:-3px;
-    text-shadow:0 0 15px #ffbd24,0 0 45px #ff7500,0 0 80px #ff480055;
-    animation:titleGlow 3s ease-in-out infinite alternate;
+.heading h1 {
+    font-size: 48px;
+    font-weight: 800;
+    text-shadow: 0 0 25px #ff9b28;
 }
 
-@keyframes titleGlow {
-    to { text-shadow:0 0 25px #fff0a0,0 0 70px #ff7500; }
+.heading p {
+    margin-top: 9px;
+    font-size: 16px;
+    color: #ffe1ba;
 }
 
-.hero h2 {
-    margin-top:5px;
-    font-size:22px;
-    font-weight:600;
-    text-shadow:0 0 15px #ffad00;
-}
-
-.tagline {
-    margin-top:10px;
-    color:#ffe4bb;
-    font-size:15px;
-    font-weight:600;
-    letter-spacing:1px;
+.heading .tagline {
+    margin-top: 8px;
+    font-size: 13px;
+    color: #e8b875;
+    letter-spacing: 2px;
 }
 
 /* CHAT INPUT */
 
 .chat-box {
-    position:relative;
-    width:100%;
-    max-width:810px;
-    min-height:112px;
-    margin:25px auto 20px;
-    border:1px solid rgba(255,184,60,.85);
-    border-radius:28px;
-    background:rgba(95,42,16,.62);
-    backdrop-filter:blur(20px);
-    box-shadow:0 0 40px #ff7b0025,inset 0 0 30px #ffb0000b;
-    padding:18px 22px;
+    width: min(760px, 95%);
+    min-height: 125px;
+    border: 1px solid var(--border);
+    border-radius: 23px;
+    background: rgba(37, 19, 13, .78);
+    backdrop-filter: blur(15px);
+    box-shadow: 0 0 35px rgba(255, 118, 12, .15);
+    padding: 18px 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
 }
 
-#input {
-    width:100%;
-    min-height:45px;
-    max-height:180px;
-    resize:none;
-    outline:none;
-    border:0;
-    background:transparent;
-    color:white;
-    font:16px Inter,sans-serif;
+.chat-box textarea {
+    width: 100%;
+    min-height: 48px;
+    resize: none;
+    outline: none;
+    border: none;
+    background: transparent;
+    color: white;
+    font-size: 16px;
+    font-family: inherit;
 }
 
-#input::placeholder { color:#ffe2c3; }
-
-.chat-controls {
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    margin-top:12px;
+.chat-box textarea::placeholder {
+    color: #f3d9c4;
 }
 
-.left-controls {
-    display:flex;
-    gap:15px;
+.input-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 
-.icon-button {
-    background:transparent;
-    border:0;
-    color:#fff1e5;
-    font-size:23px;
-    cursor:pointer;
+.upload-tools {
+    display: flex;
+    gap: 15px;
 }
 
-.icon-button:hover { color:#ffc13c; }
-
-.send-button {
-    width:55px;height:55px;
-    border-radius:50%;
-    border:1px solid #ffe2a0;
-    background:linear-gradient(135deg,#ffe06c,#ff9000);
-    color:#311100;
-    font-size:24px;
-    cursor:pointer;
-    box-shadow:0 0 25px #ff9a00aa;
-    transition:.25s;
+.upload-tools button {
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
 }
 
-.send-button:hover { transform:scale(1.1); }
-.send-button:disabled { opacity:.5; }
-
-/* FEATURES */
-
-.features {
-    display:flex;
-    justify-content:center;
-    gap:12px;
-    flex-wrap:wrap;
-    width:100%;
-    max-width:1050px;
+.send-btn {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ffd34d, #ff8a00);
+    color: #251000;
+    border: none;
+    font-size: 25px;
+    cursor: pointer;
+    box-shadow: 0 0 20px rgba(255, 160, 20, .45);
+    transition: .2s;
 }
 
-.feature {
-    min-width:135px;
-    padding:15px 17px;
-    border-radius:35px;
-    border:1px solid rgba(255,170,35,.65);
-    background:linear-gradient(135deg,rgba(100,42,10,.85),rgba(35,15,10,.9));
-    color:white;
-    font-size:13px;
-    font-weight:600;
-    font-family:inherit;
-    cursor:pointer;
-    transition:.3s;
+.send-btn:hover {
+    transform: scale(1.1);
 }
 
-.feature:hover {
-    transform:translateY(-5px);
-    background:linear-gradient(135deg,#a94b0a,#572309);
-    box-shadow:0 0 30px #ff9a0055;
+/* ACTION BUTTONS */
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 23px;
 }
 
-.feature-icon { font-size:20px;margin-right:7px; }
-
-/* IMAGE PREVIEW */
-
-.photo-preview {
-    display:none;
-    max-width:140px;
-    max-height:100px;
-    object-fit:contain;
-    border-radius:12px;
-    border:1px solid #ffb52d;
-    margin:5px 0 10px;
+.action {
+    padding: 15px 22px;
+    border-radius: 40px;
+    border: 1px solid rgba(255, 170, 40, .6);
+    background: rgba(35, 18, 13, .83);
+    color: white;
+    font-size: 13px;
+    cursor: pointer;
+    transition: .3s;
 }
 
-.photo-status {
-    font-size:11px;
-    color:#ffdbad;
-    margin:5px 0;
+.action:hover {
+    background: #a94b12;
+    box-shadow: 0 0 20px rgba(255, 155, 30, .35);
+    transform: translateY(-3px);
+}
+
+.action span {
+    margin-right: 7px;
 }
 
 /* CHAT MESSAGES */
 
 #messages {
-    width:100%;
-    max-width:850px;
-    margin:30px auto 0;
-    display:flex;
-    flex-direction:column;
-    gap:20px;
+    width: min(760px, 95%);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-top: 35px;
+    padding-bottom: 30px;
 }
 
 .message {
-    display:flex;
-    gap:12px;
-    animation:messageIn .35s ease;
+    max-width: 90%;
+    padding: 16px 20px;
+    border-radius: 17px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-size: 15px;
 }
 
-@keyframes messageIn {
-    from { opacity:0;transform:translateY(15px); }
-    to { opacity:1;transform:translateY(0); }
+.user {
+    align-self: flex-end;
+    background: linear-gradient(135deg, #a94b12, #6e300c);
+    border: 1px solid #ffad39;
 }
 
-.user-message { justify-content:flex-end; }
-
-.message-content {
-    max-width:90%;
-    padding:18px 22px;
-    border-radius:18px;
-    line-height:1.8;
-    font-size:14px;
-    overflow-wrap:anywhere;
-    background:rgba(40,20,10,.85);
-    border:1px solid #ff9d0040;
-    text-align:left;
+.assistant {
+    align-self: flex-start;
+    background: rgba(35, 18, 13, .85);
+    border: 1px solid rgba(255, 170, 40, .35);
+    width: 100%;
 }
 
-.user-message .message-content {
-    background:linear-gradient(135deg,#b75a12,#71300b);
-    border-color:#ffb23c;
+/* FORMAT ANSWERS */
+
+.assistant h1,
+.assistant h2,
+.assistant h3 {
+    color: #ffd17b;
+    margin: 13px 0 8px;
 }
 
-.ai-avatar {
-    width:38px;height:38px;
-    flex-shrink:0;
-    display:grid;
-    place-items:center;
-    border-radius:50%;
-    border:1px solid #ffb52d;
-    background:#51220d;
-    box-shadow:0 0 18px #ff870044;
+.assistant p {
+    margin: 8px 0;
 }
 
-.ai-message .message-content {
-    max-width:min(92%,820px);
-    padding:22px 26px;
-    font-size:15px;
-    background:rgba(28,17,16,.88);
-    border:1px solid rgba(255,183,55,.28);
-    box-shadow:0 10px 35px rgba(0,0,0,.18);
+.assistant ul,
+.assistant ol {
+    padding-left: 25px;
+    margin: 10px 0;
 }
 
-.ai-message .message-content h1,
-.ai-message .message-content h2,
-.ai-message .message-content h3 {
-    color:#ffd078;
-    line-height:1.4;
-    margin:22px 0 10px;
+.assistant li {
+    margin: 5px 0;
 }
 
-.ai-message .message-content h1 { font-size:1.45rem; }
-.ai-message .message-content h2 { font-size:1.25rem; }
-.ai-message .message-content h3 { font-size:1.08rem; }
-.ai-message .message-content p { margin:10px 0; }
-.ai-message .message-content ul,
-.ai-message .message-content ol { padding-left:25px;margin:10px 0; }
-.ai-message .message-content li { margin:5px 0; }
-.ai-message .message-content strong { color:#ffe0a0; }
-
-.ai-message .message-content blockquote {
-    margin:14px 0;
-    padding:10px 16px;
-    border-left:3px solid #ffbd35;
-    background:rgba(255,189,53,.08);
-    border-radius:5px;
+.assistant pre {
+    background: #100e16;
+    padding: 15px;
+    border-radius: 10px;
+    overflow-x: auto;
+    margin: 10px 0;
 }
 
-.ai-message .message-content pre {
-    overflow-x:auto;
-    padding:14px;
-    margin:12px 0;
-    border:1px solid rgba(255,189,53,.2);
-    border-radius:10px;
-    background:rgba(0,0,0,.38);
+.assistant code {
+    color: #ffd17b;
 }
 
-.ai-message .message-content code {
-    color:#ffe0a0;
-    background:rgba(0,0,0,.32);
-    padding:2px 6px;
-    border-radius:5px;
-    font-family:Consolas,monospace;
+.assistant strong {
+    color: #ffd17b;
 }
 
-.ai-message .message-content pre code {
-    padding:0;
-    background:transparent;
+/* IMAGE PREVIEW */
+
+#preview {
+    max-width: 180px;
+    max-height: 120px;
+    display: none;
+    margin-top: 10px;
+    border-radius: 10px;
+    border: 1px solid var(--gold);
 }
 
-.ai-message .message-content mjx-container {
-    color:#fff7e8;
+footer {
+    text-align: center;
+    color: #d2a66d;
+    font-size: 12px;
+    padding: 20px;
 }
 
-.ai-message .message-content mjx-container[display="true"] {
-    max-width:100%;
-    overflow-x:auto;
-    overflow-y:hidden;
-    margin:18px 0 !important;
-    padding:8px 2px;
+.loading {
+    color: #ffc36b;
+    animation: pulse 1s infinite alternate;
 }
 
-.typing { animation:typingPulse 1s infinite alternate; }
-@keyframes typingPulse { to { opacity:.45; } }
-
-.footer {
-    color:#b9a18f;
-    font-size:11px;
-    margin-top:22px;
-    text-align:center;
+@keyframes pulse {
+    to { opacity: .4; }
 }
 
-.footer span { color:#ffbd35; }
+/* MOBILE */
 
-@media(max-width:850px) {
-    header { padding:12px 18px; }
-    .creator-badge { display:none; }
-    nav button { padding:10px;font-size:12px; }
-    .sun-container { width:340px;height:340px;top:70px; }
-    .orbit { width:700px;height:180px; }
-    .orbit.two { width:800px; }
-    main { padding-top:85px; }
-}
+@media(max-width: 650px) {
+    nav {
+        padding: 0 15px;
+    }
 
-@media(max-width:550px) {
-    header { min-height:65px; }
-    .brand { font-size:19px; }
-    .brand-icon { font-size:27px; }
-    nav button { font-size:11px;padding:8px; }
-    nav button:nth-child(3) { display:none; }
-    main { padding:90px 15px 30px; }
-    .sun-container { width:280px;height:280px;top:95px; }
-    .orbit { width:550px;height:130px;top:175px; }
-    .orbit.two { width:620px;height:160px; }
-    .orbit.three { width:470px;height:110px; }
-    .hero h1 { font-size:52px; }
-    .hero h2 { font-size:17px; }
-    .tagline { font-size:12px; }
-    .chat-box { min-height:105px;border-radius:20px; }
-    .features { gap:9px; }
-    .feature { min-width:calc(50% - 8px);padding:13px 8px;font-size:11px; }
-    .planet.one { left:5%;width:42px;height:42px; }
-    .planet.two { right:5%;width:55px;height:55px; }
-    .planet.five { right:5%;width:45px;height:45px; }
-    .ai-message .message-content { max-width:94%;padding:16px;font-size:14px; }
-}
+    .nav-links {
+        display: none;
+    }
 
-@media(prefers-reduced-motion:reduce) {
-    *,*::before,*::after {
-        animation-duration:.01ms !important;
-        animation-iteration-count:1 !important;
+    .owner {
+        font-size: 9px;
+    }
+
+    .heading h1 {
+        font-size: 36px;
+    }
+
+    .heading p {
+        font-size: 14px;
+    }
+
+    .sun {
+        width: 230px;
+        height: 230px;
+    }
+
+    .action {
+        padding: 12px 15px;
+        font-size: 12px;
+    }
+
+    .chat-box {
+        padding: 15px;
+    }
+
+    .message {
+        max-width: 96%;
+        font-size: 14px;
     }
 }
 </style>
@@ -683,302 +513,245 @@ main {
 
 <body>
 
-<div class="space">
-    <div class="stars"></div>
-    <div class="stars second"></div>
-    <div class="nebula"></div>
-    <div class="nebula orange"></div>
-    <div class="earth"></div>
+<div id="stars"></div>
 
+<div class="space">
+    <div class="orbit"></div>
+    <div class="orbit two"></div>
+    <div class="sun"></div>
     <div class="planet one"></div>
-    <div class="planet two ringed"></div>
+    <div class="planet two"></div>
     <div class="planet three"></div>
     <div class="planet four"></div>
-    <div class="planet five"></div>
-
-    <div class="sun-container">
-        <div class="sun-glow"></div>
-        <div class="sun"></div>
-    </div>
-
-    <div class="orbit two"></div>
-    <div class="orbit"></div>
-    <div class="orbit three"></div>
-    <div class="landscape"></div>
+    <div class="planet saturn"></div>
+    <div class="ground"></div>
 </div>
 
-<header>
-    <div class="brand">
-        <div class="brand-icon">☀</div>
-        Sun <span>AI</span>
+<nav>
+    <div class="logo"><span>☀</span> Sun AI</div>
+
+    <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#features">Features</a>
+        <a href="#explore">Explore</a>
+        <a href="#about">About</a>
     </div>
 
-    <nav>
-        <button class="active" onclick="newChat()">Home</button>
-        <button onclick="showFeatures()">Features</button>
-        <button onclick="showExplore()">Explore</button>
-        <button onclick="showAbout()">About</button>
-    </nav>
+    <div class="owner">☀ By Syed Faizaanuddin Ahmed</div>
+</nav>
 
-    <div class="creator-badge">👑 By Syed Faizaanuddin Ahmed</div>
-</header>
+<main id="home">
 
-<main>
-    <section class="hero">
+    <div class="heading">
         <h1>Sun AI</h1>
-        <h2>Your Intelligent AI Assistant</h2>
+        <p>Your Intelligent AI Assistant</p>
         <div class="tagline">Ask · Learn · Create · Explore</div>
+    </div>
 
-        <div class="chat-box">
-            <textarea id="input" rows="1"
-                placeholder="✨ Ask me anything..."
-                onkeydown="handleKey(event)"
-                oninput="resizeInput(this)"></textarea>
+    <div class="chat-box">
+        <textarea id="prompt" placeholder="✨ Ask me anything..." rows="2"></textarea>
 
-            <img id="photoPreview" class="photo-preview">
-            <div id="photoStatus" class="photo-status"></div>
-
-            <div class="chat-controls">
-                <div class="left-controls">
-                    <button class="icon-button"
-                        onclick="document.getElementById('photoInput').click()"
-                        title="Upload image">📎</button>
-                </div>
-
-                <button class="send-button" id="sendButton"
-                    onclick="sendMessage()">➤</button>
+        <div class="input-bottom">
+            <div class="upload-tools">
+                <button onclick="document.getElementById('imageInput').click()" title="Upload image">♧</button>
+                <button onclick="document.getElementById('imageInput').click()" title="Choose photo">▧</button>
+                <input type="file" id="imageInput" accept="image/*" hidden>
             </div>
 
-            <input type="file" id="photoInput" accept="image/*" hidden>
+            <button class="send-btn" onclick="sendMessage()">➤</button>
         </div>
 
-        <div class="features">
-            <button class="feature" onclick="generateImage()">
-                <span class="feature-icon">🎨</span>Generate Image
-            </button>
-            <button class="feature" onclick="editImage()">
-                <span class="feature-icon">🪄</span>Edit Image
-            </button>
-            <button class="feature" onclick="searchWeb()">
-                <span class="feature-icon">🌐</span>Search Web
-            </button>
-            <button class="feature" onclick="writeCode()">
-                <span class="feature-icon"> &lt;/&gt; </span>Write Code
-            </button>
-            <button class="feature" onclick="learn()">
-                <span class="feature-icon">🎓</span>Learn
-            </button>
-            <button class="feature" onclick="showExplore()">
-                <span class="feature-icon">✦</span>Explore
-            </button>
-        </div>
+        <img id="preview">
+    </div>
 
-        <div id="messages"></div>
+    <div class="actions" id="features">
+        <button class="action" onclick="imageMode()"><span>🎨</span>Generate Image</button>
+        <button class="action" onclick="editMode()"><span>🪄</span>Edit Image</button>
+        <button class="action" onclick="searchMode()"><span>◎</span>Search Web</button>
+        <button class="action" onclick="codeMode()"><span>〈/〉</span>Write Code</button>
+        <button class="action" onclick="learnMode()"><span>🎓</span>Learn</button>
+        <button class="action" onclick="exploreMode()"><span>🌌</span>Explore</button>
+    </div>
 
-        <div class="footer">
-            Sun AI may make mistakes. <span>Keep exploring the universe. ☀</span>
-        </div>
-    </section>
+    <div id="messages"></div>
+
+    <footer id="about">
+        Sun AI may make mistakes. Keep exploring the universe. ☀
+    </footer>
+
 </main>
 
 <script>
+
+/* STARS */
+
+const stars = document.getElementById("stars");
+
+for(let i = 0; i < 150; i++) {
+    const star = document.createElement("div");
+    star.className = "star";
+    star.style.left = Math.random() * 100 + "%";
+    star.style.top = Math.random() * 100 + "%";
+    star.style.animationDelay = Math.random() * 4 + "s";
+    stars.appendChild(star);
+}
+
+/* IMAGE UPLOAD */
+
 let selectedImage = null;
 
-const input = document.getElementById("input");
-const messages = document.getElementById("messages");
-const sendButton = document.getElementById("sendButton");
+document.getElementById("imageInput").addEventListener("change", function(e) {
+    const file = e.target.files[0];
+    if(!file) return;
 
-function resizeInput(el) {
-    el.style.height = "auto";
-    el.style.height = Math.min(el.scrollHeight,180) + "px";
+    selectedImage = file;
+
+    const preview = document.getElementById("preview");
+    preview.src = URL.createObjectURL(file);
+    preview.style.display = "block";
+});
+
+/* BUTTON MODES */
+
+function setPrompt(text) {
+    const box = document.getElementById("prompt");
+    box.value = text;
+    box.focus();
 }
 
-function handleKey(event) {
-    if (event.key === "Enter" && !event.shiftKey) {
-        event.preventDefault();
-        sendMessage();
-    }
+function imageMode() {
+    setPrompt("Generate an image of ");
 }
 
-function addMessage(text,type="ai") {
-    const row = document.createElement("div");
-    row.className = "message " + (type === "user" ? "user-message" : "ai-message");
+function editMode() {
+    setPrompt("Edit this image: ");
+    document.getElementById("imageInput").click();
+}
 
-    if (type === "ai") {
-        const avatar = document.createElement("div");
-        avatar.className = "ai-avatar";
-        avatar.textContent = "☀";
-        row.appendChild(avatar);
-    }
+function searchMode() {
+    setPrompt("Help me search for information about ");
+}
 
-    const content = document.createElement("div");
-    content.className = "message-content";
+function codeMode() {
+    setPrompt("Write code for ");
+}
 
-    if (type === "ai") {
-        renderAnswer(content,text);
+function learnMode() {
+    setPrompt("Teach me step by step: ");
+}
+
+function exploreMode() {
+    setPrompt("Tell me something interesting about ");
+}
+
+/* MESSAGE DISPLAY */
+
+function addMessage(text, type) {
+    const messages = document.getElementById("messages");
+    const div = document.createElement("div");
+
+    div.className = "message " + type;
+
+    if(type === "assistant") {
+        div.innerHTML = formatAnswer(text);
     } else {
-        content.textContent = text;
+        div.textContent = text;
     }
 
-    row.appendChild(content);
-    messages.appendChild(row);
+    messages.appendChild(div);
+    div.scrollIntoView({behavior: "smooth", block: "end"});
 
-    if (window.MathJax && window.MathJax.typesetPromise) {
-        MathJax.typesetPromise([content]).catch(err => console.log(err));
-    }
-
-    row.scrollIntoView({behavior:"smooth",block:"end"});
-    return row;
+    return div;
 }
 
-/* Convert Markdown into properly formatted HTML */
-function renderAnswer(element,text) {
-    let safeText = String(text || "");
+/* SIMPLE MARKDOWN FORMATTING */
 
-    if (window.marked) {
-        element.innerHTML = marked.parse(safeText);
-    } else {
-        element.textContent = safeText;
-    }
+function escapeHTML(text) {
+    return text.replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
 }
 
-function showTyping() {
-    const row = document.createElement("div");
-    row.className = "message ai-message";
-    row.id = "typing";
+function formatAnswer(text) {
+    let html = escapeHTML(text);
 
-    const avatar = document.createElement("div");
-    avatar.className = "ai-avatar";
-    avatar.textContent = "☀";
+    html = html.replace(/```([\s\S]*?)```/g, "<pre><code>$1</code></pre>");
+    html = html.replace(/^### (.*)$/gm, "<h3>$1</h3>");
+    html = html.replace(/^## (.*)$/gm, "<h2>$1</h2>");
+    html = html.replace(/^# (.*)$/gm, "<h1>$1</h1>");
+    html = html.replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>");
+    html = html.replace(/\*(.*?)\*/g, "<em>$1</em>");
+    html = html.replace(/\n/g, "<br>");
 
-    const bubble = document.createElement("div");
-    bubble.className = "message-content typing";
-    bubble.textContent = "Sun AI is thinking...";
-
-    row.append(avatar,bubble);
-    messages.appendChild(row);
-    row.scrollIntoView({behavior:"smooth",block:"end"});
+    return html;
 }
+
+/* SEND MESSAGE */
 
 async function sendMessage() {
+    const input = document.getElementById("prompt");
     const text = input.value.trim();
 
-    if (!text && !selectedImage) return;
+    if(!text && !selectedImage) return;
 
-    if (text) addMessage(text,"user");
+    addMessage(text || "Please look at this image.", "user");
 
     input.value = "";
-    resizeInput(input);
-    sendButton.disabled = true;
-    showTyping();
+
+    const loading = addMessage("☀ Sun AI is thinking...", "assistant");
+    loading.classList.add("loading");
 
     try {
-        const payload = {message:text};
+        const formData = new FormData();
+        formData.append("message", text);
 
-        if (selectedImage) {
-            payload.image = selectedImage;
+        if(selectedImage) {
+            formData.append("image", selectedImage);
         }
 
         const response = await fetch("/chat", {
-            method:"POST",
-            headers:{"Content-Type":"application/json"},
-            body:JSON.stringify(payload)
+            method: "POST",
+            headers: selectedImage ? {} : {"Content-Type": "application/json"},
+            body: selectedImage ? formData : JSON.stringify({message: text})
         });
 
         const data = await response.json();
-        document.getElementById("typing")?.remove();
 
-        if (!response.ok) {
-            throw new Error(data.error || "The server returned an error.");
+        loading.classList.remove("loading");
+
+        if(!response.ok) {
+            loading.textContent = "AI Error: " + (data.error || "Something went wrong.");
+            return;
         }
 
-        const answer = data.reply || data.response || data.message || data.answer || "I couldn't generate a response.";
-        addMessage(answer,"ai");
+        loading.innerHTML = formatAnswer(
+            data.response || data.reply || data.message || "I couldn't generate a response."
+        );
+
+        selectedImage = null;
+        document.getElementById("preview").style.display = "none";
+        document.getElementById("imageInput").value = "";
 
     } catch(error) {
-        document.getElementById("typing")?.remove();
-        addMessage("Sorry! I couldn't connect to Sun AI. Please try again.\n\nError: " + error.message,"ai");
+        loading.classList.remove("loading");
+        loading.textContent = "Connection error. Please try again.";
+        console.error(error);
     }
-
-    selectedImage = null;
-    document.getElementById("photoPreview").style.display = "none";
-    document.getElementById("photoStatus").textContent = "";
-    document.getElementById("photoInput").value = "";
-    sendButton.disabled = false;
-    input.focus();
 }
 
-document.getElementById("photoInput").addEventListener("change",function(event) {
-    const file = event.target.files[0];
-    if (!file) return;
+/* ENTER TO SEND */
 
-    if (!file.type.startsWith("image/")) {
-        alert("Please select an image.");
-        return;
+document.getElementById("prompt").addEventListener("keydown", function(e) {
+    if(e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        sendMessage();
     }
-
-    const reader = new FileReader();
-
-    reader.onload = function(e) {
-        selectedImage = e.target.result;
-        const preview = document.getElementById("photoPreview");
-        preview.src = selectedImage;
-        preview.style.display = "block";
-        document.getElementById("photoStatus").textContent = "Image ready to send";
-    };
-
-    reader.readAsDataURL(file);
 });
 
-function newChat() {
-    messages.innerHTML = "";
-    input.value = "";
-    selectedImage = null;
-    document.getElementById("photoPreview").style.display = "none";
-    document.getElementById("photoStatus").textContent = "";
-    window.scrollTo({top:0,behavior:"smooth"});
-}
-
-function showFeatures() {
-    addMessage("## Sun AI Features\n\n- Mathematics and Trigonometry\n- Physics and Chemistry\n- Biology and Statistics\n- Algebra and Geometry\n- Coding and Logical Reasoning\n- Image generation and editing","ai");
-}
-
-function showExplore() {
-    addMessage("What would you like to explore today? 🌌\n\nAsk me about science, space, technology, mathematics or anything you're curious about!","ai");
-}
-
-function showAbout() {
-    addMessage("## About Sun AI ☀\n\nSun AI is your intelligent AI assistant.\n\n**Created by Syed Faizaanuddin Ahmed.**","ai");
-}
-
-function generateImage() {
-    input.value = "Generate an image of ";
-    input.focus();
-}
-
-function editImage() {
-    if (!selectedImage) {
-        alert("Please upload an image first.");
-        return;
-    }
-    input.value = "Edit this image: ";
-    input.focus();
-}
-
-function searchWeb() {
-    input.value = "Search the web for ";
-    input.focus();
-}
-
-function writeCode() {
-    input.value = "Help me write code for ";
-    input.focus();
-}
-
-function learn() {
-    input.value = "Teach me step by step about ";
-    input.focus();
-}
 </script>
 
 </body>

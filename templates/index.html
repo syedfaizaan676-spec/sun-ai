@@ -27,6 +27,7 @@ body {
     font-family: 'Inter', sans-serif;
     color: white;
     background: #08040a;
+    isolation: isolate;
 }
 
 /* =================================
@@ -37,7 +38,8 @@ body {
     position: fixed;
     inset: 0;
     overflow: hidden;
-    z-index: -10;
+    z-index: -1;
+    pointer-events: none;
     background:
         radial-gradient(ellipse at 50% 40%, #311006 0%, transparent 38%),
         radial-gradient(ellipse at 10% 60%, #101d54 0%, transparent 40%),
@@ -57,6 +59,7 @@ body {
         radial-gradient(1px 1px at 90% 80%, white 98%, transparent);
     background-size: 240px 240px;
     animation: starsMove 120s linear infinite;
+    pointer-events: none;
 }
 
 .stars.second {
@@ -69,6 +72,42 @@ body {
 @keyframes starsMove {
     from { transform: translateY(0); }
     to { transform: translateY(450px); }
+}
+
+
+/* EXTRA GLITTERING STARS + SHOOTING STARS */
+.stars.twinkle {
+    inset: 0;
+    opacity: .85;
+    background-image:
+        radial-gradient(2px 2px at 8% 18%, #fff 98%, transparent),
+        radial-gradient(2px 2px at 19% 72%, #ffd98a 98%, transparent),
+        radial-gradient(1px 1px at 37% 28%, #fff 98%, transparent),
+        radial-gradient(2px 2px at 53% 83%, #fff0c2 98%, transparent),
+        radial-gradient(1px 1px at 68% 14%, #fff 98%, transparent),
+        radial-gradient(2px 2px at 82% 61%, #ffcf75 98%, transparent),
+        radial-gradient(1px 1px at 94% 37%, #fff 98%, transparent);
+    background-size: 520px 420px;
+    animation: starTwinkle 3.5s ease-in-out infinite alternate;
+}
+@keyframes starTwinkle {
+    0% { opacity: .25; filter: brightness(.7); }
+    100% { opacity: 1; filter: brightness(1.8); }
+}
+.shooting-stars::before, .shooting-stars::after {
+    content: ''; position: absolute; width: 130px; height: 2px;
+    background: linear-gradient(90deg, transparent, #fff4cf, #ffb52e, transparent);
+    box-shadow: 0 0 10px #ffc45a, 0 0 22px #ff8b22;
+    transform: rotate(-28deg); opacity: 0;
+    animation: shootingStar 7s linear infinite;
+}
+.shooting-stars::before { top: 18%; left: 72%; animation-delay: 1s; }
+.shooting-stars::after { top: 48%; left: 18%; animation-delay: 4.5s; }
+@keyframes shootingStar {
+    0%, 72% { opacity: 0; transform: translate(0,0) rotate(-28deg); }
+    75% { opacity: 1; }
+    88% { opacity: 0; transform: translate(-260px,130px) rotate(-28deg); }
+    100% { opacity: 0; }
 }
 
 /* GALAXY NEBULA */
@@ -897,16 +936,85 @@ main {
     .ai-message .message-content { max-width: 94%; padding: 16px; font-size: 14px; }
 }
 
+
+/* RESTORED GLASS SIDEBAR + CHAT HISTORY */
+.sidebar {
+    position: fixed; left: 14px; top: 14px; bottom: 14px; width: 250px;
+    z-index: 20; padding: 22px 16px; border: 1px solid rgba(255,177,55,.22);
+    border-radius: 22px; background: rgba(12,10,20,.78);
+    backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+    box-shadow: 0 12px 50px rgba(0,0,0,.35);
+    display: flex; flex-direction: column; gap: 18px;
+}
+.sidebar-brand { display:flex; align-items:center; gap:10px; font-size:21px; font-weight:900; }
+.sidebar-brand .sun-mark { color:#ffb52e; font-size:29px; text-shadow:0 0 18px #ff8a00; }
+.sidebar-new {
+    width:100%; padding:13px 14px; border:1px solid rgba(255,185,65,.5);
+    border-radius:13px; color:#fff; font-weight:700; text-align:left; cursor:pointer;
+    background:linear-gradient(110deg,rgba(255,132,0,.24),rgba(255,190,50,.08));
+}
+.sidebar-label { color:#a99a8c; font-size:10px; letter-spacing:1.8px; font-weight:800; margin:4px 8px 0; }
+.sidebar-link {
+    display:flex; align-items:center; gap:12px; width:100%; padding:11px 12px;
+    border:0; border-radius:11px; color:#e9e2dc; background:transparent;
+    text-align:left; cursor:pointer; font:500 13px Inter,sans-serif;
+}
+.sidebar-link:hover, .sidebar-link.active { background:rgba(255,160,35,.13); color:#ffc45b; }
+.sidebar-history { min-height:0; overflow:auto; display:flex; flex-direction:column; gap:4px; }
+.history-item {
+    overflow:hidden; text-overflow:ellipsis; white-space:nowrap; width:100%;
+    padding:9px 11px; border:0; border-radius:9px; color:#c9c0b8;
+    background:transparent; text-align:left; cursor:pointer; font:12px Inter,sans-serif;
+}
+.history-item:hover { background:rgba(255,255,255,.07); color:white; }
+.sidebar-bottom { margin-top:auto; border-top:1px solid rgba(255,255,255,.1); padding-top:14px; }
+.sidebar-status { color:#b9b1a8; font-size:11px; padding:10px 4px 0; }
+.sidebar-status::before { content:""; display:inline-block; width:7px; height:7px; border-radius:50%; background:#5be39a; margin-right:7px; box-shadow:0 0 10px #5be39a; }
+header, main { margin-left:276px; }
+@media(max-width:850px) {
+    .sidebar { width:205px; left:8px; top:8px; bottom:8px; padding:17px 11px; }
+    header, main { margin-left:225px; }
+}
+@media(max-width:650px) {
+    .sidebar { position:relative; inset:auto; width:auto; margin:10px; padding:12px; border-radius:16px; }
+    .sidebar-history { max-height:110px; }
+    .sidebar-bottom { display:none; }
+    header, main { margin-left:0; }
+    header { flex-wrap:wrap; gap:10px; }
+    header nav { order:3; width:100%; justify-content:center; }
+}
+
 </style>
 </head>
 
 <body>
+
+
+<!-- RESTORED SIDEBAR -->
+<aside class="sidebar">
+    <div class="sidebar-brand"><span class="sun-mark">☀</span><span>Sun <span style="color:#ffb52e">AI</span></span></div>
+    <button class="sidebar-new" onclick="newChat()">＋ &nbsp; New Chat</button>
+    <div class="sidebar-label">YOUR ASSISTANT</div>
+    <button class="sidebar-link active" onclick="newChat()">⌂ &nbsp; Home</button>
+    <button class="sidebar-link" onclick="showHistory()">◷ &nbsp; Chat History</button>
+    <button class="sidebar-link" onclick="document.getElementById('photoInput').click()">▧ &nbsp; Upload Image</button>
+    <button class="sidebar-link" onclick="showFeatures()">✧ &nbsp; Features</button>
+    <button class="sidebar-link" onclick="showAbout()">ⓘ &nbsp; About Sun AI</button>
+    <div class="sidebar-label">RECENT CHATS</div>
+    <div class="sidebar-history" id="sidebarHistory"><div class="history-item">Your chats will appear here</div></div>
+    <div class="sidebar-bottom">
+        <div class="sidebar-status">Sun AI Online</div>
+        <div style="font-size:10px;color:#8f8278;padding:8px 4px 0">Your personal AI assistant</div>
+    </div>
+</aside>
 
 <!-- SPACE BACKGROUND -->
 
 <div class="space">
     <div class="stars"></div>
     <div class="stars second"></div>
+    <div class="stars twinkle"></div>
+    <div class="shooting-stars"></div>
     <div class="nebula"></div>
     <div class="nebula orange"></div>
     <div class="earth"></div>
@@ -1060,7 +1168,7 @@ main {
             Sun AI may make mistakes. <span>Keep exploring the universe. ☀️</span>
         </div>
 
-    </section></section>
+    </section>
 
 </main>
 
@@ -1084,6 +1192,28 @@ window.MathJax = {
 <script>
 
 /* =================================
+   TWINKLING STAR FIELD
+================================= */
+
+(function createTwinklingStars() {
+    const layer = document.getElementById("twinkleStars");
+    if (!layer) return;
+
+    // Create many separate stars so they twinkle at different moments.
+    for (let i = 0; i < 125; i++) {
+        const star = document.createElement("span");
+        star.className = "twinkle-star" + (Math.random() < 0.28 ? " gold" : "");
+        const size = (Math.random() * 2.2 + 1).toFixed(1);
+        star.style.left = (Math.random() * 100).toFixed(2) + "%";
+        star.style.top = (Math.random() * 100).toFixed(2) + "%";
+        star.style.setProperty("--size", size + "px");
+        star.style.setProperty("--duration", (2.1 + Math.random() * 4.2).toFixed(2) + "s");
+        star.style.setProperty("--delay", (-Math.random() * 6).toFixed(2) + "s");
+        layer.appendChild(star);
+    }
+})();
+
+/* =================================
    ELEMENTS
 ================================= */
 
@@ -1092,7 +1222,69 @@ const messages = document.getElementById("messages");
 const sendButton = document.getElementById("sendButton");
 
 let selectedPhotoData = "";
+
 let conversationHistory = [];
+
+const SUNAI_STORAGE_KEY = "sunAI_saved_conversations_v1";
+let activeConversationId = null;
+
+function getSavedConversations() {
+    try { return JSON.parse(localStorage.getItem(SUNAI_STORAGE_KEY) || "[]"); }
+    catch (e) { return []; }
+}
+function persistCurrentConversation() {
+    const text = (messages.innerText || "").trim();
+    if (!text) return;
+    const saved = getSavedConversations();
+    const id = activeConversationId || String(Date.now());
+    const firstLine = text.split("\n").map(x => x.trim()).find(Boolean) || "New conversation";
+    const entry = {
+        id, title: firstLine.slice(0, 48),
+        html: messages.innerHTML,
+        history: conversationHistory,
+        updated: Date.now()
+    };
+    const index = saved.findIndex(item => item.id === id);
+    if (index >= 0) saved[index] = entry; else saved.unshift(entry);
+    localStorage.setItem(SUNAI_STORAGE_KEY, JSON.stringify(saved.slice(0, 30)));
+    activeConversationId = id;
+    renderSidebarHistory();
+}
+function renderSidebarHistory() {
+    const box = document.getElementById("sidebarHistory");
+    if (!box) return;
+    const saved = getSavedConversations();
+    box.innerHTML = "";
+    if (!saved.length) {
+        box.innerHTML = '<div class="history-item">Your chats will appear here</div>';
+        return;
+    }
+    saved.forEach(item => {
+        const button = document.createElement("button");
+        button.className = "history-item";
+        button.textContent = item.title || "Conversation";
+        button.title = item.title || "Conversation";
+        button.onclick = () => openSavedConversation(item.id);
+        box.appendChild(button);
+    });
+}
+function openSavedConversation(id) {
+    const item = getSavedConversations().find(chat => chat.id === id);
+    if (!item) return;
+    messages.innerHTML = item.html || "";
+    conversationHistory = item.history || [];
+    activeConversationId = item.id;
+    input.value = "";
+    resizeInput(input);
+    window.scrollTo({top: 0, behavior: "smooth"});
+}
+function showHistory() {
+    renderSidebarHistory();
+    const saved = getSavedConversations();
+    if (saved.length) openSavedConversation(saved[0].id);
+    else alert("Your previous chats will appear here after you start chatting.");
+}
+
 
 
 /* =================================
@@ -1529,6 +1721,8 @@ function webSearchPrompt() {
 
 function newChat() {
 
+    persistCurrentConversation();
+    activeConversationId = null;
     messages.innerHTML = "";
 
     conversationHistory = [];
@@ -1594,6 +1788,7 @@ function showAbout() {
 
 }
 
+renderSidebarHistory();
 </script>
 
 </body>

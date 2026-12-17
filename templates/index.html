@@ -2,1046 +2,540 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#08030a">
-<title>Sun AI — Your Intelligent AI Assistant</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#080b12">
+<title>Sun AI</title>
 
 <style>
+:root {
+    --bg: #090c14;
+    --panel: #101622;
+    --border: #252e40;
+    --text: #f4f5f8;
+    --muted: #929db0;
+    --orange: #ffad42;
+}
+
 * {
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
 }
 
-:root {
-    --gold: #ffbd24;
-    --orange: #ff7000;
-    --dark: #08040a;
-}
-
-body {
-    min-height: 100vh;
-    overflow-x: hidden;
-    font-family: 'Inter', sans-serif;
-    color: white;
-    background: #08040a;
-}
-
-/* =================================
-   GALAXY BACKGROUND
-================================= */
-
-.space {
-    position: fixed;
-    inset: 0;
-    overflow: hidden;
-    z-index: -10;
-    background:
-        radial-gradient(ellipse at 50% 40%, #311006 0%, transparent 38%),
-        radial-gradient(ellipse at 10% 60%, #101d54 0%, transparent 40%),
-        radial-gradient(ellipse at 90% 30%, #29102c 0%, transparent 40%),
-        #08040a;
-}
-
-.stars {
-    position: absolute;
-    inset: -50%;
-    background-image:
-        radial-gradient(2px 2px at 10% 20%, white 98%, transparent),
-        radial-gradient(1px 1px at 30% 40%, #ffdca0 98%, transparent),
-        radial-gradient(2px 2px at 60% 70%, white 98%, transparent),
-        radial-gradient(1px 1px at 80% 30%, white 98%, transparent),
-        radial-gradient(2px 2px at 45% 90%, #ffb84d 98%, transparent),
-        radial-gradient(1px 1px at 90% 80%, white 98%, transparent);
-    background-size: 240px 240px;
-    animation: starsMove 120s linear infinite;
-}
-
-.stars.second {
-    opacity: .65;
-    background-size: 370px 370px;
-    animation-duration: 180s;
-    animation-direction: reverse;
-}
-
-@keyframes starsMove {
-    from { transform: translateY(0); }
-    to { transform: translateY(450px); }
-}
-
-/* GALAXY NEBULA */
-
-.nebula {
-    position: absolute;
-    width: 700px;
-    height: 500px;
-    border-radius: 50%;
-    filter: blur(100px);
-    opacity: .2;
-    background: #5220b8;
-    left: -300px;
-    top: 25%;
-}
-
-.nebula.orange {
-    background: #ff5900;
-    width: 600px;
-    height: 400px;
-    left: 40%;
-    top: 55%;
-    opacity: .16;
-}
-
-/* =================================
-   SUN
-================================= */
-
-.sun-container {
-    position: absolute;
-    width: 440px;
-    height: 440px;
-    left: 50%;
-    top: 40px;
-    transform: translateX(-50%);
-    animation: sunFloat 7s ease-in-out infinite;
-    z-index: -2;
-}
-
-.sun-glow {
-    position: absolute;
-    inset: -100px;
-    border-radius: 50%;
-    background: radial-gradient(
-        circle,
-        rgba(255,165,0,.55),
-        rgba(255,80,0,.2) 40%,
-        transparent 72%
-    );
-    filter: blur(25px);
-    animation: glowPulse 3s ease-in-out infinite alternate;
-}
-
-.sun {
-    position: absolute;
-    inset: 40px;
-    border-radius: 50%;
-    overflow: hidden;
-    background:
-        radial-gradient(circle at 33% 25%,
-        #fffbd0 0%,
-        #ffe16c 10%,
-        #ffae16 30%,
-        #ff5b00 62%,
-        #a91d00 100%);
-    box-shadow:
-        0 0 35px #ffb000,
-        0 0 80px #ff6a00,
-        0 0 160px rgba(255,70,0,.8),
-        0 0 260px rgba(255,80,0,.3);
-}
-
-.sun::before {
-    content: "";
-    position: absolute;
-    inset: -40%;
-    background: repeating-conic-gradient(
-        from 0deg,
-        transparent 0deg 7deg,
-        rgba(255,226,110,.7) 8deg,
-        transparent 10deg 18deg
-    );
-    animation: sunRotate 45s linear infinite;
-}
-
-.sun::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background:
-        radial-gradient(circle at 30% 20%, #fff9 0%, transparent 25%),
-        radial-gradient(circle at 70% 75%, #8c1900aa, transparent 40%);
-}
-
-@keyframes sunRotate {
-    to { transform: rotate(360deg); }
-}
-
-@keyframes sunFloat {
-    0%,100% { transform: translate(-50%,0); }
-    50% { transform: translate(-50%,-15px); }
-}
-
-@keyframes glowPulse {
-    from { opacity: .65; transform: scale(.95); }
-    to { opacity: 1; transform: scale(1.1); }
-}
-
-/* ORBIT RINGS */
-
-.orbit {
-    position: absolute;
-    width: 950px;
-    height: 210px;
-    border: 2px solid rgba(255,160,20,.65);
-    border-radius: 50%;
-    left: 50%;
-    top: 155px;
-    transform: translateX(-50%) rotate(-9deg);
-    box-shadow: 0 0 18px #ff8c0044;
-    animation: orbitGlow 5s ease-in-out infinite alternate;
-}
-
-.orbit.two {
-    width: 1100px;
-    height: 260px;
-    top: 130px;
-    border-color: rgba(255,193,60,.35);
-    transform: translateX(-50%) rotate(-12deg);
-}
-
-.orbit.three {
-    width: 800px;
-    height: 170px;
-    top: 175px;
-    border-color: rgba(255,90,0,.5);
-    transform: translateX(-50%) rotate(-5deg);
-}
-
-@keyframes orbitGlow {
-    from { opacity: .5; }
-    to { opacity: 1; }
-}
-
-/* =================================
-   PLANETS
-================================= */
-
-.planet {
-    position: absolute;
-    border-radius: 50%;
-    z-index: -1;
-    animation: planetFloat 10s ease-in-out infinite;
-}
-
-.planet.one {
-    width: 65px;
-    height: 65px;
-    left: 11%;
-    top: 25%;
-    background: radial-gradient(circle at 30% 30%, #d87837, #421b15 65%, #08040a);
-    box-shadow: inset -15px -10px 20px #000;
-}
-
-.planet.two {
-    width: 85px;
-    height: 85px;
-    right: 13%;
-    top: 19%;
-    background: radial-gradient(circle at 30% 25%, #e7ad68, #77452a 55%, #09040a);
-    box-shadow: inset -20px -15px 25px #000;
-    animation-delay: -3s;
-}
-
-.planet.three {
-    width: 60px;
-    height: 60px;
-    right: 28%;
-    top: 30%;
-    background: radial-gradient(circle at 30% 25%, #5e9aff, #142653 65%, #03030c);
-    animation-delay: -5s;
-}
-
-.planet.four {
-    width: 42px;
-    height: 42px;
-    left: 23%;
-    top: 45%;
-    background: radial-gradient(circle at 30% 25%, #ffcb6a, #87411d 65%, #08040a);
-    animation-delay: -2s;
-}
-
-.planet.five {
-    width: 75px;
-    height: 75px;
-    right: 8%;
-    top: 54%;
-    background: radial-gradient(circle at 30% 25%, #d5a77a, #54362d 65%, #05030a);
-    animation-delay: -6s;
-}
-
-.planet.ringed::before {
-    content: "";
-    position: absolute;
-    width: 140%;
-    height: 40%;
-    left: -20%;
-    top: 32%;
-    border: 3px solid rgba(255,180,80,.8);
-    border-radius: 50%;
-    transform: rotate(-25deg);
-}
-
-@keyframes planetFloat {
-    0%,100% { translate: 0 0; }
-    50% { translate: 0 -20px; }
-}
-
-/* EARTH */
-
-.earth {
-    position: absolute;
-    width: 330px;
-    height: 330px;
-    left: -120px;
-    bottom: -190px;
-    border-radius: 50%;
-    background:
-        radial-gradient(circle at 60% 35%, transparent 0 10%, #183f32 11% 15%, transparent 16%),
-        radial-gradient(circle at 40% 60%, #315c42 0 15%, transparent 16%),
-        radial-gradient(circle at 30% 30%, #537fa7, #102c53 65%, #02040c);
-    box-shadow:
-        inset -45px -25px 60px #000,
-        0 0 45px #3374ff44;
-}
-
-/* SPACE LANDSCAPE */
-
-.landscape {
-    position: fixed;
-    bottom: 0;
-    left: 0;
+html, body {
     width: 100%;
-    height: 100px;
-    z-index: -1;
-    background: linear-gradient(0deg,#08040a,#32150a88,transparent);
-    clip-path: polygon(
-        0 100%,0 60%,5% 48%,10% 70%,16% 30%,
-        22% 65%,29% 40%,36% 75%,45% 35%,
-        52% 70%,62% 30%,69% 70%,77% 35%,
-        85% 70%,92% 40%,100% 65%,100% 100%
-    );
+    height: 100%;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    overflow: hidden;
 }
 
-/* =================================
-   NAVIGATION
-================================= */
-
-header {
-    height: 76px;
-    width: 100%;
-    padding: 0 4%;
+.app {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    position: relative;
-    z-index: 20;
-    border-bottom: 1px solid rgba(255,255,255,.06);
-    background: rgba(8,4,10,.28);
-    backdrop-filter: blur(8px);
+    height: 100dvh;
+    width: 100%;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 260px;
+    background: #0d111b;
+    border-right: 1px solid var(--border);
+    padding: 25px 18px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
 }
 
 .brand {
     display: flex;
     align-items: center;
     gap: 12px;
-    font-size: 24px;
-    font-weight: 800;
-    white-space: nowrap;
+    margin-bottom: 30px;
 }
 
 .brand-icon {
-    font-size: 35px;
-    color: var(--gold);
-    filter: drop-shadow(0 0 12px orange);
-    animation: sunRotate 20s linear infinite;
+    font-size: 34px;
+    animation: glow 3s infinite alternate;
 }
 
-.brand span {
-    color: var(--gold);
+.brand-name {
+    font-size: 23px;
+    font-weight: bold;
+    color: var(--orange);
 }
 
-nav {
-    display: flex;
-    align-items: center;
-    gap: 12px;
+@keyframes glow {
+    from { filter: drop-shadow(0 0 5px #ff9d0030); }
+    to { filter: drop-shadow(0 0 17px #ff9d00); }
 }
 
-nav button {
-    border: 0;
-    padding: 12px 22px;
-    border-radius: 25px;
+.new-chat {
+    background: #171e2c;
+    border: 1px solid var(--border);
     color: white;
-    background: transparent;
-    font-family: inherit;
+    padding: 14px;
+    border-radius: 12px;
+    font-size: 15px;
     cursor: pointer;
-    transition: .3s;
+}
+
+.new-chat:hover {
+    background: #222d40;
+}
+
+.sidebar-label {
+    margin: 27px 8px 12px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.history-item {
+    padding: 12px;
+    color: #c3cada;
+    border-radius: 10px;
     font-size: 14px;
 }
 
-nav button:hover,
-nav button.active {
-    background: rgba(255,140,0,.14);
-    box-shadow: 0 0 25px #ff890022;
+.history-item:hover {
+    background: #171e2c;
 }
 
-.creator-badge {
-    border: 1px solid rgba(255,180,40,.4);
-    background: rgba(20,10,10,.7);
-    padding: 11px 18px;
-    border-radius: 30px;
+.sidebar-bottom {
+    margin-top: auto;
+    border-top: 1px solid var(--border);
+    padding-top: 18px;
     font-size: 12px;
-    white-space: nowrap;
-    box-shadow: 0 0 20px #ff9c0015;
+    line-height: 1.8;
+    color: var(--muted);
 }
 
-/* =================================
-   MAIN HERO
-================================= */
+/* MAIN */
 
-main {
-    position: relative;
-    min-height: calc(100vh - 76px);
+.main {
+    flex: 1;
+    min-width: 0;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    padding: 60px 20px 35px;
+    background:
+        radial-gradient(ellipse at top, #151c2c, transparent 55%),
+        var(--bg);
 }
 
-.hero {
-    position: relative;
-    z-index: 2;
-    width: 100%;
-    max-width: 1000px;
-    text-align: center;
-    margin-top: 0;
-}
-
-.hero h1 {
-    font-size: clamp(55px,6vw,78px);
-    font-weight: 900;
-    letter-spacing: -3px;
-    text-shadow:
-        0 0 15px #ffbd24,
-        0 0 45px #ff7500,
-        0 0 80px #ff480055;
-    animation: titleGlow 3s ease-in-out infinite alternate;
-}
-
-@keyframes titleGlow {
-    from { text-shadow: 0 0 15px #ffbd24,0 0 40px #ff7500; }
-    to { text-shadow: 0 0 25px #fff0a0,0 0 70px #ff7500; }
-}
-
-.hero h2 {
-    margin-top: 5px;
-    font-size: 22px;
-    font-weight: 600;
-    text-shadow: 0 0 15px #ffad00;
-}
-
-.hero .tagline {
-    margin-top: 10px;
-    color: #ffe4bb;
-    font-size: 15px;
-    font-weight: 600;
-    letter-spacing: 1px;
-}
-
-/* =================================
-   CHAT INPUT
-================================= */
-
-.chat-box {
-    position: relative;
-    width: 100%;
-    max-width: 810px;
-    min-height: 112px;
-    margin: 17px auto 20px;
-    border: 1px solid rgba(255,184,60,.85);
-    border-radius: 28px;
-    background: rgba(95,42,16,.62);
-    backdrop-filter: blur(20px);
-    box-shadow:
-        0 0 20px rgba(255,135,0,.25),
-        0 0 65px rgba(255,85,0,.15),
-        inset 0 0 30px rgba(255,150,0,.1);
-    display: flex;
-    flex-direction: column;
-    padding: 18px 20px;
-    transition: .3s;
-}
-
-.chat-box:focus-within {
-    border-color: #ffd05b;
-    box-shadow: 0 0 35px #ff8c0066;
-}
-
-.chat-box textarea {
-    width: 100%;
-    min-height: 40px;
-    max-height: 130px;
-    resize: none;
-    background: transparent;
-    border: none;
-    outline: none;
-    color: white;
-    font-family: inherit;
-    font-size: 15px;
-    padding: 4px 8px;
-}
-
-.chat-box textarea::placeholder {
-    color: #ffe5d0;
-}
-
-.chat-controls {
+.topbar {
+    height: 62px;
+    flex-shrink: 0;
+    border-bottom: 1px solid #1b2230;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    padding: 0 28px;
+    background: #090c14;
 }
 
-.left-controls {
-    display: flex;
-    gap: 15px;
-}
-
-.icon-button {
-    background: transparent;
-    border: none;
-    color: #fff1e5;
-    font-size: 23px;
-    cursor: pointer;
-    transition: .2s;
-}
-
-.icon-button:hover {
-    color: #ffc13c;
-    transform: scale(1.15);
-}
-
-.send-button {
-    width: 55px;
-    height: 55px;
-    border-radius: 50%;
-    border: 1px solid #ffe2a0;
-    background: linear-gradient(135deg,#ffe06c,#ff9000);
-    color: #311100;
-    font-size: 24px;
-    cursor: pointer;
-    box-shadow: 0 0 25px #ff9a00aa;
-    transition: .25s;
-}
-
-.send-button:hover {
-    transform: scale(1.1);
-    box-shadow: 0 0 40px #ffae00;
-}
-
-.send-button:disabled {
-    opacity: .5;
-}
-
-/* =================================
-   FEATURE BUTTONS
-================================= */
-
-.features {
-    display: flex;
-    justify-content: center;
-    gap: 12px;
-    flex-wrap: wrap;
-    width: 100%;
-    max-width: 1050px;
-    margin-top: 0;
-}
-
-.feature {
-    min-width: 135px;
-    padding: 15px 17px;
-    border-radius: 35px;
-    border: 1px solid rgba(255,170,35,.65);
-    background: linear-gradient(135deg,rgba(100,42,10,.85),rgba(35,15,10,.9));
-    color: white;
-    font-size: 13px;
+.topbar-title {
     font-weight: 600;
-    font-family: inherit;
-    cursor: pointer;
-    box-shadow: 0 0 18px #ff8a0020;
-    transition: .3s;
+    font-size: 15px;
 }
 
-.feature:hover {
-    transform: translateY(-5px);
-    background: linear-gradient(135deg,#a94b0a,#572309);
-    box-shadow: 0 0 30px #ff9a0055;
-    border-color: #ffc34b;
+.status {
+    color: var(--muted);
+    font-size: 12px;
 }
 
-.feature-icon {
-    font-size: 20px;
-    margin-right: 7px;
+.green-dot {
+    color: #4ade80;
+    margin-right: 5px;
 }
 
-/* =================================
-   CHAT MESSAGES
-================================= */
+/* CHAT */
 
-#messages {
-    width: 100%;
+.chat {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    scroll-behavior: smooth;
+    overscroll-behavior: contain;
+}
+
+.chat-inner {
     max-width: 850px;
-    margin: 30px auto 0;
+    margin: 0 auto;
+    padding: 28px 26px 35px;
+}
+
+.welcome {
+    min-height: 60vh;
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    animation: appear .6s ease;
 }
+
+.welcome-sun {
+    font-size: 58px;
+    margin-bottom: 22px;
+    filter: drop-shadow(0 0 22px #ff9d0060);
+}
+
+.welcome h1 {
+    font-size: clamp(27px, 4vw, 38px);
+    margin-bottom: 15px;
+    background: linear-gradient(90deg, white, #ffbd63);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.welcome p {
+    color: var(--muted);
+    line-height: 1.8;
+    font-size: 15px;
+}
+
+/* MESSAGES */
 
 .message {
     display: flex;
-    gap: 12px;
-    animation: messageIn .35s ease;
+    gap: 13px;
+    margin: 28px 0;
+    line-height: 1.75;
+    font-size: 15px;
+    animation: appear .3s ease;
 }
 
-@keyframes messageIn {
-    from { opacity: 0; transform: translateY(15px); }
-    to { opacity: 1; transform: translateY(0); }
+.ai-message {
+    align-items: flex-start;
+}
+
+.ai-avatar {
+    font-size: 21px;
+    flex-shrink: 0;
+}
+
+.message-content {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    flex: 1;
+}
+
+.ai-message .message-content {
+    color: #e3e8f1;
 }
 
 .user-message {
     justify-content: flex-end;
 }
 
-.message-content {
-    max-width: 85%;
-    padding: 16px 20px;
-    border-radius: 18px;
-    line-height: 1.7;
-    font-size: 14px;
-    overflow-wrap: anywhere;
-    background: rgba(40,20,10,.85);
-    border: 1px solid #ff9d0040;
-}
-
 .user-message .message-content {
-    background: linear-gradient(135deg,#b75a12,#71300b);
-    border-color: #ffb23c;
-}
-
-.ai-avatar {
-    width: 38px;
-    height: 38px;
-    flex-shrink: 0;
-    display: grid;
-    place-items: center;
-    border-radius: 50%;
-    border: 1px solid #ffb52d;
-    background: #51220d;
-    box-shadow: 0 0 18px #ff870044;
+    flex: initial;
+    max-width: 82%;
+    background: #202b40;
+    padding: 11px 17px;
+    border-radius: 18px;
+    color: #f4f6fb;
 }
 
 .typing {
-    animation: typingPulse 1s infinite alternate;
+    color: var(--muted);
+    animation: pulse 1.2s infinite;
 }
 
-@keyframes typingPulse {
-    to { opacity: .45; }
+@keyframes pulse {
+    50% { opacity: .45; }
 }
 
-/* =================================
-   IMAGE PREVIEW
-================================= */
-
-.photo-preview {
-    display: none;
-    max-width: 140px;
-    max-height: 100px;
-    object-fit: contain;
-    border-radius: 12px;
-    border: 1px solid #ffb52d;
-    margin: 5px 0 10px;
+@keyframes appear {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
-.photo-status {
-    font-size: 11px;
-    color: #ffdbad;
-    margin: 5px 0;
+/* INPUT */
+
+.input-area {
+    flex-shrink: 0;
+    padding: 14px 20px 12px;
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+    background: #090c14;
 }
 
-/* =================================
-   FOOTER
-================================= */
+.input-wrap {
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+.input-box {
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+    padding: 7px 8px 7px 17px;
+    background: #111824;
+    border: 1px solid #30394b;
+    border-radius: 19px;
+    transition: .2s;
+}
+
+.input-box:focus-within {
+    border-color: #ffad4280;
+    box-shadow: 0 0 20px #ffad4210;
+}
+
+textarea {
+    flex: 1;
+    min-width: 0;
+    max-height: 140px;
+    resize: none;
+    overflow-y: auto;
+    background: transparent;
+    color: white;
+    border: none;
+    outline: none;
+    font-family: inherit;
+    font-size: 16px;
+    line-height: 1.5;
+    padding: 10px 0;
+}
+
+textarea::placeholder {
+    color: #7d899d;
+}
+
+.send {
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    background: linear-gradient(135deg, #ffbd63, #ff8500);
+    border: none;
+    border-radius: 14px;
+    color: #111;
+    font-size: 23px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.send:disabled {
+    opacity: .5;
+    cursor: wait;
+}
 
 .footer {
-    color: #b9a18f;
-    font-size: 11px;
-    margin-top: 22px;
     text-align: center;
+    color: #667186;
+    font-size: 11px;
+    margin-top: 9px;
 }
 
-.footer span {
-    color: #ffbd35;
-}
+/* MOBILE */
 
-/* =================================
-   RESPONSIVE
-================================= */
-
-@media(max-width:850px) {
-
-    header {
-        padding: 0 18px;
-    }
-
-    .creator-badge {
+@media(max-width: 700px) {
+    .sidebar {
         display: none;
     }
 
-    nav {
-        gap: 0;
+    .topbar {
+        height: 52px;
+        padding: 0 16px;
     }
 
-    nav button {
-        padding: 10px;
-        font-size: 12px;
+    .chat-inner {
+        padding: 18px 17px 25px;
     }
 
-    .sun-container {
-        width: 340px;
-        height: 340px;
-        top: 70px;
+    .welcome {
+        min-height: 60vh;
     }
 
-    .orbit {
-        width: 700px;
-        height: 180px;
+    .welcome-sun {
+        font-size: 48px;
+        margin-bottom: 18px;
     }
 
-    .orbit.two {
-        width: 800px;
-    }
-
-    main {
-        padding-top: 85px;
-    }
-
-}
-
-@media(max-width:550px) {
-
-    header {
-        height: 65px;
-    }
-
-    .brand {
-        font-size: 19px;
-    }
-
-    .brand-icon {
+    .welcome h1 {
         font-size: 27px;
     }
 
-    nav button {
-        font-size: 11px;
-        padding: 8px;
+    .welcome p {
+        font-size: 14px;
     }
 
-    nav button:nth-child(3) {
-        display: none;
+    .message {
+        margin: 23px 0;
+        gap: 10px;
+        font-size: 15px;
     }
 
-    main {
-        padding: 110px 15px 30px;
+    .user-message .message-content {
+        max-width: 88%;
+        padding: 11px 15px;
     }
 
-    .sun-container {
-        width: 280px;
-        height: 280px;
-        top: 95px;
+    .input-area {
+        padding: 9px 12px 9px;
+        padding-bottom: max(9px, env(safe-area-inset-bottom));
     }
 
-    .orbit {
-        width: 550px;
-        height: 130px;
-        top: 175px;
+    .input-box {
+        border-radius: 17px;
+        padding: 6px 7px 6px 14px;
     }
 
-    .orbit.two {
-        width: 620px;
-        height: 160px;
+    .send {
+        width: 41px;
+        height: 41px;
+        border-radius: 13px;
     }
 
-    .orbit.three {
-        width: 470px;
-        height: 110px;
+    .footer {
+        font-size: 10px;
+        margin-top: 7px;
     }
-
-    .hero h1 {
-        font-size: 52px;
-    }
-
-    .hero h2 {
-        font-size: 17px;
-    }
-
-    .hero .tagline {
-        font-size: 12px;
-    }
-
-    .chat-box {
-        min-height: 105px;
-        border-radius: 20px;
-    }
-
-    .features {
-        gap: 9px;
-    }
-
-    .feature {
-        min-width: calc(50% - 8px);
-        padding: 13px 8px;
-        font-size: 11px;
-    }
-
-    .planet.one {
-        left: 5%;
-        width: 42px;
-        height: 42px;
-    }
-
-    .planet.two {
-        right: 5%;
-        width: 55px;
-        height: 55px;
-    }
-
-    .planet.five {
-        right: 5%;
-        width: 45px;
-        height: 45px;
-    }
-
 }
 
-/* REDUCED MOTION */
-
-@media(prefers-reduced-motion:reduce) {
-    *,
-    *::before,
-    *::after {
-        animation-duration: .01ms !important;
-        animation-iteration-count: 1 !important;
-    }
+/* PHOTO TOOLS */
+.photo-tools {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+}
+.photo-tools button,
+#captureBtn {
+    background: #171e2c;
+    border: 1px solid #30394b;
+    color: #ffbd63;
+    padding: 11px 15px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: .2s;
+}
+.photo-tools button:hover,
+#captureBtn:hover {
+    background: #252f42;
+    transform: translateY(-2px);
+}
+#captureBtn {
+    background: #ffad42;
+    color: #111;
+    border: none;
+    margin-top: 10px;
+}
+#cameraPreview,
+#selectedPhoto {
+    display: none;
+    width: 100%;
+    max-width: 420px;
+    max-height: 320px;
+    object-fit: contain;
+    border-radius: 14px;
+    margin: 10px 0;
+    border: 1px solid #30394b;
+}
+.photo-status {
+    color: var(--muted);
+    font-size: 12px;
+    margin: 5px 0 10px;
 }
 
 </style>
 </head>
 
 <body>
+<div class="app">
 
-<!-- SPACE BACKGROUND -->
-
-<div class="space">
-    <div class="stars"></div>
-    <div class="stars second"></div>
-    <div class="nebula"></div>
-    <div class="nebula orange"></div>
-    <div class="earth"></div>
-
-    <div class="planet one"></div>
-    <div class="planet two ringed"></div>
-    <div class="planet three"></div>
-    <div class="planet four"></div>
-    <div class="planet five"></div>
-
-    <div class="sun-container">
-        <div class="sun-glow"></div>
-        <div class="sun"></div>
-    </div>
-
-    <div class="orbit two"></div>
-    <div class="orbit"></div>
-    <div class="orbit three"></div>
-
-    <div class="landscape"></div>
-</div>
-
-<!-- NAVIGATION -->
-
-<header>
-
+<aside class="sidebar">
     <div class="brand">
-        <div class="brand-icon">☀</div>
-        Sun <span>AI</span>
+        <span class="brand-icon">☀️</span>
+        <span class="brand-name">Sun AI</span>
     </div>
 
-    <nav>
-        <button class="active" onclick="newChat()">Home</button>
-        <button onclick="showFeatures()">Features</button>
-        <button onclick="showExplore()">Explore</button>
-        <button onclick="showAbout()">About</button>
-    </nav>
+    <button class="new-chat" onclick="newChat()">＋ New Chat</button>
 
-    <div class="creator-badge">
-        👑 By Syed Faizaanuddin Ahmed
+    <div class="sidebar-label">YOUR ASSISTANT</div>
+    <div class="history-item">☀️ Sun AI Assistant</div>
+
+    <div class="sidebar-bottom">
+        Sun AI<br>
+        Created by Syed Faizaanuddin Ahmed
     </div>
+</aside>
 
+<main class="main">
+
+<header class="topbar">
+    <div class="topbar-title">☀ Sun AI</div>
+    <div class="status"><span class="green-dot">●</span>AI Online</div>
 </header>
 
-<!-- MAIN -->
+<section class="chat" id="chat">
+    <div class="chat-inner">
 
-<main>
-
-    <section class="hero">
-
-        <h1>Sun AI</h1>
-
-        <h2>Your Intelligent AI Assistant</h2>
-
-        <div class="tagline">
-            Ask · Learn · Create · Explore
+        <div class="welcome" id="welcome">
+            <div class="welcome-sun">☀️</div>
+            <h1>Welcome to Sun AI</h1>
+            <p>Your intelligent AI assistant.<br>
+            Ask anything. Discover everything.</p>
         </div>
-
-        <!-- CHAT INPUT -->
-
-        <div class="chat-box">
-
-            <textarea
-                id="input"
-                rows="1"
-                placeholder="✨  Ask me anything..."
-                onkeydown="handleKey(event)"
-                oninput="resizeInput(this)"
-            ></textarea>
-
-            <img id="photoPreview" class="photo-preview">
-
-            <div id="photoStatus" class="photo-status"></div>
-
-            <div class="chat-controls">
-
-                <div class="left-controls">
-
-                    <button class="icon-button"
-                        onclick="document.getElementById('photoInput').click()"
-                        title="Upload image">
-                        📎
-                    </button>
-
-                    <button class="icon-button"
-                        onclick="document.getElementById('photoInput').click()"
-                        title="Add photo">
-                        ▧
-                    </button>
-
-                </div>
-
-                <button class="send-button" id="sendButton"
-                    onclick="sendMessage()">
-                    ➤
-                </button>
-
-            </div>
-
-        </div>
-
-        <input
-            type="file"
-            id="photoInput"
-            accept="image/*"
-            hidden
-            onchange="handlePhoto(event)"
-        >
-
-        <!-- FEATURE BUTTONS -->
-
-        <div class="features" id="features">
-
-            <button class="feature" onclick="generateImage()">
-                <span class="feature-icon">🎨</span>
-                Generate Image
-            </button>
-
-            <button class="feature" onclick="imageEditPrompt()">
-                <span class="feature-icon">🪄</span>
-                Edit Image
-            </button>
-
-            <button class="feature" onclick="webSearchPrompt()">
-                <span class="feature-icon">◎</span>
-                Search Web
-            </button>
-
-            <button class="feature" onclick="quickPrompt('Help me write and debug some code.')">
-                <span class="feature-icon">&lt;/&gt;</span>
-                Write Code
-            </button>
-
-            <button class="feature" onclick="quickPrompt('Teach me something interesting.')">
-                <span class="feature-icon">🎓</span>
-                Learn
-            </button>
-
-            <button class="feature" onclick="showExplore()">
-                <span class="feature-icon">▦</span>
-                More
-            </button>
-
-        </div>
-
-        <!-- CHAT MESSAGES -->
 
         <div id="messages"></div>
 
-        <div class="footer">
-            Sun AI may make mistakes. <span>Keep exploring the universe. ☀️</span>
+    </div>
+</section>
+
+<div class="input-area">
+    <div class="input-wrap">
+
+
+        <div class="photo-tools">
+            <button type="button" onclick="document.getElementById('photoInput').click()">🖼️ Upload Photo</button>
+            <button type="button" onclick="openCamera()">📷 Take Photo</button>
+            <button type="button" onclick="generateImage()">✨ Generate Image</button>
+            <input type="file" id="photoInput" accept="image/*" hidden onchange="handlePhotoUpload(event)">
+        </div>
+        <video id="cameraPreview" autoplay playsinline></video>
+        <button type="button" id="captureBtn" onclick="capturePhoto()" style="display:none">📸 Capture Photo</button>
+        <canvas id="photoCanvas" hidden></canvas>
+        <img id="selectedPhoto" alt="Selected photo preview">
+        <div id="photoStatus" class="photo-status"></div>
+
+        <div class="input-box">
+            <textarea id="input"
+                rows="1"
+                placeholder="Message Sun AI..."
+                aria-label="Message Sun AI"
+                oninput="resizeInput(this)"
+                onkeydown="handleKey(event)"></textarea>
+
+            <button class="send" id="send"
+                onclick="sendMessage()"
+                aria-label="Send message">↑</button>
         </div>
 
-    </section>
+        <div class="footer">
+            Sun AI may make mistakes. Verify important information.
+        </div>
+
+    </div>
+</div>
 
 </main>
+</div>
 
 <script>
-
-/* =================================
-   ELEMENTS
-================================= */
-
 const input = document.getElementById("input");
 const messages = document.getElementById("messages");
-const sendButton = document.getElementById("sendButton");
+const chat = document.getElementById("chat");
+const welcome = document.getElementById("welcome");
+const sendButton = document.getElementById("send");
 
-let selectedPhotoData = "";
-let conversationHistory = [];
-
-
-/* =================================
-   INPUT
-================================= */
-
-function resizeInput(element) {
-    element.style.height = "auto";
-    element.style.height =
-        Math.min(element.scrollHeight, 130) + "px";
+function resizeInput(el) {
+    el.style.height = "auto";
+    el.style.height = Math.min(el.scrollHeight, 140) + "px";
 }
-
-function handleKey(event) {
-    if (event.key === "Enter" && !event.shiftKey) {
-        event.preventDefault();
-        sendMessage();
-    }
-}
-
-function quickPrompt(text) {
-    input.value = text;
-    input.focus();
-    resizeInput(input);
-}
-
-
-/* =================================
-   SAFE TEXT DISPLAY
-================================= */
 
 function escapeHTML(text) {
     return String(text).replace(/[&<>"']/g, char => ({
@@ -1053,40 +547,19 @@ function escapeHTML(text) {
     }[char]));
 }
 
-function formatText(text) {
-    return escapeHTML(text).replace(/\n/g, "<br>");
-}
-
-
-/* =================================
-   MESSAGE DISPLAY
-================================= */
-
-function addUserMessage(text, imageData = "") {
-
+function addUserMessage(text) {
     const row = document.createElement("div");
     row.className = "message user-message";
 
     const content = document.createElement("div");
     content.className = "message-content";
-
-    content.innerHTML = formatText(text);
-
-    if (imageData) {
-        const img = document.createElement("img");
-        img.src = imageData;
-        img.style.cssText =
-            "display:block;max-width:220px;max-height:200px;border-radius:12px;margin-top:10px;";
-        content.appendChild(img);
-    }
+    content.innerHTML = escapeHTML(text).replace(/\n/g, "<br>");
 
     row.appendChild(content);
     messages.appendChild(row);
-
 }
 
 function addAIMessage(text) {
-
     const row = document.createElement("div");
     row.className = "message ai-message";
 
@@ -1096,403 +569,214 @@ function addAIMessage(text) {
 
     const content = document.createElement("div");
     content.className = "message-content";
-    content.innerHTML = formatText(text);
+    content.innerHTML = escapeHTML(text).replace(/\n/g, "<br>");
 
     row.appendChild(avatar);
     row.appendChild(content);
-
     messages.appendChild(row);
 
     return content;
-
 }
 
-function scrollBottom() {
-    window.scrollTo({
-        top: document.body.scrollHeight,
-        behavior: "smooth"
+function scrollToBottom() {
+    requestAnimationFrame(() => {
+        chat.scrollTop = chat.scrollHeight;
     });
 }
 
-
-/* =================================
-   SEND CHAT MESSAGE
-================================= */
-
 async function sendMessage() {
-
     const text = input.value.trim();
 
-    if ((!text && !selectedPhotoData) || sendButton.disabled) {
-        return;
-    }
+    if (!text || sendButton.disabled) return;
 
-    const photo = selectedPhotoData;
-
-    addUserMessage(text || "Please examine this image.", photo);
+    welcome.style.display = "none";
+    addUserMessage(text);
 
     input.value = "";
     resizeInput(input);
 
-    selectedPhotoData = "";
-
-    document.getElementById("photoPreview").style.display = "none";
-    document.getElementById("photoStatus").textContent = "";
-
     sendButton.disabled = true;
 
-    const reply = addAIMessage("Thinking... ☀️");
+    const reply = addAIMessage("Thinking...");
     reply.classList.add("typing");
 
-    scrollBottom();
-
-    let content = text || "Please examine this image.";
-
-    if (photo) {
-        content = [
-            {
-                type: "text",
-                text: text || "Please examine this image."
-            },
-            {
-                type: "image_url",
-                image_url: {
-                    url: photo
-                }
-            }
-        ];
-    }
-
-    conversationHistory.push({
-        role: "user",
-        content: content
-    });
+    scrollToBottom();
 
     try {
-
         const response = await fetch("/chat", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
             },
-            body: JSON.stringify({
-                messages: conversationHistory
-            })
+            body: JSON.stringify({message: text})
         });
 
         const data = await response.json();
 
         if (!response.ok) {
-            throw new Error(data.error || data.details || "AI request failed");
+            throw new Error(data.error || "AI service error");
         }
 
         reply.classList.remove("typing");
 
-        if (data.image_url) {
-
-            reply.textContent = data.reply || "Here is your edited image!";
-
-            addImageToReply(reply, data.image_url);
-
-            conversationHistory.push({
-                role: "assistant",
-                content: data.reply || "Image edited successfully."
-            });
-
-        } else {
-
-            const answer = data.reply || data.response || "No response received.";
-
-            reply.innerHTML = formatText(answer);
-
-            conversationHistory.push({
-                role: "assistant",
-                content: answer
-            });
-
-        }
+        reply.innerHTML = escapeHTML(
+            data.reply || data.response || data.message || "No response received."
+        ).replace(/\n/g, "<br>");
 
     } catch (error) {
-
         console.error(error);
 
         reply.classList.remove("typing");
-
-        reply.textContent = "Sun AI Error: " + error.message;
-
-        conversationHistory.pop();
-
+        reply.textContent =
+            "I'm temporarily unable to connect to my AI service. Please try again later.";
     }
 
     sendButton.disabled = false;
-
     input.focus();
-
-    scrollBottom();
-
+    scrollToBottom();
 }
 
-
-/* =================================
-   DISPLAY GENERATED OR EDITED IMAGE
-================================= */
-
-function addImageToReply(container, imageURL) {
-
-    const img = document.createElement("img");
-
-    img.src = imageURL;
-    img.alt = "Created by Sun AI";
-
-    img.style.cssText =
-        "display:block;width:100%;max-width:500px;max-height:550px;object-fit:contain;border-radius:15px;margin-top:12px;border:1px solid #ffbd35;";
-
-    container.appendChild(img);
-
-    const download = document.createElement("a");
-
-    download.href = imageURL;
-    download.download = "sun-ai-image.png";
-    download.textContent = "⬇ Download Image";
-
-    download.style.cssText =
-        "display:inline-block;color:#ffc34b;margin-top:12px;text-decoration:none;";
-
-    container.appendChild(download);
-
-}
-
-
-/* =================================
-   PHOTO UPLOAD
-================================= */
-
-function handlePhoto(event) {
-
-    const file = event.target.files[0];
-
-    if (!file) return;
-
-    if (!file.type.startsWith("image/")) {
-        alert("Please select an image.");
-        return;
+function handleKey(event) {
+    if (event.key === "Enter" && !event.shiftKey) {
+        event.preventDefault();
+        sendMessage();
     }
-
-    if (file.size > 15 * 1024 * 1024) {
-        alert("Please select an image smaller than 15 MB.");
-        return;
-    }
-
-    const reader = new FileReader();
-
-    reader.onload = () => {
-
-        selectedPhotoData = reader.result;
-
-        const preview = document.getElementById("photoPreview");
-
-        preview.src = selectedPhotoData;
-        preview.style.display = "block";
-
-        document.getElementById("photoStatus").textContent =
-            "Photo ready! Tell Sun AI what you want to do with it.";
-
-    };
-
-    reader.readAsDataURL(file);
-
-    event.target.value = "";
-
 }
-
-
-/* =================================
-   IMAGE EDITING
-================================= */
-
-function imageEditPrompt() {
-
-    if (!selectedPhotoData) {
-
-        document.getElementById("photoInput").click();
-
-        document.getElementById("photoStatus").textContent =
-            "Upload a photo first, then describe your edit.";
-
-        return;
-
-    }
-
-    input.value = "Edit this image: ";
-
-    input.focus();
-
-}
-
-
-/* =================================
-   IMAGE GENERATION
-================================= */
-
-async function generateImage() {
-
-    const prompt = input.value.trim();
-
-    if (!prompt) {
-
-        input.focus();
-
-        document.getElementById("photoStatus").textContent =
-            "Describe the image you want Sun AI to create.";
-
-        return;
-
-    }
-
-    addUserMessage("Generate image: " + prompt);
-
-    input.value = "";
-    resizeInput(input);
-
-    sendButton.disabled = true;
-
-    const reply = addAIMessage("Creating your image... ☀️");
-    reply.classList.add("typing");
-
-    scrollBottom();
-
-    try {
-
-        const response = await fetch("/generate-image", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                prompt: prompt
-            })
-        });
-
-        const data = await response.json();
-
-        if (!response.ok) {
-            throw new Error(data.error || data.details || "Generation failed");
-        }
-
-        reply.classList.remove("typing");
-
-        reply.textContent = data.reply || "Your image is ready!";
-
-        if (data.image_url || data.image) {
-
-            addImageToReply(
-                reply,
-                data.image_url || data.image
-            );
-
-        } else {
-
-            throw new Error("No image was returned.");
-
-        }
-
-    } catch (error) {
-
-        reply.classList.remove("typing");
-
-        reply.textContent = "Image generation error: " + error.message;
-
-    }
-
-    sendButton.disabled = false;
-
-    scrollBottom();
-
-}
-
-
-/* =================================
-   WEB SEARCH
-================================= */
-
-function webSearchPrompt() {
-
-    input.value = "Find information about: ";
-    input.focus();
-
-}
-
-
-/* =================================
-   NEW CHAT
-================================= */
 
 function newChat() {
-
     messages.innerHTML = "";
-
-    conversationHistory = [];
-
+    welcome.style.display = "flex";
     input.value = "";
     resizeInput(input);
-
-    selectedPhotoData = "";
-
-    document.getElementById("photoPreview").style.display = "none";
-
-    document.getElementById("photoStatus").textContent = "";
-
     input.focus();
-
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-    });
-
 }
 
+let selectedPhotoData = "";
+let cameraStream = null;
 
-/* =================================
-   FEATURES
-================================= */
-
-function showFeatures() {
-
-    alert(
-        "SUN AI FEATURES ☀️\n\n" +
-        "• Intelligent AI Chat\n" +
-        "• Image Understanding\n" +
-        "• Image Editing\n" +
-        "• Image Generation\n" +
-        "• Coding Assistance\n" +
-        "• Education\n" +
-        "• Creative Writing\n"
-    );
-
+function handlePhotoUpload(event) {
+    const file = event.target.files && event.target.files[0];
+    if (!file) return;
+    if (!file.type.startsWith("image/")) {
+        alert("Please choose an image file.");
+        return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+        selectedPhotoData = reader.result;
+        const preview = document.getElementById("selectedPhoto");
+        preview.src = selectedPhotoData;
+        preview.style.display = "block";
+        document.getElementById("photoStatus").textContent =
+            "Photo selected. Add a message describing what you want Sun AI to do with it.";
+        stopCamera();
+    };
+    reader.readAsDataURL(file);
 }
 
-function showExplore() {
-
-    alert(
-        "EXPLORE SUN AI 🚀\n\n" +
-        "Ask questions.\n" +
-        "Create images.\n" +
-        "Learn new things.\n" +
-        "Write code.\n" +
-        "Explore the universe!"
-    );
-
+async function openCamera() {
+    const video = document.getElementById("cameraPreview");
+    const capture = document.getElementById("captureBtn");
+    const status = document.getElementById("photoStatus");
+    try {
+        stopCamera();
+        cameraStream = await navigator.mediaDevices.getUserMedia({
+            video: { facingMode: "environment" },
+            audio: false
+        });
+        video.srcObject = cameraStream;
+        video.style.display = "block";
+        capture.style.display = "inline-block";
+        status.textContent = "Camera is open. Press Capture Photo when ready.";
+    } catch (err) {
+        status.textContent = "Camera access failed. Please allow camera permission or use Upload Photo.";
+    }
 }
 
-function showAbout() {
-
-    alert(
-        "SUN AI ☀️\n\n" +
-        "Your Intelligent AI Assistant.\n\n" +
-        "Created by Syed Faizaanuddin Ahmed."
-    );
-
+function capturePhoto() {
+    const video = document.getElementById("cameraPreview");
+    const canvas = document.getElementById("photoCanvas");
+    if (!video.videoWidth || !video.videoHeight) {
+        document.getElementById("photoStatus").textContent = "Camera is not ready yet. Please wait a moment.";
+        return;
+    }
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+    canvas.getContext("2d").drawImage(video, 0, 0, canvas.width, canvas.height);
+    selectedPhotoData = canvas.toDataURL("image/jpeg", 0.88);
+    const preview = document.getElementById("selectedPhoto");
+    preview.src = selectedPhotoData;
+    preview.style.display = "block";
+    document.getElementById("photoStatus").textContent =
+        "Photo captured. Add a message describing what you want Sun AI to do with it.";
+    stopCamera();
 }
+
+function stopCamera() {
+    if (cameraStream) {
+        cameraStream.getTracks().forEach(track => track.stop());
+        cameraStream = null;
+    }
+    const video = document.getElementById("cameraPreview");
+    video.srcObject = null;
+    video.style.display = "none";
+    document.getElementById("captureBtn").style.display = "none";
+}
+
+async function generateImage() {
+    const prompt = input.value.trim();
+    if (!prompt) {
+        input.focus();
+        document.getElementById("photoStatus").textContent =
+            "Type an image description in the message box first. Example: A cute parrot standing on one leg.";
+        return;
+    }
+    welcome.style.display = "none";
+    addUserMessage("Generate image: " + prompt);
+    input.value = "";
+    resizeInput(input);
+    sendButton.disabled = true;
+    const reply = addAIMessage("Creating your image... ☀️");
+    reply.classList.add("typing");
+    scrollToBottom();
+
+    try {
+        const response = await fetch("/generate-image", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ prompt: prompt })
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || "Image generation failed");
+
+        reply.classList.remove("typing");
+        reply.textContent = data.reply || "Here is your generated image!";
+        if (data.image) {
+            const img = document.createElement("img");
+            img.src = data.image;
+            img.alt = "Generated by Sun AI";
+            img.style.cssText = "display:block;max-width:100%;width:auto;max-height:600px;border-radius:14px;margin-top:12px;border:1px solid #30394b;";
+            reply.appendChild(img);
+
+            const download = document.createElement("a");
+            download.href = data.image;
+            download.download = "sun-ai-generated-image.jpg";
+            download.textContent = "⬇️ Download image";
+            download.style.cssText = "display:inline-block;margin-top:10px;color:#ffbd63;";
+            reply.appendChild(download);
+        } else {
+            reply.textContent += " (No image data was returned by the server.)";
+        }
+    } catch (error) {
+        reply.classList.remove("typing");
+        reply.textContent = "Image generation error: " + error.message;
+    } finally {
+        sendButton.disabled = false;
+        input.focus();
+        scrollToBottom();
+    }
+}
+
 
 </script>
 

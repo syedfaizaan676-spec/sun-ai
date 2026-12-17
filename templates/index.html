@@ -984,6 +984,32 @@ header, main { margin-left:276px; }
     header nav { order:3; width:100%; justify-content:center; }
 }
 
+
+/* Clear, readable mathematics in Sun AI chat replies */
+.message-content .sunai-math { color: inherit; }
+.message-content mjx-container[display="true"] {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    margin: 14px 0 !important;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: rgba(255, 174, 55, 0.07);
+    border: 1px solid rgba(255, 190, 85, 0.16);
+    text-align: center !important;
+}
+.message-content mjx-container {
+    color: #ffe0a6;
+    font-size: 1.04em;
+}
+.message-content p { line-height: 1.75; margin: 7px 0; }
+.message-content h1, .message-content h2, .message-content h3 {
+    margin: 14px 0 8px;
+    color: #ffd080;
+}
+.message-content li { margin: 5px 0 5px 22px; line-height: 1.65; }
+
 </style>
 </head>
 
@@ -1184,6 +1210,7 @@ window.MathJax = {
     processEscapes: true
   },
   options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] },
+  startup: { typeset: false },
   chtml: { scale: 1, matchFontHeight: false }
 };
 </script>
@@ -1330,22 +1357,55 @@ function formatText(text) {
 }
 
 
-/* Render AI replies as Markdown and typeset LaTeX equations. */
+/* Robust Markdown + LaTeX rendering for AI answers. */
 function renderAIAnswer(element, text) {
-    const source = String(text ?? "");
+    let source = String(text ?? "");
 
+    // Some models put a backslash at the end of a line before a math
+    // delimiter. Join those delimiters so MathJax can recognize them.
+    source = source.replace(/\\[ \t]*\r?\n[ \t]*(?=\[)/g, "\\");
+
+    // Protect math before Markdown parsing; Markdown otherwise turns
+    // newlines inside equations into HTML line breaks.
+    const mathParts = [];
+    const mathPattern = /\\\[((?:.|\n)*?)\\\]|\$\$((?:.|\n)*?)\$\$|\\\((.+?)\\\)|(?<!\\)\$([^$\n]+)\$/g;
+    source = source.replace(mathPattern, (match) => {
+        const token = `SUNAI_MATH_TOKEN_${mathParts.length}_END`;
+        mathParts.push(match);
+        return token;
+    });
+
+    let rendered;
     if (window.marked && window.DOMPurify) {
         marked.setOptions({ gfm: true, breaks: true });
-        element.innerHTML = DOMPurify.sanitize(marked.parse(source));
+        rendered = DOMPurify.sanitize(marked.parse(source));
     } else {
-        element.innerHTML = formatText(source);
+        rendered = formatText(source);
     }
 
-    if (window.MathJax && MathJax.typesetPromise) {
-        if (MathJax.typesetClear) MathJax.typesetClear([element]);
-        MathJax.typesetPromise([element]).catch(error => {
-            console.error("MathJax rendering error:", error);
-        });
+    // Restore equations as safe text nodes so MathJax, not HTML, interprets them.
+    mathParts.forEach((math, index) => {
+        const token = `SUNAI_MATH_TOKEN_${index}_END`;
+        const safeMath = escapeHTML(math);
+        rendered = rendered.replace(token, `<span class="sunai-math">${safeMath}</span>`);
+    });
+
+    element.innerHTML = rendered;
+
+    const typeset = () => {
+        if (window.MathJax && MathJax.typesetPromise) {
+            if (MathJax.typesetClear) MathJax.typesetClear([element]);
+            MathJax.typesetPromise([element]).catch(error => {
+                console.error("MathJax rendering error:", error);
+            });
+        }
+    };
+
+    // MathJax is loaded asynchronously; wait for it if it is not ready yet.
+    if (window.MathJax && MathJax.startup && MathJax.startup.promise) {
+        MathJax.startup.promise.then(typeset).catch(console.error);
+    } else {
+        typeset();
     }
 }
 

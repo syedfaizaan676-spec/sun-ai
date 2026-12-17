@@ -30,9 +30,7 @@ body {
     isolation: isolate;
 }
 
-/* =================================
-   GALAXY BACKGROUND
-================================= */
+/* GALAXY BACKGROUND */
 
 .space {
     position: fixed;
@@ -74,8 +72,6 @@ body {
     to { transform: translateY(450px); }
 }
 
-
-/* EXTRA GLITTERING STARS + SHOOTING STARS */
 .stars.twinkle {
     inset: 0;
     opacity: .85;
@@ -90,27 +86,43 @@ body {
     background-size: 520px 420px;
     animation: starTwinkle 3.5s ease-in-out infinite alternate;
 }
+
 @keyframes starTwinkle {
     0% { opacity: .25; filter: brightness(.7); }
     100% { opacity: 1; filter: brightness(1.8); }
 }
-.shooting-stars::before, .shooting-stars::after {
-    content: ''; position: absolute; width: 130px; height: 2px;
+
+.shooting-stars::before,
+.shooting-stars::after {
+    content: '';
+    position: absolute;
+    width: 130px;
+    height: 2px;
     background: linear-gradient(90deg, transparent, #fff4cf, #ffb52e, transparent);
     box-shadow: 0 0 10px #ffc45a, 0 0 22px #ff8b22;
-    transform: rotate(-28deg); opacity: 0;
+    transform: rotate(-28deg);
+    opacity: 0;
     animation: shootingStar 7s linear infinite;
 }
-.shooting-stars::before { top: 18%; left: 72%; animation-delay: 1s; }
-.shooting-stars::after { top: 48%; left: 18%; animation-delay: 4.5s; }
+
+.shooting-stars::before {
+    top: 18%;
+    left: 72%;
+    animation-delay: 1s;
+}
+
+.shooting-stars::after {
+    top: 48%;
+    left: 18%;
+    animation-delay: 4.5s;
+}
+
 @keyframes shootingStar {
     0%, 72% { opacity: 0; transform: translate(0,0) rotate(-28deg); }
     75% { opacity: 1; }
     88% { opacity: 0; transform: translate(-260px,130px) rotate(-28deg); }
     100% { opacity: 0; }
 }
-
-/* GALAXY NEBULA */
 
 .nebula {
     position: absolute;
@@ -133,9 +145,7 @@ body {
     opacity: .16;
 }
 
-/* =================================
-   SUN
-================================= */
+/* SUN */
 
 .sun-container {
     position: absolute;
@@ -152,12 +162,7 @@ body {
     position: absolute;
     inset: -100px;
     border-radius: 50%;
-    background: radial-gradient(
-        circle,
-        rgba(255,165,0,.55),
-        rgba(255,80,0,.2) 40%,
-        transparent 72%
-    );
+    background: radial-gradient(circle, rgba(255,165,0,.55), rgba(255,80,0,.2) 40%, transparent 72%);
     filter: blur(25px);
     animation: glowPulse 3s ease-in-out infinite alternate;
 }
@@ -169,11 +174,8 @@ body {
     overflow: hidden;
     background:
         radial-gradient(circle at 33% 25%,
-        #fffbd0 0%,
-        #ffe16c 10%,
-        #ffae16 30%,
-        #ff5b00 62%,
-        #a91d00 100%);
+        #fffbd0 0%, #ffe16c 10%, #ffae16 30%,
+        #ff5b00 62%, #a91d00 100%);
     box-shadow:
         0 0 35px #ffb000,
         0 0 80px #ff6a00,
@@ -217,7 +219,7 @@ body {
     to { opacity: 1; transform: scale(1.1); }
 }
 
-/* ORBIT RINGS */
+/* ORBITS */
 
 .orbit {
     position: absolute;
@@ -253,9 +255,7 @@ body {
     to { opacity: 1; }
 }
 
-/* =================================
-   PLANETS
-================================= */
+/* PLANETS */
 
 .planet {
     position: absolute;
@@ -340,12 +340,8 @@ body {
         radial-gradient(circle at 60% 35%, transparent 0 10%, #183f32 11% 15%, transparent 16%),
         radial-gradient(circle at 40% 60%, #315c42 0 15%, transparent 16%),
         radial-gradient(circle at 30% 30%, #537fa7, #102c53 65%, #02040c);
-    box-shadow:
-        inset -45px -25px 60px #000,
-        0 0 45px #3374ff44;
+    box-shadow: inset -45px -25px 60px #000, 0 0 45px #3374ff44;
 }
-
-/* SPACE LANDSCAPE */
 
 .landscape {
     position: fixed;
@@ -363,9 +359,7 @@ body {
     );
 }
 
-/* =================================
-   NAVIGATION
-================================= */
+/* NAVIGATION */
 
 header {
     height: 76px;
@@ -397,9 +391,7 @@ header {
     animation: sunRotate 20s linear infinite;
 }
 
-.brand span {
-    color: var(--gold);
-}
+.brand span { color: var(--gold); }
 
 nav {
     display: flex;
@@ -435,9 +427,7 @@ nav button.active {
     box-shadow: 0 0 20px #ff9c0015;
 }
 
-/* =================================
-   MAIN HERO
-================================= */
+/* MAIN HERO */
 
 main {
     position: relative;
@@ -461,10 +451,7 @@ main {
     font-size: clamp(55px,6vw,78px);
     font-weight: 900;
     letter-spacing: -3px;
-    text-shadow:
-        0 0 15px #ffbd24,
-        0 0 45px #ff7500,
-        0 0 80px #ff480055;
+    text-shadow: 0 0 15px #ffbd24, 0 0 45px #ff7500, 0 0 80px #ff480055;
     animation: titleGlow 3s ease-in-out infinite alternate;
 }
 
@@ -488,9 +475,7 @@ main {
     letter-spacing: 1px;
 }
 
-/* =================================
-   CHAT INPUT
-================================= */
+/* CHAT INPUT */
 
 .chat-box {
     position: relative;
@@ -531,9 +516,7 @@ main {
     padding: 4px 8px;
 }
 
-.chat-box textarea::placeholder {
-    color: #ffe5d0;
-}
+.chat-box textarea::placeholder { color: #ffe5d0; }
 
 .chat-controls {
     display: flex;
@@ -578,13 +561,9 @@ main {
     box-shadow: 0 0 40px #ffae00;
 }
 
-.send-button:disabled {
-    opacity: .5;
-}
+.send-button:disabled { opacity: .5; }
 
-/* =================================
-   FEATURE BUTTONS
-================================= */
+/* FEATURE BUTTONS */
 
 .features {
     display: flex;
@@ -623,9 +602,7 @@ main {
     margin-right: 7px;
 }
 
-/* =================================
-   CHAT MESSAGES
-================================= */
+/* CHAT MESSAGES */
 
 #messages {
     width: 100%;
@@ -647,9 +624,7 @@ main {
     to { opacity: 1; transform: translateY(0); }
 }
 
-.user-message {
-    justify-content: flex-end;
-}
+.user-message { justify-content: flex-end; }
 
 .message-content {
     max-width: 85%;
@@ -679,17 +654,13 @@ main {
     box-shadow: 0 0 18px #ff870044;
 }
 
-.typing {
-    animation: typingPulse 1s infinite alternate;
-}
+.typing { animation: typingPulse 1s infinite alternate; }
 
 @keyframes typingPulse {
     to { opacity: .45; }
 }
 
-/* =================================
-   IMAGE PREVIEW
-================================= */
+/* IMAGE PREVIEW */
 
 .photo-preview {
     display: none;
@@ -707,9 +678,7 @@ main {
     margin: 5px 0;
 }
 
-/* =================================
-   FOOTER
-================================= */
+/* FOOTER */
 
 .footer {
     color: #b9a18f;
@@ -718,27 +687,334 @@ main {
     text-align: center;
 }
 
-.footer span {
-    color: #ffbd35;
+.footer span { color: #ffbd35; }
+
+/* RICH AI ANSWER FORMATTING */
+
+.ai-message .message-content {
+    max-width: min(92%, 820px);
+    padding: 22px 26px;
+    line-height: 1.8;
+    font-size: 15px;
+    text-align: left;
+    background: rgba(28,17,16,.88);
+    border: 1px solid rgba(255,183,55,.28);
+    box-shadow: 0 10px 35px rgba(0,0,0,.18);
 }
 
-/* =================================
-   RESPONSIVE
-================================= */
+.ai-message .message-content h1,
+.ai-message .message-content h2,
+.ai-message .message-content h3 {
+    color: #ffd078;
+    line-height: 1.35;
+    margin: 22px 0 10px;
+}
+
+.ai-message .message-content h1 { font-size: 1.45rem; }
+.ai-message .message-content h2 { font-size: 1.25rem; }
+.ai-message .message-content h3 { font-size: 1.08rem; }
+
+.ai-message .message-content h1:first-child,
+.ai-message .message-content h2:first-child,
+.ai-message .message-content h3:first-child {
+    margin-top: 0;
+}
+
+.ai-message .message-content p { margin: 10px 0; }
+
+.ai-message .message-content ul,
+.ai-message .message-content ol {
+    padding-left: 25px;
+    margin: 10px 0;
+}
+
+.ai-message .message-content li { margin: 5px 0; }
+.ai-message .message-content strong { color: #ffe0a0; }
+
+.ai-message .message-content blockquote {
+    margin: 14px 0;
+    padding: 10px 16px;
+    border-left: 3px solid #ffbd35;
+    background: rgba(255,189,53,.08);
+    border-radius: 5px;
+}
+
+.ai-message .message-content code {
+    color: #ffe0a0;
+    background: rgba(0,0,0,.32);
+    padding: 2px 6px;
+    border-radius: 5px;
+    font-family: Consolas, monospace;
+}
+
+.ai-message .message-content pre {
+    overflow-x: auto;
+    padding: 14px;
+    margin: 12px 0;
+    border: 1px solid rgba(255,189,53,.2);
+    border-radius: 10px;
+    background: rgba(0,0,0,.38);
+}
+
+.ai-message .message-content pre code {
+    padding: 0;
+    background: transparent;
+}
+
+.ai-message .message-content .math-display,
+.ai-message .message-content mjx-container[display="true"] {
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    margin: 18px 0 !important;
+    padding: 8px 2px;
+}
+
+.ai-message .message-content mjx-container { color: #fff7e8; }
+
+.ai-message .message-content hr {
+    border: 0;
+    border-top: 1px solid rgba(255,189,53,.25);
+    margin: 18px 0;
+}
+
+/* GLASS SIDEBAR */
+
+.sidebar {
+    position: fixed;
+    left: 14px;
+    top: 14px;
+    bottom: 14px;
+    width: 250px;
+    z-index: 20;
+    padding: 22px 16px;
+    border: 1px solid rgba(255,177,55,.22);
+    border-radius: 22px;
+    background: rgba(12,10,20,.78);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    box-shadow: 0 12px 50px rgba(0,0,0,.35);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 21px;
+    font-weight: 900;
+}
+
+.sidebar-brand .sun-mark {
+    color: #ffb52e;
+    font-size: 29px;
+    text-shadow: 0 0 18px #ff8a00;
+}
+
+.sidebar-new {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid rgba(255,185,65,.5);
+    border-radius: 13px;
+    color: #fff;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+    background: linear-gradient(110deg,rgba(255,132,0,.24),rgba(255,190,50,.08));
+}
+
+.sidebar-label {
+    color: #a99a8c;
+    font-size: 10px;
+    letter-spacing: 1.8px;
+    font-weight: 800;
+    margin: 4px 8px 0;
+}
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 11px 12px;
+    border: 0;
+    border-radius: 11px;
+    color: #e9e2dc;
+    background: transparent;
+    text-align: left;
+    cursor: pointer;
+    font: 500 13px Inter,sans-serif;
+}
+
+.sidebar-link:hover,
+.sidebar-link.active {
+    background: rgba(255,160,35,.13);
+    color: #ffc45b;
+}
+
+.sidebar-history {
+    min-height: 0;
+    overflow: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.history-item {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    width: 100%;
+    padding: 9px 11px;
+    border: 0;
+    border-radius: 9px;
+    color: #c9c0b8;
+    background: transparent;
+    text-align: left;
+    cursor: pointer;
+    font: 12px Inter,sans-serif;
+}
+
+.history-item:hover {
+    background: rgba(255,255,255,.07);
+    color: white;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    border-top: 1px solid rgba(255,255,255,.1);
+    padding-top: 14px;
+}
+
+.sidebar-status {
+    color: #b9b1a8;
+    font-size: 11px;
+    padding: 10px 4px 0;
+}
+
+.sidebar-status::before {
+    content: "";
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #5be39a;
+    margin-right: 7px;
+    box-shadow: 0 0 10px #5be39a;
+}
+
+header, main { margin-left: 276px; }
+
+/* MATHEMATICS */
+
+.message-content .sunai-math { color: inherit; }
+
+.message-content mjx-container[display="true"] {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    margin: 14px 0 !important;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: rgba(255,174,55,.07);
+    border: 1px solid rgba(255,190,85,.16);
+    text-align: center !important;
+}
+
+.message-content mjx-container {
+    color: #ffe0a6;
+    font-size: 1.04em;
+}
+
+.message-content p { line-height: 1.75; margin: 7px 0; }
+
+.message-content h1,
+.message-content h2,
+.message-content h3 {
+    margin: 14px 0 8px;
+    color: #ffd080;
+}
+
+.message-content li {
+    margin: 5px 0 5px 22px;
+    line-height: 1.65;
+}
+
+/* =========================================
+   CHATGPT-STYLE CHAT LAYOUT
+   Only activates after sending a message.
+========================================= */
+
+body.chatting {
+    overflow: hidden;
+}
+
+body.chatting main {
+    min-height: 0;
+    height: calc(100vh - 76px);
+    padding: 0;
+}
+
+body.chatting .hero {
+    max-width: none;
+    height: 100%;
+}
+
+body.chatting .hero h1,
+body.chatting .hero h2,
+body.chatting .hero .tagline,
+body.chatting .features,
+body.chatting .footer {
+    display: none;
+}
+
+/* Fixed bottom input */
+
+body.chatting .chat-box {
+    position: fixed;
+    bottom: 20px;
+    left: calc(276px + (100% - 276px) / 2);
+    transform: translateX(-50%);
+    width: min(810px, calc(100% - 320px));
+    margin: 0;
+    z-index: 100;
+}
+
+/* Scrollable conversation area */
+
+body.chatting #messages {
+    position: fixed;
+    top: 95px;
+    bottom: 165px;
+    left: 276px;
+    width: calc(100% - 276px);
+    max-width: none;
+    margin: 0;
+    padding: 15px 30px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    scroll-behavior: smooth;
+}
+
+/* Keep newest messages visible */
+
+body.chatting #messages > :last-child {
+    margin-bottom: 5px;
+}
+
+/* RESPONSIVE */
 
 @media(max-width:850px) {
+    header { padding: 0 18px; }
 
-    header {
-        padding: 0 18px;
-    }
+    .creator-badge { display: none; }
 
-    .creator-badge {
-        display: none;
-    }
-
-    nav {
-        gap: 0;
-    }
+    nav { gap: 0; }
 
     nav button {
         padding: 10px;
@@ -751,47 +1027,86 @@ main {
         top: 70px;
     }
 
-    .orbit {
-        width: 700px;
-        height: 180px;
+    .orbit { width: 700px; height: 180px; }
+    .orbit.two { width: 800px; }
+
+    main { padding-top: 85px; }
+
+    .sidebar {
+        width: 205px;
+        left: 8px;
+        top: 8px;
+        bottom: 8px;
+        padding: 17px 11px;
     }
 
-    .orbit.two {
-        width: 800px;
+    header, main { margin-left: 225px; }
+
+    body.chatting .chat-box {
+        left: calc(225px + (100% - 225px) / 2);
+        width: calc(100% - 250px);
     }
 
-    main {
-        padding-top: 85px;
+    body.chatting #messages {
+        left: 225px;
+        width: calc(100% - 225px);
+    }
+}
+
+@media(max-width:650px) {
+    .sidebar {
+        position: relative;
+        inset: auto;
+        width: auto;
+        margin: 10px;
+        padding: 12px;
+        border-radius: 16px;
     }
 
+    .sidebar-history { max-height: 110px; }
+    .sidebar-bottom { display: none; }
+
+    header, main { margin-left: 0; }
+
+    header {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    header nav {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+    }
+
+    body.chatting .chat-box {
+        left: 10px;
+        transform: none;
+        width: calc(100% - 20px);
+        bottom: 10px;
+    }
+
+    body.chatting #messages {
+        left: 10px;
+        width: calc(100% - 20px);
+        top: 190px;
+        bottom: 145px;
+        padding: 10px;
+    }
 }
 
 @media(max-width:550px) {
-
-    header {
-        height: 65px;
-    }
-
-    .brand {
-        font-size: 19px;
-    }
-
-    .brand-icon {
-        font-size: 27px;
-    }
+    .brand { font-size: 19px; }
+    .brand-icon { font-size: 27px; }
 
     nav button {
         font-size: 11px;
         padding: 8px;
     }
 
-    nav button:nth-child(3) {
-        display: none;
-    }
+    nav button:nth-child(3) { display: none; }
 
-    main {
-        padding: 110px 15px 30px;
-    }
+    main { padding: 110px 15px 30px; }
 
     .sun-container {
         width: 280px;
@@ -815,26 +1130,16 @@ main {
         height: 110px;
     }
 
-    .hero h1 {
-        font-size: 52px;
-    }
-
-    .hero h2 {
-        font-size: 17px;
-    }
-
-    .hero .tagline {
-        font-size: 12px;
-    }
+    .hero h1 { font-size: 52px; }
+    .hero h2 { font-size: 17px; }
+    .hero .tagline { font-size: 12px; }
 
     .chat-box {
         min-height: 105px;
         border-radius: 20px;
     }
 
-    .features {
-        gap: 9px;
-    }
+    .features { gap: 9px; }
 
     .feature {
         min-width: calc(50% - 8px);
@@ -860,9 +1165,12 @@ main {
         height: 45px;
     }
 
+    .ai-message .message-content {
+        max-width: 94%;
+        padding: 16px;
+        font-size: 14px;
+    }
 }
-
-/* REDUCED MOTION */
 
 @media(prefers-reduced-motion:reduce) {
     *,
@@ -872,165 +1180,40 @@ main {
         animation-iteration-count: 1 !important;
     }
 }
-
-
-
-/* =================================
-   RICH AI ANSWER FORMATTING
-================================= */
-.ai-message .message-content {
-    max-width: min(92%, 820px);
-    padding: 22px 26px;
-    line-height: 1.8;
-    font-size: 15px;
-    text-align: left;
-    background: rgba(28, 17, 16, .88);
-    border: 1px solid rgba(255, 183, 55, .28);
-    box-shadow: 0 10px 35px rgba(0,0,0,.18);
-}
-
-.ai-message .message-content h1,
-.ai-message .message-content h2,
-.ai-message .message-content h3 {
-    color: #ffd078;
-    line-height: 1.35;
-    margin: 22px 0 10px;
-}
-.ai-message .message-content h1 { font-size: 1.45rem; }
-.ai-message .message-content h2 { font-size: 1.25rem; }
-.ai-message .message-content h3 { font-size: 1.08rem; }
-.ai-message .message-content h1:first-child,
-.ai-message .message-content h2:first-child,
-.ai-message .message-content h3:first-child { margin-top: 0; }
-.ai-message .message-content p { margin: 10px 0; }
-.ai-message .message-content ul,
-.ai-message .message-content ol { padding-left: 25px; margin: 10px 0; }
-.ai-message .message-content li { margin: 5px 0; }
-.ai-message .message-content strong { color: #ffe0a0; }
-.ai-message .message-content blockquote {
-    margin: 14px 0; padding: 10px 16px;
-    border-left: 3px solid #ffbd35;
-    background: rgba(255,189,53,.08); border-radius: 5px;
-}
-.ai-message .message-content code {
-    color: #ffe0a0; background: rgba(0,0,0,.32);
-    padding: 2px 6px; border-radius: 5px;
-    font-family: Consolas, monospace;
-}
-.ai-message .message-content pre {
-    overflow-x: auto; padding: 14px; margin: 12px 0;
-    border: 1px solid rgba(255,189,53,.2);
-    border-radius: 10px; background: rgba(0,0,0,.38);
-}
-.ai-message .message-content pre code { padding: 0; background: transparent; }
-.ai-message .message-content .math-display,
-.ai-message .message-content mjx-container[display="true"] {
-    max-width: 100%; overflow-x: auto; overflow-y: hidden;
-    margin: 18px 0 !important; padding: 8px 2px;
-}
-.ai-message .message-content mjx-container { color: #fff7e8; }
-.ai-message .message-content hr {
-    border: 0; border-top: 1px solid rgba(255,189,53,.25); margin: 18px 0;
-}
-@media(max-width:550px) {
-    .ai-message .message-content { max-width: 94%; padding: 16px; font-size: 14px; }
-}
-
-
-/* RESTORED GLASS SIDEBAR + CHAT HISTORY */
-.sidebar {
-    position: fixed; left: 14px; top: 14px; bottom: 14px; width: 250px;
-    z-index: 20; padding: 22px 16px; border: 1px solid rgba(255,177,55,.22);
-    border-radius: 22px; background: rgba(12,10,20,.78);
-    backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
-    box-shadow: 0 12px 50px rgba(0,0,0,.35);
-    display: flex; flex-direction: column; gap: 18px;
-}
-.sidebar-brand { display:flex; align-items:center; gap:10px; font-size:21px; font-weight:900; }
-.sidebar-brand .sun-mark { color:#ffb52e; font-size:29px; text-shadow:0 0 18px #ff8a00; }
-.sidebar-new {
-    width:100%; padding:13px 14px; border:1px solid rgba(255,185,65,.5);
-    border-radius:13px; color:#fff; font-weight:700; text-align:left; cursor:pointer;
-    background:linear-gradient(110deg,rgba(255,132,0,.24),rgba(255,190,50,.08));
-}
-.sidebar-label { color:#a99a8c; font-size:10px; letter-spacing:1.8px; font-weight:800; margin:4px 8px 0; }
-.sidebar-link {
-    display:flex; align-items:center; gap:12px; width:100%; padding:11px 12px;
-    border:0; border-radius:11px; color:#e9e2dc; background:transparent;
-    text-align:left; cursor:pointer; font:500 13px Inter,sans-serif;
-}
-.sidebar-link:hover, .sidebar-link.active { background:rgba(255,160,35,.13); color:#ffc45b; }
-.sidebar-history { min-height:0; overflow:auto; display:flex; flex-direction:column; gap:4px; }
-.history-item {
-    overflow:hidden; text-overflow:ellipsis; white-space:nowrap; width:100%;
-    padding:9px 11px; border:0; border-radius:9px; color:#c9c0b8;
-    background:transparent; text-align:left; cursor:pointer; font:12px Inter,sans-serif;
-}
-.history-item:hover { background:rgba(255,255,255,.07); color:white; }
-.sidebar-bottom { margin-top:auto; border-top:1px solid rgba(255,255,255,.1); padding-top:14px; }
-.sidebar-status { color:#b9b1a8; font-size:11px; padding:10px 4px 0; }
-.sidebar-status::before { content:""; display:inline-block; width:7px; height:7px; border-radius:50%; background:#5be39a; margin-right:7px; box-shadow:0 0 10px #5be39a; }
-header, main { margin-left:276px; }
-@media(max-width:850px) {
-    .sidebar { width:205px; left:8px; top:8px; bottom:8px; padding:17px 11px; }
-    header, main { margin-left:225px; }
-}
-@media(max-width:650px) {
-    .sidebar { position:relative; inset:auto; width:auto; margin:10px; padding:12px; border-radius:16px; }
-    .sidebar-history { max-height:110px; }
-    .sidebar-bottom { display:none; }
-    header, main { margin-left:0; }
-    header { flex-wrap:wrap; gap:10px; }
-    header nav { order:3; width:100%; justify-content:center; }
-}
-
-
-/* Clear, readable mathematics in Sun AI chat replies */
-.message-content .sunai-math { color: inherit; }
-.message-content mjx-container[display="true"] {
-    display: block;
-    max-width: 100%;
-    overflow-x: auto;
-    overflow-y: hidden;
-    margin: 14px 0 !important;
-    padding: 10px 14px;
-    border-radius: 12px;
-    background: rgba(255, 174, 55, 0.07);
-    border: 1px solid rgba(255, 190, 85, 0.16);
-    text-align: center !important;
-}
-.message-content mjx-container {
-    color: #ffe0a6;
-    font-size: 1.04em;
-}
-.message-content p { line-height: 1.75; margin: 7px 0; }
-.message-content h1, .message-content h2, .message-content h3 {
-    margin: 14px 0 8px;
-    color: #ffd080;
-}
-.message-content li { margin: 5px 0 5px 22px; line-height: 1.65; }
-
 </style>
 </head>
 
 <body>
 
+<!-- SIDEBAR -->
 
-<!-- RESTORED SIDEBAR -->
 <aside class="sidebar">
-    <div class="sidebar-brand"><span class="sun-mark">☀</span><span>Sun <span style="color:#ffb52e">AI</span></span></div>
+    <div class="sidebar-brand">
+        <span class="sun-mark">☀</span>
+        <span>Sun <span style="color:#ffb52e">AI</span></span>
+    </div>
+
     <button class="sidebar-new" onclick="newChat()">＋ &nbsp; New Chat</button>
+
     <div class="sidebar-label">YOUR ASSISTANT</div>
+
     <button class="sidebar-link active" onclick="newChat()">⌂ &nbsp; Home</button>
     <button class="sidebar-link" onclick="showHistory()">◷ &nbsp; Chat History</button>
     <button class="sidebar-link" onclick="document.getElementById('photoInput').click()">▧ &nbsp; Upload Image</button>
     <button class="sidebar-link" onclick="showFeatures()">✧ &nbsp; Features</button>
     <button class="sidebar-link" onclick="showAbout()">ⓘ &nbsp; About Sun AI</button>
+
     <div class="sidebar-label">RECENT CHATS</div>
-    <div class="sidebar-history" id="sidebarHistory"><div class="history-item">Your chats will appear here</div></div>
+
+    <div class="sidebar-history" id="sidebarHistory">
+        <div class="history-item">Your chats will appear here</div>
+    </div>
+
     <div class="sidebar-bottom">
         <div class="sidebar-status">Sun AI Online</div>
-        <div style="font-size:10px;color:#8f8278;padding:8px 4px 0">Your personal AI assistant</div>
+        <div style="font-size:10px;color:#8f8278;padding:8px 4px 0">
+            Your personal AI assistant
+        </div>
     </div>
 </aside>
 
@@ -1066,7 +1249,6 @@ header, main { margin-left:276px; }
 <!-- NAVIGATION -->
 
 <header>
-
     <div class="brand">
         <div class="brand-icon">☀</div>
         Sun <span>AI</span>
@@ -1082,17 +1264,14 @@ header, main { margin-left:276px; }
     <div class="creator-badge">
         👑 By Syed Faizaanuddin Ahmed
     </div>
-
 </header>
 
 <!-- MAIN -->
 
 <main>
-
     <section class="hero">
 
         <h1>Sun AI</h1>
-
         <h2>Your Intelligent AI Assistant</h2>
 
         <div class="tagline">
@@ -1139,7 +1318,6 @@ header, main { margin-left:276px; }
                 </button>
 
             </div>
-
         </div>
 
         <input
@@ -1150,7 +1328,7 @@ header, main { margin-left:276px; }
             onchange="handlePhoto(event)"
         >
 
-        <!-- FEATURE BUTTONS -->
+        <!-- FEATURES -->
 
         <div class="features" id="features">
 
@@ -1191,137 +1369,155 @@ header, main { margin-left:276px; }
         <div id="messages"></div>
 
         <div class="footer">
-            Sun AI may make mistakes. <span>Keep exploring the universe. ☀️</span>
+            Sun AI may make mistakes.
+            <span>Keep exploring the universe. ☀️</span>
         </div>
 
     </section>
-
 </main>
 
+<!-- MARKDOWN + MATHJAX -->
 
-<!-- Markdown + safe HTML rendering + beautiful mathematics -->
 <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+
 <script>
 window.MathJax = {
-  tex: {
-    inlineMath: [['\\(', '\\)'], ['$','$']],
-    displayMath: [['\\[', '\\]'], ['$$','$$']],
-    processEscapes: true
-  },
-  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] },
-  startup: { typeset: false },
-  chtml: { scale: 1, matchFontHeight: false }
+    tex: {
+        inlineMath: [['\\(', '\\)'], ['$','$']],
+        displayMath: [['\\[', '\\]'], ['$$','$$']],
+        processEscapes: true
+    },
+    options: {
+        skipHtmlTags: ['script','noscript','style','textarea','pre','code']
+    },
+    startup: {
+        typeset: false
+    },
+    chtml: {
+        scale: 1,
+        matchFontHeight: false
+    }
 };
 </script>
+
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 
 <script>
 
-/* =================================
-   TWINKLING STAR FIELD
-================================= */
-
-(function createTwinklingStars() {
-    const layer = document.getElementById("twinkleStars");
-    if (!layer) return;
-
-    // Create many separate stars so they twinkle at different moments.
-    for (let i = 0; i < 125; i++) {
-        const star = document.createElement("span");
-        star.className = "twinkle-star" + (Math.random() < 0.28 ? " gold" : "");
-        const size = (Math.random() * 2.2 + 1).toFixed(1);
-        star.style.left = (Math.random() * 100).toFixed(2) + "%";
-        star.style.top = (Math.random() * 100).toFixed(2) + "%";
-        star.style.setProperty("--size", size + "px");
-        star.style.setProperty("--duration", (2.1 + Math.random() * 4.2).toFixed(2) + "s");
-        star.style.setProperty("--delay", (-Math.random() * 6).toFixed(2) + "s");
-        layer.appendChild(star);
-    }
-})();
-
-/* =================================
-   ELEMENTS
-================================= */
+/* ELEMENTS */
 
 const input = document.getElementById("input");
 const messages = document.getElementById("messages");
 const sendButton = document.getElementById("sendButton");
 
 let selectedPhotoData = "";
-
 let conversationHistory = [];
 
 const SUNAI_STORAGE_KEY = "sunAI_saved_conversations_v1";
 let activeConversationId = null;
 
+/* CHAT HISTORY */
+
 function getSavedConversations() {
-    try { return JSON.parse(localStorage.getItem(SUNAI_STORAGE_KEY) || "[]"); }
-    catch (e) { return []; }
+    try {
+        return JSON.parse(localStorage.getItem(SUNAI_STORAGE_KEY) || "[]");
+    } catch (e) {
+        return [];
+    }
 }
+
 function persistCurrentConversation() {
     const text = (messages.innerText || "").trim();
     if (!text) return;
+
     const saved = getSavedConversations();
     const id = activeConversationId || String(Date.now());
+
     const firstLine = text.split("\n").map(x => x.trim()).find(Boolean) || "New conversation";
+
     const entry = {
-        id, title: firstLine.slice(0, 48),
+        id,
+        title: firstLine.slice(0, 48),
         html: messages.innerHTML,
         history: conversationHistory,
         updated: Date.now()
     };
+
     const index = saved.findIndex(item => item.id === id);
-    if (index >= 0) saved[index] = entry; else saved.unshift(entry);
-    localStorage.setItem(SUNAI_STORAGE_KEY, JSON.stringify(saved.slice(0, 30)));
+
+    if (index >= 0) {
+        saved[index] = entry;
+    } else {
+        saved.unshift(entry);
+    }
+
+    localStorage.setItem(
+        SUNAI_STORAGE_KEY,
+        JSON.stringify(saved.slice(0, 30))
+    );
+
     activeConversationId = id;
     renderSidebarHistory();
 }
+
 function renderSidebarHistory() {
     const box = document.getElementById("sidebarHistory");
     if (!box) return;
+
     const saved = getSavedConversations();
     box.innerHTML = "";
+
     if (!saved.length) {
         box.innerHTML = '<div class="history-item">Your chats will appear here</div>';
         return;
     }
+
     saved.forEach(item => {
         const button = document.createElement("button");
         button.className = "history-item";
         button.textContent = item.title || "Conversation";
         button.title = item.title || "Conversation";
+
         button.onclick = () => openSavedConversation(item.id);
+
         box.appendChild(button);
     });
 }
+
 function openSavedConversation(id) {
     const item = getSavedConversations().find(chat => chat.id === id);
     if (!item) return;
+
+    document.body.classList.add("chatting");
+
     messages.innerHTML = item.html || "";
     conversationHistory = item.history || [];
     activeConversationId = item.id;
+
     input.value = "";
     resizeInput(input);
-    window.scrollTo({top: 0, behavior: "smooth"});
+
+    scrollBottom();
 }
+
 function showHistory() {
     renderSidebarHistory();
+
     const saved = getSavedConversations();
-    if (saved.length) openSavedConversation(saved[0].id);
-    else alert("Your previous chats will appear here after you start chatting.");
+
+    if (saved.length) {
+        openSavedConversation(saved[0].id);
+    } else {
+        alert("Your previous chats will appear here after you start chatting.");
+    }
 }
 
-
-
-/* =================================
-   INPUT
-================================= */
+/* INPUT */
 
 function resizeInput(element) {
     element.style.height = "auto";
-    element.style.height =
-        Math.min(element.scrollHeight, 130) + "px";
+    element.style.height = Math.min(element.scrollHeight, 130) + "px";
 }
 
 function handleKey(event) {
@@ -1337,10 +1533,7 @@ function quickPrompt(text) {
     resizeInput(input);
 }
 
-
-/* =================================
-   SAFE TEXT DISPLAY
-================================= */
+/* SAFE TEXT DISPLAY */
 
 function escapeHTML(text) {
     return String(text).replace(/[&<>"']/g, char => ({
@@ -1356,52 +1549,64 @@ function formatText(text) {
     return escapeHTML(text).replace(/\n/g, "<br>");
 }
 
+/* MARKDOWN + LATEX */
 
-/* Robust Markdown + LaTeX rendering for AI answers. */
 function renderAIAnswer(element, text) {
     let source = String(text ?? "");
 
-    // Some models put a backslash at the end of a line before a math
-    // delimiter. Join those delimiters so MathJax can recognize them.
-    source = source.replace(/\\[ \t]*\r?\n[ \t]*(?=\[)/g, "\\");
+    source = source.replace(
+        /\\[ \t]*\r?\n[ \t]*(?=\[)/g,
+        "\\"
+    );
 
-    // Protect math before Markdown parsing; Markdown otherwise turns
-    // newlines inside equations into HTML line breaks.
     const mathParts = [];
-    const mathPattern = /\\\[((?:.|\n)*?)\\\]|\$\$((?:.|\n)*?)\$\$|\\\((.+?)\\\)|(?<!\\)\$([^$\n]+)\$/g;
-    source = source.replace(mathPattern, (match) => {
+
+    const mathPattern =
+        /\\\[((?:.|\n)*?)\\\]|\$\$((?:.|\n)*?)\$\$|\\\((.+?)\\\)|(?<!\\)\$([^$\n]+)\$/g;
+
+    source = source.replace(mathPattern, match => {
         const token = `SUNAI_MATH_TOKEN_${mathParts.length}_END`;
         mathParts.push(match);
         return token;
     });
 
     let rendered;
+
     if (window.marked && window.DOMPurify) {
-        marked.setOptions({ gfm: true, breaks: true });
+        marked.setOptions({
+            gfm: true,
+            breaks: true
+        });
+
         rendered = DOMPurify.sanitize(marked.parse(source));
     } else {
         rendered = formatText(source);
     }
 
-    // Restore equations as safe text nodes so MathJax, not HTML, interprets them.
     mathParts.forEach((math, index) => {
         const token = `SUNAI_MATH_TOKEN_${index}_END`;
         const safeMath = escapeHTML(math);
-        rendered = rendered.replace(token, `<span class="sunai-math">${safeMath}</span>`);
+
+        rendered = rendered.replace(
+            token,
+            `<span class="sunai-math">${safeMath}</span>`
+        );
     });
 
     element.innerHTML = rendered;
 
     const typeset = () => {
         if (window.MathJax && MathJax.typesetPromise) {
-            if (MathJax.typesetClear) MathJax.typesetClear([element]);
+            if (MathJax.typesetClear) {
+                MathJax.typesetClear([element]);
+            }
+
             MathJax.typesetPromise([element]).catch(error => {
                 console.error("MathJax rendering error:", error);
             });
         }
     };
 
-    // MathJax is loaded asynchronously; wait for it if it is not ready yet.
     if (window.MathJax && MathJax.startup && MathJax.startup.promise) {
         MathJax.startup.promise.then(typeset).catch(console.error);
     } else {
@@ -1409,13 +1614,9 @@ function renderAIAnswer(element, text) {
     }
 }
 
-
-/* =================================
-   MESSAGE DISPLAY
-================================= */
+/* MESSAGE DISPLAY */
 
 function addUserMessage(text, imageData = "") {
-
     const row = document.createElement("div");
     row.className = "message user-message";
 
@@ -1426,19 +1627,22 @@ function addUserMessage(text, imageData = "") {
 
     if (imageData) {
         const img = document.createElement("img");
+
         img.src = imageData;
+
         img.style.cssText =
             "display:block;max-width:220px;max-height:200px;border-radius:12px;margin-top:10px;";
+
         content.appendChild(img);
     }
 
     row.appendChild(content);
     messages.appendChild(row);
 
+    return row;
 }
 
 function addAIMessage(text) {
-
     const row = document.createElement("div");
     row.className = "message ai-message";
 
@@ -1448,6 +1652,7 @@ function addAIMessage(text) {
 
     const content = document.createElement("div");
     content.className = "message-content";
+
     renderAIAnswer(content, text);
 
     row.appendChild(avatar);
@@ -1456,32 +1661,37 @@ function addAIMessage(text) {
     messages.appendChild(row);
 
     return content;
-
 }
 
+/* SCROLL TO LATEST MESSAGE */
+
 function scrollBottom() {
-    window.scrollTo({
-        top: document.body.scrollHeight,
-        behavior: "smooth"
+    requestAnimationFrame(() => {
+        messages.scrollTo({
+            top: messages.scrollHeight,
+            behavior: "smooth"
+        });
     });
 }
 
-
-/* =================================
-   SEND CHAT MESSAGE
-================================= */
+/* SEND CHAT MESSAGE */
 
 async function sendMessage() {
-
     const text = input.value.trim();
 
     if ((!text && !selectedPhotoData) || sendButton.disabled) {
         return;
     }
 
+    /* Activate ChatGPT-style layout */
+    document.body.classList.add("chatting");
+
     const photo = selectedPhotoData;
 
-    addUserMessage(text || "Please examine this image.", photo);
+    addUserMessage(
+        text || "Please examine this image.",
+        photo
+    );
 
     input.value = "";
     resizeInput(input);
@@ -1521,7 +1731,6 @@ async function sendMessage() {
     });
 
     try {
-
         const response = await fetch("/chat", {
             method: "POST",
             headers: {
@@ -1535,13 +1744,14 @@ async function sendMessage() {
         const data = await response.json();
 
         if (!response.ok) {
-            throw new Error(data.error || data.details || "AI request failed");
+            throw new Error(
+                data.error || data.details || "AI request failed"
+            );
         }
 
         reply.classList.remove("typing");
 
         if (data.image_url) {
-
             reply.textContent = data.reply || "Here is your edited image!";
 
             addImageToReply(reply, data.image_url);
@@ -1552,8 +1762,8 @@ async function sendMessage() {
             });
 
         } else {
-
-            const answer = data.reply || data.response || "No response received.";
+            const answer =
+                data.reply || data.response || "No response received.";
 
             renderAIAnswer(reply, answer);
 
@@ -1561,11 +1771,9 @@ async function sendMessage() {
                 role: "assistant",
                 content: answer
             });
-
         }
 
     } catch (error) {
-
         console.error(error);
 
         reply.classList.remove("typing");
@@ -1573,7 +1781,6 @@ async function sendMessage() {
         reply.textContent = "Sun AI Error: " + error.message;
 
         conversationHistory.pop();
-
     }
 
     sendButton.disabled = false;
@@ -1582,15 +1789,12 @@ async function sendMessage() {
 
     scrollBottom();
 
+    persistCurrentConversation();
 }
 
-
-/* =================================
-   DISPLAY GENERATED OR EDITED IMAGE
-================================= */
+/* GENERATED OR EDITED IMAGES */
 
 function addImageToReply(container, imageURL) {
-
     const img = document.createElement("img");
 
     img.src = imageURL;
@@ -1611,16 +1815,11 @@ function addImageToReply(container, imageURL) {
         "display:inline-block;color:#ffc34b;margin-top:12px;text-decoration:none;";
 
     container.appendChild(download);
-
 }
 
-
-/* =================================
-   PHOTO UPLOAD
-================================= */
+/* PHOTO UPLOAD */
 
 function handlePhoto(event) {
-
     const file = event.target.files[0];
 
     if (!file) return;
@@ -1638,7 +1837,6 @@ function handlePhoto(event) {
     const reader = new FileReader();
 
     reader.onload = () => {
-
         selectedPhotoData = reader.result;
 
         const preview = document.getElementById("photoPreview");
@@ -1648,58 +1846,44 @@ function handlePhoto(event) {
 
         document.getElementById("photoStatus").textContent =
             "Photo ready! Tell Sun AI what you want to do with it.";
-
     };
 
     reader.readAsDataURL(file);
 
     event.target.value = "";
-
 }
 
-
-/* =================================
-   IMAGE EDITING
-================================= */
+/* IMAGE EDITING */
 
 function imageEditPrompt() {
-
     if (!selectedPhotoData) {
-
         document.getElementById("photoInput").click();
 
         document.getElementById("photoStatus").textContent =
             "Upload a photo first, then describe your edit.";
 
         return;
-
     }
 
     input.value = "Edit this image: ";
-
     input.focus();
-
 }
 
-
-/* =================================
-   IMAGE GENERATION
-================================= */
+/* IMAGE GENERATION */
 
 async function generateImage() {
-
     const prompt = input.value.trim();
 
     if (!prompt) {
-
         input.focus();
 
         document.getElementById("photoStatus").textContent =
             "Describe the image you want Sun AI to create.";
 
         return;
-
     }
+
+    document.body.classList.add("chatting");
 
     addUserMessage("Generate image: " + prompt);
 
@@ -1714,7 +1898,6 @@ async function generateImage() {
     scrollBottom();
 
     try {
-
         const response = await fetch("/generate-image", {
             method: "POST",
             headers: {
@@ -1728,7 +1911,9 @@ async function generateImage() {
         const data = await response.json();
 
         if (!response.ok) {
-            throw new Error(data.error || data.details || "Generation failed");
+            throw new Error(
+                data.error || data.details || "Generation failed"
+            );
         }
 
         reply.classList.remove("typing");
@@ -1736,53 +1921,42 @@ async function generateImage() {
         reply.textContent = data.reply || "Your image is ready!";
 
         if (data.image_url || data.image) {
-
             addImageToReply(
                 reply,
                 data.image_url || data.image
             );
-
         } else {
-
             throw new Error("No image was returned.");
-
         }
 
     } catch (error) {
-
         reply.classList.remove("typing");
 
-        reply.textContent = "Image generation error: " + error.message;
-
+        reply.textContent =
+            "Image generation error: " + error.message;
     }
 
     sendButton.disabled = false;
 
     scrollBottom();
 
+    persistCurrentConversation();
 }
 
-
-/* =================================
-   WEB SEARCH
-================================= */
+/* WEB SEARCH */
 
 function webSearchPrompt() {
-
     input.value = "Find information about: ";
     input.focus();
-
 }
 
-
-/* =================================
-   NEW CHAT
-================================= */
+/* NEW CHAT */
 
 function newChat() {
-
     persistCurrentConversation();
+
     activeConversationId = null;
+
     messages.innerHTML = "";
 
     conversationHistory = [];
@@ -1793,8 +1967,10 @@ function newChat() {
     selectedPhotoData = "";
 
     document.getElementById("photoPreview").style.display = "none";
-
     document.getElementById("photoStatus").textContent = "";
+
+    /* Restore original welcome screen */
+    document.body.classList.remove("chatting");
 
     input.focus();
 
@@ -1802,16 +1978,11 @@ function newChat() {
         top: 0,
         behavior: "smooth"
     });
-
 }
 
-
-/* =================================
-   FEATURES
-================================= */
+/* FEATURES */
 
 function showFeatures() {
-
     alert(
         "SUN AI FEATURES ☀️\n\n" +
         "• Intelligent AI Chat\n" +
@@ -1822,11 +1993,9 @@ function showFeatures() {
         "• Education\n" +
         "• Creative Writing\n"
     );
-
 }
 
 function showExplore() {
-
     alert(
         "EXPLORE SUN AI 🚀\n\n" +
         "Ask questions.\n" +
@@ -1835,20 +2004,20 @@ function showExplore() {
         "Write code.\n" +
         "Explore the universe!"
     );
-
 }
 
 function showAbout() {
-
     alert(
         "SUN AI ☀️\n\n" +
         "Your Intelligent AI Assistant.\n\n" +
         "Created by Syed Faizaanuddin Ahmed."
     );
-
 }
 
+/* LOAD CHAT HISTORY */
+
 renderSidebarHistory();
+
 </script>
 
 </body>
